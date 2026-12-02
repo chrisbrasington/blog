@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blog.chrisincode.com/sitemap.xml

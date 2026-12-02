@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>$title</title>
+  <subtitle>$subtitle</subtitle>
+  <link href="$site_url/"/>
+  <link rel="self" href="$site_url/feed.xml"/>
+  <id>$site_url/</id>
+  <updated>$updated</updated>
+  <author><name>$author</name></author>
+$entries
+</feed>

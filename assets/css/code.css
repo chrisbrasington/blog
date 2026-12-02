@@ -1,0 +1,58 @@
+/* Code blocks: Pygments classes from engine/markdown.py, plus the copy button. */
+.highlight {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.highlight pre {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.copy-btn {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--muted);
+  font: var(--step--1) var(--font-mono);
+  cursor: pointer;
+  opacity: 0;
+}
+.highlight:hover .copy-btn, .copy-btn:focus-visible, .copy-btn[data-state] { opacity: 1; }
+.copy-btn:hover { color: var(--text); }
+.copy-btn[data-state="copied"] { color: var(--accent); border-color: var(--accent); }
+@media (hover: none) { .copy-btn { opacity: 1; } }
+
+/* Pygments token classes */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .ch, .highlight .cp, .highlight .cpf {
+  color: var(--code-comment); font-style: italic;
+}
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .kp, .highlight .kt,
+.highlight .ow, .highlight .nt {
+  color: var(--code-keyword);
+}
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se,
+.highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss, .highlight .dl {
+  color: var(--code-string);
+}
+.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nb, .highlight .bp, .highlight .nd,
+.highlight .na, .highlight .nv, .highlight .vi, .highlight .vg {
+  color: var(--code-name);
+}
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il {
+  color: var(--code-number);
+}
+.highlight .gp { color: var(--accent); user-select: none; }
+.highlight .go { color: var(--muted); }
+.highlight .gd { color: var(--code-number); }
+.highlight .gi { color: var(--code-string); }
+.highlight .err { color: inherit; }

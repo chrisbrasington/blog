@@ -1,0 +1,52 @@
+"""Build the site: clean _site/, copy assets, write every page."""
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+from typing import Callable
+
+from .assets import publish
+from .config import Config
+from .markdown import render_markdown
+from .pages import BUILDERS, Site
+from .post import load_pages, load_posts
+from .templates import Templates
+
+ROOT_FILES = ("CNAME", "robots.txt")
+
+
+def build(config: Config, include_drafts: bool = False, log: Callable[[str], None] = print) -> Path:
+    out = config.out_dir
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    assets = publish(config.assets_dir, out / "assets", config.base)
+    if config.images_dir.exists():
+        shutil.copytree(config.images_dir, out / "images", ignore=shutil.ignore_patterns(".gitkeep"))
+    for name in ROOT_FILES:
+        if (config.root / name).exists():
+            shutil.copy2(config.root / name, out / name)
+    (out / ".nojekyll").write_text("")
+
+    site = Site(
+        config=config,
+        posts=load_posts(config.posts_dir, include_drafts),
+        pages=load_pages(config.pages_dir),
+        templates=Templates(config.templates_dir),
+        render=render_markdown,
+        assets=assets,
+    )
+
+    written = 0
+    for builder in BUILDERS:
+        for rel, text in builder(site):
+            target = out / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+            written += 1
+
+    drafts = sum(p.draft for p in site.posts)
+    note = f" ({drafts} drafts)" if drafts else ""
+    log(f"built {written} pages from {len(site.posts)} posts{note} -> {out.relative_to(config.root)}/")
+    return out

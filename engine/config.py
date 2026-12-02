@@ -1,0 +1,59 @@
+"""Site settings. Change values here, not in the code that uses them."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@dataclass(frozen=True)
+class Config:
+    title: str = "chrisincode // blog"
+    description: str = "Homelab, self-hosting and programming notes. Things I set up, broke and fixed."
+    author: str = "chrisincode"
+    url: str = "https://blog.chrisincode.com"  # no trailing slash
+    base: str = ""  # path prefix if the site is not at the domain root, e.g. "/blog"
+    per_page: int = 10
+    feed_size: int = 20
+
+    # Asset load order. Add a file to assets/ and list it here.
+    css: tuple[str, ...] = (
+        "css/fonts.css",
+        "css/tokens.css",
+        "css/base.css",
+        "css/layout.css",
+        "css/nav.css",
+        "css/post-list.css",
+        "css/prose.css",
+        "css/code.css",
+    )
+    head_js: tuple[str, ...] = ("js/theme.js",)  # runs before paint
+    body_js: tuple[str, ...] = ("js/copy-code.js",)
+    favicon: str = "img/favicon.svg"
+
+    root: Path = ROOT
+
+    @property
+    def posts_dir(self) -> Path:
+        return self.root / "posts"
+
+    @property
+    def pages_dir(self) -> Path:
+        return self.root / "pages"
+
+    @property
+    def templates_dir(self) -> Path:
+        return self.root / "templates"
+
+    @property
+    def assets_dir(self) -> Path:
+        return self.root / "assets"
+
+    @property
+    def images_dir(self) -> Path:
+        return self.root / "images"
+
+    @property
+    def out_dir(self) -> Path:
+        return self.root / "_site"

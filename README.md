@@ -1,0 +1,79 @@
+# chrisincode // blog
+
+Homelab, self-hosting and programming notes. Markdown in, static HTML out, hosted on GitHub Pages at <https://blog.chrisincode.com>.
+
+## Setup
+
+```console
+$ python3 -m venv .venv
+$ .venv/bin/pip install -r requirements.txt
+$ source .venv/bin/activate
+```
+
+## Write
+
+```console
+$ python blog.py new "WireGuard on a Raspberry Pi" --tags homelab,networking
+$ python blog.py edit wireguard      # part of the slug or title; no argument = pick from a list
+$ python blog.py list
+$ python blog.py serve               # preview at http://127.0.0.1:8000, drafts included
+$ python blog.py build               # writes _site/, drafts left out
+```
+
+`new` creates `posts/YYYY-MM-DD-slug.md` as a draft and opens `$EDITOR`. Set `draft: false` to publish.
+
+### Post format
+
+```markdown
+---
+title: "WireGuard on a Raspberry Pi"
+date: 2026-12-02
+tags: [homelab, networking]
+summary: "One line shown in the post list and in link previews."
+draft: false
+---
+
+Markdown body. Fenced code blocks get syntax highlighting:
+
+    ```bash
+    sudo apt install wireguard
+    ```
+```
+
+- URL is `/posts/<slug>/`. The slug comes from the file name, so renaming the file changes the URL.
+- Images go in `images/` and are linked as `/images/name.png`.
+- Standalone pages (like About) live in `pages/`. `pages/about.md` becomes `/about/`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `posts/` | One markdown file per post |
+| `pages/` | Standalone pages |
+| `templates/` | HTML and XML templates. `$name` placeholders, `$$` for a literal `$` |
+| `assets/css/` | One small stylesheet per concern. Load order is set in `engine/config.py` |
+| `assets/js/` | `theme.js` (dark/light), `copy-code.js` (copy button on code blocks) |
+| `engine/` | The build: `config`, `post` (loading), `markdown`, `templates`, `assets` (fingerprints), `pages` (one builder per page type), `build`, `editor` |
+| `blog.py` | CLI |
+
+Change colours, fonts and sizes in `assets/css/tokens.css`. Site title, URL and posts per page are in `engine/config.py`.
+
+To add a page type, write a builder in `engine/pages.py` that yields `(path, text)` and add it to `BUILDERS`.
+
+## Cache busting
+
+Every CSS/JS file is linked as `file.css?v=<hash>`, where the hash comes from the file's contents. Edit a stylesheet, rebuild, and every page points to a new URL, so browsers fetch the new version. Nothing to bump by hand.
+
+## Deploy
+
+Push to `main`. `.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages.
+
+One-time setup:
+
+1. Repo **Settings → Pages → Source: GitHub Actions**.
+2. DNS: `CNAME` record `blog` → `<github-user>.github.io`.
+3. Settings → Pages → Custom domain `blog.chrisincode.com`, then tick **Enforce HTTPS** once the certificate is ready.
+
+## Fonts
+
+DotGothic16 and Atkinson Hyperlegible, both under the SIL Open Font License (`assets/fonts/OFL-*.txt`).

@@ -1,0 +1,59 @@
+/* Design tokens. Every colour, font and size used by the other files lives here. */
+:root {
+  color-scheme: dark;
+  --bg: #161821;
+  --surface: #1d202b;
+  --line: #2d3141;
+  --text: #dfe2ea;
+  --muted: #8f95a8;
+  --accent: #ffb000;          /* amber phosphor */
+  --accent-soft: rgb(255 176 0 / 13%);
+  --on-accent: #161821;
+
+  --code-keyword: #ffb000;
+  --code-string: #a6d189;
+  --code-name: #8cb8e8;
+  --code-number: #f0a27a;
+  --code-comment: #6f7589;
+
+  --font-pixel: "DotGothic16", ui-monospace, monospace;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
+  --font-heading: var(--font-mono);   /* pixel font is only used for the wordmark */
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: 1.65rem;
+  --step-3: 2.3rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --wrap: 48rem;
+  --measure: 68ch;
+  --radius: 3px;
+  --date-col: 7rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e8ebf0;
+  --surface: #f5f6f9;
+  --line: #c6ccd8;
+  --text: #1a1d26;
+  --muted: #565d71;
+  --accent: #965800;
+  --accent-soft: rgb(150 88 0 / 11%);
+  --on-accent: #ffffff;
+
+  --code-keyword: #965800;
+  --code-string: #3d7a2a;
+  --code-name: #2b5f97;
+  --code-number: #a84a1c;
+  --code-comment: #737a8c;
+}

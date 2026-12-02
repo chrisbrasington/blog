@@ -1,0 +1,242 @@
+"""Page builders.
+
+Every builder takes a Site and yields (output path, text). To add a page type,
+write a builder and add it to BUILDERS; build.py does not change.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import html
+from collections import defaultdict
+from dataclasses import dataclass, field
+from typing import Callable, Iterator
+
+from .assets import pick
+from .config import Config
+from .post import Page, Post
+from .templates import Templates
+
+Output = tuple[str, str]
+Builder = Callable[["Site"], Iterator[Output]]
+
+RESERVED = {"posts", "tags", "page", "assets", "images"}
+
+
+@dataclass
+class Site:
+    config: Config
+    posts: list[Post]
+    pages: list[Page]
+    templates: Templates
+    render: Callable[[str], str]  # markdown -> html
+    assets: dict[str, str]  # asset path -> fingerprinted url
+    _html: dict = field(default_factory=dict, init=False, repr=False)
+
+    def html(self, item: Post | Page) -> str:
+        if item.path not in self._html:
+            self._html[item.path] = self.render(item.body)
+        return self._html[item.path]
+
+    def href(self, path: str) -> str:
+        return self.config.base + path
+
+    def absolute(self, path: str) -> str:
+        return self.config.url + self.config.base + path
+
+
+# ---------- helpers ----------
+
+def esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def out_file(url: str) -> str:
+    path = url.strip("/")
+    return f"{path}/index.html" if path else "index.html"
+
+
+def index_url(n: int) -> str:
+    return "/" if n == 1 else f"/page/{n}/"
+
+
+def tag_url(tag: str) -> str:
+    return f"/tags/{tag}/"
+
+
+def nice_date(d: dt.date) -> str:
+    return d.isoformat()
+
+
+def layout(site: Site, *, title: str, content: str, url: str, section: str = "",
+           description: str = "") -> str:
+    c, t = site.config, site.templates
+
+    def current(name: str) -> str:
+        return ' aria-current="page"' if name == section else ""
+
+    return t.render(
+        "base.html",
+        page_title=esc(f"{title} | {c.title}" if title else c.title),
+        description=esc(description or c.description),
+        canonical=esc(site.absolute(url)),
+        site_title=esc(c.title),
+        base=c.base,
+        favicon=site.assets[c.favicon],
+        styles=t.render_each("partials/stylesheet.html", [{"href": u} for u in pick(site.assets, c.css)]),
+        head_scripts=t.render_each("partials/script.html", [{"href": u} for u in pick(site.assets, c.head_js)]),
+        scripts=t.render_each("partials/script.html", [{"href": u} for u in pick(site.assets, c.body_js)]),
+        cur_posts=current("posts"),
+        cur_tags=current("tags"),
+        cur_about=current("about"),
+        content=content,
+        year=dt.date.today().year,
+        author=esc(c.author),
+    )
+
+
+def tag_links(site: Site, tags: list[str]) -> str:
+    return site.templates.render_each(
+        "partials/tag-link.html", [{"href": site.href(tag_url(t)), "name": esc(t)} for t in tags])
+
+
+def post_items(site: Site, posts: list[Post]) -> str:
+    if not posts:
+        return site.templates.render("partials/empty.html")
+    return site.templates.render_each("partials/post-item.html", [{
+        "href": site.href(p.url),
+        "title": esc(p.title),
+        "iso": p.date.isoformat(),
+        "date": nice_date(p.date),
+        "summary": esc(p.summary),
+        "tags": tag_links(site, p.tags),
+        "draft": " post-item--draft" if p.draft else "",
+    } for p in posts])
+
+
+def link(site: Site, *, href: str, label: str, cls: str, rel: str = "") -> str:
+    return site.templates.render("partials/link.html", href=esc(href), label=label, cls=cls,
+                                 rel=f' rel="{rel}"' if rel else "")
+
+
+# ---------- builders ----------
+
+def index_pages(site: Site) -> Iterator[Output]:
+    per = site.config.per_page
+    chunks = [site.posts[i:i + per] for i in range(0, len(site.posts), per)] or [[]]
+    total = len(chunks)
+    for n, chunk in enumerate(chunks, 1):
+        pager = ""
+        if total > 1:
+            newer = link(site, href=site.href(index_url(n - 1)), label="&larr; newer",
+                         cls="pager__link", rel="prev") if n > 1 else ""
+            older = link(site, href=site.href(index_url(n + 1)), label="older &rarr;",
+                         cls="pager__link pager__link--older", rel="next") if n < total else ""
+            pager = site.templates.render("partials/pager.html", newer=newer, older=older, n=n, total=total)
+        body = site.templates.render(
+            "index.html",
+            intro=site.templates.render("partials/intro.html", description=esc(site.config.description))
+            if n == 1 else "",
+            items=post_items(site, chunk),
+            pager=pager,
+        )
+        url = index_url(n)
+        yield out_file(url), layout(site, title="" if n == 1 else f"Page {n}", content=body,
+                                    url=url, section="posts")
+
+
+def post_pages(site: Site) -> Iterator[Output]:
+    posts = site.posts
+    for i, post in enumerate(posts):
+        newer = posts[i - 1] if i > 0 else None
+        older = posts[i + 1] if i + 1 < len(posts) else None
+
+        def nav(p: Post | None, direction: str, label: str, rel: str) -> str:
+            if not p:
+                return ""
+            return site.templates.render("partials/post-nav-link.html", href=site.href(p.url),
+                                         dir=direction, label=label, title=esc(p.title), rel=rel)
+
+        body = site.templates.render(
+            "post.html",
+            title=esc(post.title),
+            iso=post.date.isoformat(),
+            date=nice_date(post.date),
+            tags=tag_links(site, post.tags),
+            draft=site.templates.render("partials/draft-note.html") if post.draft else "",
+            body=site.html(post),
+            older=nav(older, "older", "&larr; older", "prev"),
+            newer=nav(newer, "newer", "newer &rarr;", "next"),
+            home=site.href("/"),
+        )
+        yield out_file(post.url), layout(site, title=post.title, content=body, url=post.url,
+                                         section="posts", description=post.summary)
+
+
+def _by_tag(posts: list[Post]) -> dict[str, list[Post]]:
+    tags: dict[str, list[Post]] = defaultdict(list)
+    for post in posts:
+        for tag in post.tags:
+            tags[tag].append(post)
+    return dict(sorted(tags.items()))
+
+
+def tag_pages(site: Site) -> Iterator[Output]:
+    tags = _by_tag(site.posts)
+    cloud = site.templates.render_each("partials/tag-count.html", [
+        {"href": site.href(tag_url(t)), "name": esc(t), "count": len(ps)} for t, ps in tags.items()])
+    body = site.templates.render("tags.html", tags=cloud)
+    yield out_file("/tags/"), layout(site, title="Tags", content=body, url="/tags/", section="tags")
+
+    for tag, posts in tags.items():
+        body = site.templates.render("tag.html", tag=esc(tag), count=len(posts),
+                                     noun="post" if len(posts) == 1 else "posts",
+                                     items=post_items(site, posts), all_tags=site.href("/tags/"))
+        url = tag_url(tag)
+        yield out_file(url), layout(site, title=f"#{tag}", content=body, url=url, section="tags")
+
+
+def standalone_pages(site: Site) -> Iterator[Output]:
+    for page in site.pages:
+        if page.slug in RESERVED:
+            raise ValueError(f"pages/{page.path.name}: '{page.slug}' is a reserved path")
+        body = site.templates.render("page.html", title=esc(page.title), body=site.html(page))
+        yield out_file(page.url), layout(site, title=page.title, content=body, url=page.url,
+                                         section=page.slug, description=page.summary)
+
+
+def not_found(site: Site) -> Iterator[Output]:
+    body = site.templates.render("404.html", home=site.href("/"))
+    yield "404.html", layout(site, title="Not found", content=body, url="/404.html")
+
+
+def feed(site: Site) -> Iterator[Output]:
+    posts = site.posts[: site.config.feed_size]
+
+    def stamp(d: dt.date) -> str:
+        return f"{d.isoformat()}T00:00:00Z"
+
+    entries = site.templates.render_each("partials/feed-entry.xml", [{
+        "title": esc(p.title),
+        "url": esc(site.absolute(p.url)),
+        "updated": stamp(p.date),
+        "summary": esc(p.summary),
+        "content": esc(site.html(p)),
+        "categories": "".join(f'<category term="{esc(t)}"/>' for t in p.tags),
+    } for p in posts])
+    updated = stamp(posts[0].date) if posts else stamp(dt.date.today())
+    yield "feed.xml", site.templates.render(
+        "feed.xml", title=esc(site.config.title), subtitle=esc(site.config.description),
+        site_url=esc(site.absolute("")), author=esc(site.config.author), updated=updated, entries=entries)
+
+
+def sitemap(site: Site) -> Iterator[Output]:
+    urls = ["/", "/tags/"] + [p.url for p in site.posts] + [p.url for p in site.pages]
+    urls += [tag_url(t) for t in _by_tag(site.posts)]
+    rows = [{"loc": esc(site.absolute(u))} for u in urls]
+    yield "sitemap.xml", site.templates.render(
+        "sitemap.xml", urls=site.templates.render_each("partials/sitemap-url.xml", rows))
+
+
+BUILDERS: list[Builder] = [
+    index_pages, post_pages, tag_pages, standalone_pages, not_found, feed, sitemap,
+]
