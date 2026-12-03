@@ -1,10 +1,14 @@
 ---
 title: About
-summary: "What this blog is and who writes it."
+summary: "Homelab, self-hosting and programming notes."
 ---
 
-This is where I write down what I learn while running a homelab and writing code: how I hosted something, what broke, and how I fixed it. Mostly so I can do it again later. Maybe it helps you too.
+## Christopher Brasington's Blog
+This is where I write down what I learn with selfhosting and writing code: moslty how I host something. Maybe it helps you too.
 
-Topics: self-hosting, Docker, Linux, networking, Raspberry Pi, Python and whatever else the rack needs this month.
+Topics: self-hosting, Docker, Linux, networking, python - whatever I decide to bring online.
 
 The site is plain HTML built from markdown files by a small Python script. Subscribe with the [RSS feed](/feed.xml).
+
+See my portfolio at [chrisincode.com](https://chrisincode.com)
+[![chrisincode.com link preview](/images/subdomains-are-awesome/paste-20261202-182821.webp)](https://chrisincode.com/)

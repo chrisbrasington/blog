@@ -75,6 +75,20 @@ def excerpt(body_html: str, limit: int = 160) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
 
 
+HEADING = re.compile(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
+
+
+def toc(site: Site, body_html: str, minimum: int = 2) -> str:
+    """Contents list from the h2/h3 headings in a post. Empty if there are too few."""
+    rows = [{"level": level, "id": esc(anchor),
+             "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split()))}
+            for level, anchor, inner in HEADING.findall(body_html)]
+    if len(rows) < minimum:
+        return ""
+    return site.templates.render("partials/toc.html",
+                                 items=site.templates.render_each("partials/toc-item.html", rows))
+
+
 def nice_date(d: dt.date) -> str:
     return d.isoformat()
 
@@ -176,8 +190,11 @@ def post_pages(site: Site) -> Iterator[Output]:
             return site.templates.render("partials/post-nav-link.html", href=site.href(p.url),
                                          dir=direction, label=label, title=esc(p.title), rel=rel)
 
+        contents = toc(site, site.html(post))
         body = site.templates.render(
             "post.html",
+            toc=contents,
+            layout_mod=" post-layout--toc" if contents else "",
             title=esc(post.title),
             iso=post.date.isoformat(),
             date=nice_date(post.date),

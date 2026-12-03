@@ -71,6 +71,17 @@ $ python blog.py image rebuild                          # re-encode after changi
 
 At build time each processed image gets `srcset`, `sizes`, `width`/`height` and lazy loading. The build warns about placeholders and missing files. Clipboard needs `wl-clipboard` or `xclip`.
 
+### Callouts
+
+```markdown
+> [!DISCLAIMER] Text on the same line.
+
+> [!NOTE]
+> Text on the next line, more paragraphs allowed.
+```
+
+Kinds: `note`, `info`, `tip`, `important`, `warning`, `caution`, `disclaimer`. Each gets a thin coloured edge and a small label (`assets/css/callouts.css`). An unknown kind stays plain text, so typos show.
+
 ## Layout
 
 | Path | What |

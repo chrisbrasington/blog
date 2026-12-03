@@ -26,10 +26,12 @@ class Config:
         "css/nav.css",
         "css/post-list.css",
         "css/prose.css",
+        "css/callouts.css",
         "css/code.css",
+        "css/toc.css",
     )
     head_js: tuple[str, ...] = ("js/theme.js",)  # runs before paint
-    body_js: tuple[str, ...] = ("js/copy-code.js",)
+    body_js: tuple[str, ...] = ("js/copy-code.js", "js/toc.js")
     favicon: str = "img/favicon.svg"
 
     root: Path = ROOT

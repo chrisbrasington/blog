@@ -1,0 +1,70 @@
+/* Table of contents on post pages.
+   Narrow screens: a collapsed "Contents" box above the post.
+   Wide screens: a sticky column in the left margin; the post column stays
+   aligned with the header because the grid is pulled left by the TOC's width. */
+.toc {
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+.toc__title {
+  padding: var(--space-2) var(--space-3);
+  color: var(--muted);
+  cursor: pointer;
+}
+.toc__title:hover { color: var(--text); }
+.toc[open] .toc__title { border-bottom: 1px solid var(--line); }
+
+.toc__list {
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  list-style: none;
+}
+.toc__item { margin: 0; }
+.toc__item--h3 { padding-left: var(--space-3); }
+.toc__link {
+  display: block;
+  padding: 0.2rem 0 0.2rem var(--space-2);
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.toc__link:hover { color: var(--text); }
+.toc__link[aria-current="true"] {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (min-width: 78rem) {
+  .post-layout--toc {
+    --toc-width: 12rem;
+    --toc-gap: 2.5rem;
+    display: grid;
+    grid-template-columns: var(--toc-width) minmax(0, 1fr);
+    column-gap: var(--toc-gap);
+    align-items: start;
+    margin-left: calc(-1 * (var(--toc-width) + var(--toc-gap)));
+  }
+  .post-layout--toc .toc {
+    position: sticky;
+    top: var(--space-4);
+    max-height: calc(100vh - 2 * var(--space-4));
+    overflow-y: auto;
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+  .post-layout--toc .toc__title {
+    padding: 0 0 var(--space-2);
+    border: 0;
+    cursor: default;
+    pointer-events: none;
+  }
+  .post-layout--toc .toc__title::marker,
+  .post-layout--toc .toc__title::-webkit-details-marker { content: ""; display: none; }
+  .post-layout--toc .toc__list { padding: 0; }
+}

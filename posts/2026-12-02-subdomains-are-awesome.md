@@ -1,8 +1,8 @@
 ---
 title: "Subdomains - what I learned about hosting public and private apps"
 date: 2026-12-02
-tags: [caddy, selfhosting, githubpages, docker]
-summary: ""
+tags: [selfhosting, caddy, docker, githubpages]
+summary: "Learning about reverse proxy"
 draft: false
 ---
 
