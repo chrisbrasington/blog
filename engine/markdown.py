@@ -9,5 +9,6 @@ EXTENSION_CONFIG = {
 }
 
 
-def render_markdown(text: str) -> str:
-    return md.Markdown(extensions=EXTENSIONS, extension_configs=EXTENSION_CONFIG).convert(text)
+def render_markdown(text: str, extra: list | None = None) -> str:
+    """extra: more Markdown extensions, e.g. engine.images.responsive_images(...)."""
+    return md.Markdown(extensions=[*EXTENSIONS, *(extra or [])], extension_configs=EXTENSION_CONFIG).convert(text)

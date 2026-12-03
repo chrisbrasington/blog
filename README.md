@@ -41,8 +41,35 @@ Markdown body. Fenced code blocks get syntax highlighting:
 ```
 
 - URL is `/posts/<slug>/`. The slug comes from the file name, so renaming the file changes the URL.
-- Images go in `images/` and are linked as `/images/name.png`.
+- Images: see below. Don't drop files into `images/` by hand.
 - Standalone pages (like About) live in `pages/`. `pages/about.md` becomes `/about/`.
+
+### Images
+
+Images are converted to responsive WebP (several widths, metadata stripped, screenshots kept lossless so text stays sharp) and stored per post in `images/<post-slug>/`. The untouched source goes to `originals/<post-slug>/`.
+
+Write a placeholder in the post. It is processed when you close the editor after `new` or `edit`:
+
+```markdown
+![Caddy admin page](clipboard)
+![Caddy admin page](~/Pictures/caddy.png)
+```
+
+becomes `![Caddy admin page](/images/caddy-reverse-proxy-in-docker/caddy-admin-page.webp)`. The file name comes from the alt text.
+
+Or from the command line:
+
+```console
+$ python blog.py image add caddy                       # clipboard -> appended to the post
+$ python blog.py image add caddy shot.png --alt "..."   # a file
+$ python blog.py image add caddy --print                # print the markdown instead of appending
+$ python blog.py image sync                             # process placeholders in every post
+$ python blog.py image status                           # unused images, broken links
+$ python blog.py image prune [--dry-run]                # delete images no post uses
+$ python blog.py image rebuild                          # re-encode after changing settings in engine/images.py
+```
+
+At build time each processed image gets `srcset`, `sizes`, `width`/`height` and lazy loading. The build warns about placeholders and missing files. Clipboard needs `wl-clipboard` or `xclip`.
 
 ## Layout
 
@@ -53,7 +80,7 @@ Markdown body. Fenced code blocks get syntax highlighting:
 | `templates/` | HTML and XML templates. `$name` placeholders, `$$` for a literal `$` |
 | `assets/css/` | One small stylesheet per concern. Load order is set in `engine/config.py` |
 | `assets/js/` | `theme.js` (dark/light), `copy-code.js` (copy button on code blocks) |
-| `engine/` | The build: `config`, `post` (loading), `markdown`, `templates`, `assets` (fingerprints), `pages` (one builder per page type), `build`, `editor` |
+| `engine/` | The build: `config`, `post` (loading), `markdown`, `templates`, `assets` (fingerprints), `pages` (one builder per page type), `build`, `editor`, `images` (WebP processing, clipboard, srcset) |
 | `blog.py` | CLI |
 
 Change colours, fonts and sizes in `assets/css/tokens.css`. Site title, URL and posts per page are in `engine/config.py`.

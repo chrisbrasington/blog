@@ -1,0 +1,55 @@
+{
+  "subdomains-are-awesome/paste-20261202-163219": {
+    "width": 549,
+    "height": 165,
+    "widths": [
+      480,
+      549
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/subdomains-are-awesome/paste-20261202-163219.png",
+    "sha": "cbc0a3504e8b6d9c"
+  },
+  "subdomains-are-awesome/paste-20261202-164011": {
+    "width": 647,
+    "height": 348,
+    "widths": [
+      480,
+      647
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/subdomains-are-awesome/paste-20261202-164011.png",
+    "sha": "7eaa0b776135b14b"
+  },
+  "subdomains-are-awesome/paste-20261202-165247": {
+    "width": 430,
+    "height": 177,
+    "widths": [
+      430
+    ],
+    "encoding": "lossless",
+    "source": "originals/subdomains-are-awesome/paste-20261202-165247.png",
+    "sha": "3b768aa507c0598f"
+  },
+  "subdomains-are-awesome/paste-20261202-165430": {
+    "width": 422,
+    "height": 187,
+    "widths": [
+      422
+    ],
+    "encoding": "lossless",
+    "source": "originals/subdomains-are-awesome/paste-20261202-165430.png",
+    "sha": "69e0a8955c08674f"
+  },
+  "subdomains-are-awesome/paste-20261202-170425": {
+    "width": 773,
+    "height": 426,
+    "widths": [
+      480,
+      773
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/subdomains-are-awesome/paste-20261202-170425.png",
+    "sha": "0b5ab057027166a4"
+  }
+}

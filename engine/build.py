@@ -1,12 +1,14 @@
 """Build the site: clean _site/, copy assets, write every page."""
 from __future__ import annotations
 
+import functools
 import shutil
 from pathlib import Path
 from typing import Callable
 
 from .assets import publish
 from .config import Config
+from .images import Library, responsive_images
 from .markdown import render_markdown
 from .pages import BUILDERS, Site
 from .post import load_pages, load_posts
@@ -23,18 +25,19 @@ def build(config: Config, include_drafts: bool = False, log: Callable[[str], Non
 
     assets = publish(config.assets_dir, out / "assets", config.base)
     if config.images_dir.exists():
-        shutil.copytree(config.images_dir, out / "images", ignore=shutil.ignore_patterns(".gitkeep"))
+        shutil.copytree(config.images_dir, out / "images", ignore=shutil.ignore_patterns(".gitkeep", "manifest.json"))
     for name in ROOT_FILES:
         if (config.root / name).exists():
             shutil.copy2(config.root / name, out / name)
     (out / ".nojekyll").write_text("")
 
+    images = Library(config.root, log=log)
     site = Site(
         config=config,
         posts=load_posts(config.posts_dir, include_drafts),
         pages=load_pages(config.pages_dir),
         templates=Templates(config.templates_dir),
-        render=render_markdown,
+        render=functools.partial(render_markdown, extra=[responsive_images(images.manifest, config.base)]),
         assets=assets,
     )
 
@@ -45,6 +48,9 @@ def build(config: Config, include_drafts: bool = False, log: Callable[[str], Non
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
             written += 1
+
+    for problem in images.missing([p.body for p in site.posts] + [p.body for p in site.pages]):
+        log(f"warning: image {problem}")
 
     drafts = sum(p.draft for p in site.posts)
     note = f" ({drafts} drafts)" if drafts else ""

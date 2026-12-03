@@ -6,6 +6,10 @@
     python blog.py list
     python blog.py build [--drafts]
     python blog.py serve [--port 8000]      (includes drafts)
+
+    python blog.py image add <post> [FILE ...] [--alt TEXT] [--name NAME]   (no FILE = clipboard)
+    python blog.py image sync [post]        process ![alt](clipboard) / ![alt](path) placeholders
+    python blog.py image status | prune [--dry-run] | rebuild [NAME ...]
 """
 from __future__ import annotations
 
@@ -13,17 +17,36 @@ import argparse
 import functools
 import http.server
 import sys
+from pathlib import Path
 
 from engine.build import build
 from engine.config import Config
 from engine.editor import all_posts, find_posts, new_post, open_in_editor
+from engine.images import ImageError, Library, read_clipboard
+from engine.post import load_pages
 
 
 def cmd_new(cfg: Config, args) -> int:
     tags = args.tags.split(",") if args.tags else []
     path = new_post(cfg.posts_dir, args.title, tags)
     print(f"created {path.relative_to(cfg.root)}")
-    return 0 if args.no_edit else open_in_editor(path)
+    if args.no_edit:
+        return 0
+    code = open_in_editor(path)
+    sync_after_edit(cfg, path)
+    return code
+
+
+def sync_after_edit(cfg: Config, path) -> None:
+    """Process any image placeholders written while the editor was open."""
+    post = next(p for p in all_posts(cfg.posts_dir) if p.path == path)
+    try:
+        n = Library(cfg.root).sync(path, post.slug)
+    except ImageError as err:
+        print(f"image: {err}\n  fix the post, then run: python blog.py image sync {post.slug}", file=sys.stderr)
+        return
+    if n:
+        print(f"processed {n} image(s) in {path.name}")
 
 
 def choose(posts):
@@ -42,7 +65,66 @@ def cmd_edit(cfg: Config, args) -> int:
         print(f"no post matches '{args.query}'. Try: python blog.py list")
         return 1
     post = posts[0] if len(posts) == 1 else choose(posts)
-    return open_in_editor(post.path) if post else 1
+    if not post:
+        return 1
+    code = open_in_editor(post.path)
+    sync_after_edit(cfg, post.path)
+    return code
+
+
+def pick_post(cfg: Config, query: str):
+    posts = find_posts(cfg.posts_dir, query) if query else all_posts(cfg.posts_dir)
+    if not posts:
+        raise ValueError(f"no post matches '{query}'. Try: python blog.py list")
+    post = posts[0] if len(posts) == 1 else choose(posts)
+    if not post:
+        raise ValueError("no post picked")
+    return post
+
+
+def all_texts(cfg: Config) -> list[str]:
+    return [p.body for p in all_posts(cfg.posts_dir)] + [p.body for p in load_pages(cfg.pages_dir)]
+
+
+def cmd_image(cfg: Config, args) -> int:
+    lib = Library(cfg.root)
+    if args.action == "add":
+        if args.post and Path(args.post).expanduser().is_file():  # `image add shot.png`: no post given
+            args.files, args.post = [args.post, *args.files], ""
+        post = pick_post(cfg, args.post)
+        sources = [Path(f).expanduser() for f in args.files] or [read_clipboard()]
+        lines = []
+        for src in sources:
+            name = args.name if len(sources) == 1 else ""
+            url = lib.add(post.slug, src, name=name or args.alt[:60])
+            lines.append(f"![{args.alt}]({url})")
+        snippet = "\n\n".join(lines)
+        if args.print:
+            print(snippet)
+        else:
+            text = post.path.read_text(encoding="utf-8").rstrip("\n")
+            post.path.write_text(f"{text}\n\n{snippet}\n", encoding="utf-8")
+            print(f"appended to {post.path.name}:\n{snippet}")
+    elif args.action == "sync":
+        targets = [pick_post(cfg, args.post)] if args.post else all_posts(cfg.posts_dir)
+        pages = [] if args.post else load_pages(cfg.pages_dir)
+        total = sum(lib.sync(p.path, p.slug) for p in [*targets, *pages])
+        print(f"processed {total} image placeholder(s)")
+    elif args.action == "status":
+        texts = all_texts(cfg)
+        print(f"processed images: {len(lib.manifest.entries)}")
+        unused, missing = lib.unused(texts), lib.missing(texts)
+        print(f"\nnot used by any post: {len(unused)}" + ("  (python blog.py image prune)" if unused else ""))
+        for k in unused:
+            print(f"  {k}")
+        print(f"\nlinks that need attention: {len(missing)}")
+        for m in missing:
+            print(f"  {m}")
+    elif args.action == "prune":
+        lib.prune(all_texts(cfg), dry_run=args.dry_run, originals=args.originals)
+    elif args.action == "rebuild":
+        lib.rebuild(args.names)
+    return 0
 
 
 def cmd_list(cfg: Config, args) -> int:
@@ -83,6 +165,26 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("query", nargs="?", default="", help="part of the slug or title")
     s.set_defaults(run=cmd_edit)
 
+    s = sub.add_parser("image", help="add images to a post as responsive WebP",
+                       description="Images become responsive WebP in images/<post-slug>/. "
+                                   "Originals are kept in originals/.")
+    act = s.add_subparsers(dest="action", required=True)
+    a = act.add_parser("add", help="process files (or the clipboard) and append them to a post")
+    a.add_argument("post", nargs="?", default="", help="part of the slug or title; blank = pick")
+    a.add_argument("files", nargs="*", help="image files; none = the clipboard")
+    a.add_argument("--alt", default="", help="alt text (describe the image)")
+    a.add_argument("--name", default="", help="file name, default from alt text or the source name")
+    a.add_argument("--print", action="store_true", help="print the markdown instead of appending it")
+    a = act.add_parser("sync", help="process ![alt](clipboard) and ![alt](path) placeholders")
+    a.add_argument("post", nargs="?", default="", help="default: every post and page")
+    act.add_parser("status", help="unused images and broken links")
+    a = act.add_parser("prune", help="delete processed images no post uses (originals kept)")
+    a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--originals", action="store_true", help="delete their originals too")
+    a = act.add_parser("rebuild", help="re-encode from originals/ after changing settings")
+    a.add_argument("names", nargs="*", help="slug/name, default all")
+    s.set_defaults(run=cmd_image)
+
     s = sub.add_parser("list", help="list all posts, newest first")
     s.set_defaults(run=cmd_list)
 
@@ -100,7 +202,7 @@ def main(argv=None) -> int:
     args = parser().parse_args(argv)
     try:
         return args.run(Config(), args)
-    except (ValueError, FileExistsError, FileNotFoundError, KeyError) as err:
+    except (ValueError, FileExistsError, FileNotFoundError, KeyError, ImageError) as err:
         print(f"error: {err}", file=sys.stderr)
         return 1
 
