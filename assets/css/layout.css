@@ -23,6 +23,7 @@
   font-size: var(--step--1);
 }
 .footer p { margin: 0; }
+.footer p + p { margin-top: var(--space-1); }
 
 .page-head { margin-bottom: var(--space-5); }
 .page-title { margin: 0; font-size: var(--step-3); }

@@ -119,3 +119,7 @@ One-time setup:
 ## Fonts
 
 DotGothic16 and Atkinson Hyperlegible, both under the SIL Open Font License (`assets/fonts/OFL-*.txt`).
+
+## License
+
+Code (engine, templates, CSS, JS) is MIT. Posts, pages and images are © Christopher Brasington, all rights reserved. Fonts are SIL OFL. Details in [LICENSE](LICENSE) and [CONTENT-LICENSE.md](CONTENT-LICENSE.md).
