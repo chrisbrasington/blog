@@ -191,10 +191,18 @@ def post_pages(site: Site) -> Iterator[Output]:
                                          dir=direction, label=label, title=esc(p.title), rel=rel)
 
         contents = toc(site, site.html(post))
+        side_links = "".join(
+            site.templates.render("partials/side-nav-link.html", href=site.href(p.url), dir=d,
+                                  label=label, title=esc(p.title), rel=rel)
+            for p, d, label, rel in ((older, "older", "older", "prev"),
+                                     (newer, "newer", "newer", "next")) if p)
+        side_nav = site.templates.render("partials/side-nav.html", links=side_links) if side_links else ""
+        side = (site.templates.render("partials/post-side.html", toc=contents, nav=side_nav)
+                if contents or side_nav else "")
         body = site.templates.render(
             "post.html",
-            toc=contents,
-            layout_mod=" post-layout--toc" if contents else "",
+            side=side,
+            layout_mod=" post-layout--side" if side else "",
             title=esc(post.title),
             iso=post.date.isoformat(),
             date=nice_date(post.date),

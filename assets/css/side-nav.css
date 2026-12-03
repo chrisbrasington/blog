@@ -1,0 +1,50 @@
+/* Older/newer links in the post sidebar, under the table of contents.
+   Wide screens only: narrow screens use the links at the end of the post. */
+.side-nav { display: none; }
+
+@media (min-width: 78rem) {
+  .side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--line);
+  }
+  .post-side > .side-nav:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  .side-nav__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-decoration: none;
+  }
+  .side-nav__dir {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--accent);
+  }
+  /* arrows drawn here, in the body font, so they read at a glance */
+  .side-nav__link--older .side-nav__dir::before,
+  .side-nav__link--newer .side-nav__dir::after {
+    font-family: var(--font-body);
+    font-size: 1.5em;
+    line-height: 1;
+  }
+  .side-nav__link--older .side-nav__dir::before { content: "\2190"; }
+  .side-nav__link--newer .side-nav__dir::after { content: "\2192"; }
+  .side-nav__link:hover .side-nav__dir { color: var(--text); }
+  .side-nav__title {
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  .side-nav__link:hover .side-nav__title {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+}

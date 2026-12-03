@@ -29,6 +29,7 @@ class Config:
         "css/callouts.css",
         "css/code.css",
         "css/toc.css",
+        "css/side-nav.css",
     )
     head_js: tuple[str, ...] = ("js/theme.js",)  # runs before paint
     body_js: tuple[str, ...] = ("js/copy-code.js", "js/toc.js")

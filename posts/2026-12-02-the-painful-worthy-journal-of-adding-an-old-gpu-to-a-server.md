@@ -1,5 +1,5 @@
 ---
-title: "The painful, heroic journey of adding an old 1060 GPU to a server"
+title: "The painful, heroic journey of adding an old 1060 GPU to a linux server"
 date: 2026-12-02
 tags: [selfhosting, docker, nvidia, amd]
 summary: "Outdated hardware can be powerful and a pain"

@@ -1,7 +1,7 @@
 /* Table of contents on post pages.
    Narrow screens: a collapsed "Contents" box above the post.
-   Wide screens: a sticky column in the left margin; the post column stays
-   aligned with the header because the grid is pulled left by the TOC's width. */
+   Wide screens: a sticky column (.post-side) in the left margin; the post column
+   stays aligned with the header because the grid is pulled left by its width. */
 .toc {
   margin-bottom: var(--space-5);
   border: 1px solid var(--line);
@@ -40,31 +40,33 @@
 }
 
 @media (min-width: 78rem) {
-  .post-layout--toc {
-    --toc-width: 12rem;
-    --toc-gap: 2.5rem;
+  .post-layout--side {
+    --side-width: 12rem;
+    --side-gap: 2.5rem;
     display: grid;
-    grid-template-columns: var(--toc-width) minmax(0, 1fr);
-    column-gap: var(--toc-gap);
+    grid-template-columns: var(--side-width) minmax(0, 1fr);
+    column-gap: var(--side-gap);
     align-items: start;
-    margin-left: calc(-1 * (var(--toc-width) + var(--toc-gap)));
+    margin-left: calc(-1 * (var(--side-width) + var(--side-gap)));
   }
-  .post-layout--toc .toc {
+  .post-side {
     position: sticky;
     top: var(--space-4);
     max-height: calc(100vh - 2 * var(--space-4));
     overflow-y: auto;
+  }
+  .post-side .toc {
     margin: 0;
     border: 0;
     background: none;
   }
-  .post-layout--toc .toc__title {
+  .post-side .toc__title {
     padding: 0 0 var(--space-2);
     border: 0;
     cursor: default;
     pointer-events: none;
   }
-  .post-layout--toc .toc__title::marker,
-  .post-layout--toc .toc__title::-webkit-details-marker { content: ""; display: none; }
-  .post-layout--toc .toc__list { padding: 0; }
+  .post-side .toc__title::marker,
+  .post-side .toc__title::-webkit-details-marker { content: ""; display: none; }
+  .post-side .toc__list { padding: 0; }
 }
