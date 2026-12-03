@@ -48,5 +48,3 @@ For DNS I've resolved to use tailnet split DNS for `home.chrisincode.com` to res
 From this foundation you can really go ham on any container having a nice subdomain url. And not even containers. `plex.home/` is my server but `sunshine.home/` is my gaming PC for [sunshine](https://sunshine.lizardbyte.dev/)/moonlight streaming.
 
 ![](/images/subdomains-are-awesome/paste-20261202-170425.webp)
-
-![](/images/subdomains-are-awesome/blog-preview-2.webp)
