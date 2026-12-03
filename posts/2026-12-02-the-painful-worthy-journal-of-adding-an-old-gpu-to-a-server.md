@@ -5,7 +5,7 @@ tags: [selfhosting, docker, nvidia, amd]
 summary: "Outdated hardware can be powerful and a pain"
 ---
 
-In 2026, I've been [#amd](/tags/amd/) team RED for years since `amdgpu` support in the linux kernel is easy-peasy. But I had old tech lying around, so you know how that goes..
+In 2026, I've been [#amd](/tags/amd/) team RED for years since `amdgpu` support in the linux kernel is easy-peasy. But I had old  [#nvidia](/tags/nvidia/) tech lying around, so you know how that goes..
 
 ## GTX 1060ti 6GB in a server
 
