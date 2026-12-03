@@ -11,6 +11,18 @@
     "source": "originals/subdomains-are-awesome/blog-preview.png",
     "sha": "3472ce60354eca7f"
   },
+  "subdomains-are-awesome/blog-preview-2": {
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/subdomains-are-awesome/blog-preview-2.png",
+    "sha": "8438348c8754d6a4"
+  },
   "subdomains-are-awesome/nextfest-preview": {
     "width": 1200,
     "height": 630,

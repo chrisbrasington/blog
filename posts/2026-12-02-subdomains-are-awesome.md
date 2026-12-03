@@ -49,3 +49,4 @@ From this foundation you can really go ham on any container having a nice subdom
 
 ![](/images/subdomains-are-awesome/paste-20261202-170425.webp)
 
+![](/images/subdomains-are-awesome/blog-preview-2.webp)
