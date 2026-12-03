@@ -1,7 +1,7 @@
 ---
 title: "Subdomains - what I learned about hosting public and private apps"
 date: 2026-12-02
-tags: [docker, caddy, selfhosting, githubpages]
+tags: [caddy, selfhosting, githubpages, docker]
 summary: ""
 draft: false
 ---
@@ -14,17 +14,27 @@ I generally knew that domains and subdomains can be linked to repos in github, s
 - [blog.chrisincode.com](https://blog.chrisincode.com/) - public, blog, github pages
 - [nextfest.chrisincode.com](https://nextfest.chrisincode.com/) - public, gaming journal, github pages
 
+ [![chrisincode.com link preview](/images/subdomains-are-awesome/paste-20261202-182821.webp)](https://chrisincode.com/)
+  [![blog.chrisincode.com link preview](/images/subdomains-are-awesome/blog-preview.webp)](https://blog.chrisincode.com/)
+  [![nextfest.chrisincode.com link 
+  preview](/images/subdomains-are-awesome/nextfest-preview.webp)](https://nextfest.chrisincode.com/)
+  {: .pair }
+
 And self-hosted
 
 - [chrisandcodie.com](https://chrisandcodie.com/) - public, self-hosted
+
+[![chris and codie link preview](/images/subdomains-are-awesome/paste-20261202-183542.webp)](https://www.chrisandcodie.com)
 
 ## Private Apps
 
 But I didn't realize was how powerfully I could utilize subdomains via `Caddy` for private infrastructure.
 
 ![](/images/subdomains-are-awesome/paste-20261202-165430.webp)
+![](/images/subdomains-are-awesome/paste-20261202-183829.webp)
+  {: .pair }
 
-Now `notes.home.*` is private because I never let it outside my home.* network. Flatnoes is a container running on port 8080 and in Caddyfile, it looks like
+`notes.home.*` and `retro.home.*` are private because I never let it outside my `home.*` network. [Flatnotes](https://github.com/Dullage/flatnotes) is a container running on port 8080 and in Caddyfile, it looks like
 
 ```
      @notes host notes.home.chrisincode.com
@@ -38,3 +48,4 @@ For DNS I've resolved to use tailnet split DNS for `home.chrisincode.com` to res
 From this foundation you can really go ham on any container having a nice subdomain url. And not even containers. `plex.home/` is my server but `sunshine.home/` is my gaming PC for [sunshine](https://sunshine.lizardbyte.dev/)/moonlight streaming.
 
 ![](/images/subdomains-are-awesome/paste-20261202-170425.webp)
+

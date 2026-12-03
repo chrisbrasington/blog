@@ -1,35 +1,27 @@
 {
-  "subdomains-are-awesome/paste-20261202-163219": {
-    "width": 549,
-    "height": 165,
+  "subdomains-are-awesome/blog-preview": {
+    "width": 1200,
+    "height": 630,
     "widths": [
       480,
-      549
+      800,
+      1200
     ],
     "encoding": "lossless/lossy",
-    "source": "originals/subdomains-are-awesome/paste-20261202-163219.png",
-    "sha": "cbc0a3504e8b6d9c"
+    "source": "originals/subdomains-are-awesome/blog-preview.png",
+    "sha": "3472ce60354eca7f"
   },
-  "subdomains-are-awesome/paste-20261202-164011": {
-    "width": 647,
-    "height": 348,
+  "subdomains-are-awesome/nextfest-preview": {
+    "width": 1200,
+    "height": 630,
     "widths": [
       480,
-      647
+      800,
+      1200
     ],
-    "encoding": "lossless/lossy",
-    "source": "originals/subdomains-are-awesome/paste-20261202-164011.png",
-    "sha": "7eaa0b776135b14b"
-  },
-  "subdomains-are-awesome/paste-20261202-165247": {
-    "width": 430,
-    "height": 177,
-    "widths": [
-      430
-    ],
-    "encoding": "lossless",
-    "source": "originals/subdomains-are-awesome/paste-20261202-165247.png",
-    "sha": "3b768aa507c0598f"
+    "encoding": "lossy",
+    "source": "originals/subdomains-are-awesome/nextfest-preview.jpg",
+    "sha": "2aa0aec997916e2d"
   },
   "subdomains-are-awesome/paste-20261202-165430": {
     "width": 422,
@@ -51,5 +43,40 @@
     "encoding": "lossless/lossy",
     "source": "originals/subdomains-are-awesome/paste-20261202-170425.png",
     "sha": "0b5ab057027166a4"
+  },
+  "subdomains-are-awesome/paste-20261202-182821": {
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "encoding": "lossy",
+    "source": "originals/subdomains-are-awesome/paste-20261202-182821.png",
+    "sha": "ce4947fb1b6757ad"
+  },
+  "subdomains-are-awesome/paste-20261202-183542": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/subdomains-are-awesome/paste-20261202-183542.png",
+    "sha": "f47cd4c916be300f"
+  },
+  "subdomains-are-awesome/paste-20261202-183829": {
+    "width": 455,
+    "height": 339,
+    "widths": [
+      455
+    ],
+    "encoding": "lossless",
+    "source": "originals/subdomains-are-awesome/paste-20261202-183829.png",
+    "sha": "7399a740eb87a7db"
   }
 }

@@ -87,7 +87,7 @@ def all_texts(cfg: Config) -> list[str]:
 
 
 def cmd_image(cfg: Config, args) -> int:
-    lib = Library(cfg.root)
+    lib = Library(cfg.root, log=lambda m: print(m, file=sys.stderr))  # stdout stays clean for --print
     if args.action == "add":
         if args.post and Path(args.post).expanduser().is_file():  # `image add shot.png`: no post given
             args.files, args.post = [args.post, *args.files], ""

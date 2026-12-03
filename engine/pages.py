@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Callable, Iterator
@@ -19,7 +20,7 @@ from .templates import Templates
 Output = tuple[str, str]
 Builder = Callable[["Site"], Iterator[Output]]
 
-RESERVED = {"posts", "tags", "page", "assets", "images"}
+RESERVED = {"posts", "tags", "page", "assets", "images", "cards"}
 
 
 @dataclass
@@ -30,6 +31,7 @@ class Site:
     templates: Templates
     render: Callable[[str], str]  # markdown -> html
     assets: dict[str, str]  # asset path -> fingerprinted url
+    cards: dict[str, str] = field(default_factory=dict)  # page url -> preview image url ("/" = default)
     _html: dict = field(default_factory=dict, init=False, repr=False)
 
     def html(self, item: Post | Page) -> str:
@@ -63,13 +65,25 @@ def tag_url(tag: str) -> str:
     return f"/tags/{tag}/"
 
 
+def excerpt(body_html: str, limit: int = 160) -> str:
+    """Plain text of the first paragraph, for previews when a post has no summary."""
+    match = re.search(r"<p>(.*?)</p>", body_html, re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", "", match.group(1) if match else ""))
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
+
+
 def nice_date(d: dt.date) -> str:
     return d.isoformat()
 
 
 def layout(site: Site, *, title: str, content: str, url: str, section: str = "",
-           description: str = "") -> str:
+           description: str = "", article: Post | None = None) -> str:
     c, t = site.config, site.templates
+    description = esc(description or c.description)
+    image = site.cards.get(url) or site.cards.get("/", "")
 
     def current(name: str) -> str:
         return ' aria-current="page"' if name == section else ""
@@ -77,7 +91,13 @@ def layout(site: Site, *, title: str, content: str, url: str, section: str = "",
     return t.render(
         "base.html",
         page_title=esc(f"{title} | {c.title}" if title else c.title),
-        description=esc(description or c.description),
+        description=description,
+        og_title=esc(title or c.title),
+        og_type="article" if article else "website",
+        og_image=t.render("partials/og-image.html", image=esc(image), alt=esc(title or c.title)) if image else "",
+        og_article=t.render("partials/og-article.html", published=article.date.isoformat(),
+                            tags="".join(t.render("partials/og-tag.html", tag=esc(x)) for x in article.tags))
+        if article else "",
         canonical=esc(site.absolute(url)),
         site_title=esc(c.title),
         base=c.base,
@@ -169,7 +189,8 @@ def post_pages(site: Site) -> Iterator[Output]:
             home=site.href("/"),
         )
         yield out_file(post.url), layout(site, title=post.title, content=body, url=post.url,
-                                         section="posts", description=post.summary)
+                                         section="posts", description=post.summary or excerpt(site.html(post)),
+                                         article=post)
 
 
 def _by_tag(posts: list[Post]) -> dict[str, list[Post]]:

@@ -74,6 +74,19 @@
   border-radius: var(--radius);
 }
 
+/* Two images side by side: end the paragraph with {: .pair } */
+.prose .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.prose .pair img { width: 100%; }
+
+@media (max-width: 36rem) {
+  .prose .pair { grid-template-columns: 1fr; }  /* stack on phones */
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;

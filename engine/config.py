@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 @dataclass(frozen=True)
 class Config:
     title: str = "chrisincode // blog"
-    description: str = "Homelab, self-hosting and programming notes. Things I set up, broke and fixed."
-    author: str = "chrisincode"
+    description: str = "Homelab, self-hosting and programming notes."
+    author: str = "Christopher Brasington"
     url: str = "https://blog.chrisincode.com"  # no trailing slash
     base: str = ""  # path prefix if the site is not at the domain root, e.g. "/blog"
     per_page: int = 10

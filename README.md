@@ -87,6 +87,10 @@ Change colours, fonts and sizes in `assets/css/tokens.css`. Site title, URL and 
 
 To add a page type, write a builder in `engine/pages.py` that yields `(path, text)` and add it to `BUILDERS`.
 
+## Link previews
+
+Sharing a link in Discord, Slack, iMessage and similar shows a card. Each build draws a 1200x630 PNG in `_site/cards/` (`engine/cards.py`): one for the home page, used by every non-post page, and one per post with its title, date and tags. The preview text is the post's `summary`, or its first paragraph when `summary` is empty. Card URLs carry `?v=<hash>` too, so an edited title shows up instead of the old cached card.
+
 ## Cache busting
 
 Every CSS/JS file is linked as `file.css?v=<hash>`, where the hash comes from the file's contents. Edit a stylesheet, rebuild, and every page points to a new URL, so browsers fetch the new version. Nothing to bump by hand.

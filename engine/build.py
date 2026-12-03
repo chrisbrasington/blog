@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Callable
 
 from .assets import publish
+from .cards import Cards
 from .config import Config
 from .images import Library, responsive_images
 from .markdown import render_markdown
@@ -40,6 +41,7 @@ def build(config: Config, include_drafts: bool = False, log: Callable[[str], Non
         render=functools.partial(render_markdown, extra=[responsive_images(images.manifest, config.base)]),
         assets=assets,
     )
+    site.cards = Cards(config.assets_dir / "fonts", out / "cards", site.absolute("")).build(config.description, site.posts)
 
     written = 0
     for builder in BUILDERS:

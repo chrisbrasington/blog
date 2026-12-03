@@ -8,11 +8,16 @@
   <link rel="canonical" href="$canonical">
   <link rel="alternate" type="application/atom+xml" title="$site_title" href="$base/feed.xml">
   <link rel="icon" type="image/svg+xml" href="$favicon">
-  <meta property="og:title" content="$page_title">
+  <meta name="theme-color" content="#ffb000">
+  <meta property="og:site_name" content="$site_title">
+  <meta property="og:title" content="$og_title">
   <meta property="og:description" content="$description">
   <meta property="og:url" content="$canonical">
-  <meta property="og:type" content="website">
-$head_scripts
+  <meta property="og:type" content="$og_type">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$og_title">
+  <meta name="twitter:description" content="$description">
+$og_image$og_article$head_scripts
 $styles
 </head>
 <body>
@@ -36,7 +41,7 @@ $content
   </main>
 
   <footer class="wrap footer">
-    <p>$author, $year. Written in markdown, built with a small Python script.</p>
+    <p>$author, $year. Written in markdown, built with a <a href="https://github.com/chrisbrasington/blog">small Python script.</a></p>
   </footer>
 $scripts
 </body>
