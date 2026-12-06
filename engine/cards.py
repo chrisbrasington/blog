@@ -1,7 +1,9 @@
 """Link preview cards (Open Graph images) for Discord, Slack, iMessage and friends.
 
 Each build draws a 1200x630 PNG for the home page and for every post, in the
-site's colours. URLs carry ?v=<hash> so chat apps refetch a card that changed.
+site's colours. A post with images gets its first two raster images instead
+(one fills the card, two sit side by side); SVGs and remote images are skipped.
+URLs carry ?v=<hash> so chat apps refetch a card that changed.
 """
 from __future__ import annotations
 
@@ -9,10 +11,14 @@ import hashlib
 import io
 from pathlib import Path
 
+from .images import IMAGE_REF
 from .post import Post
 
 W, H = 1200, 630
 PAD = 72
+GAP = 6  # between two images
+MAX_IMAGES = 2
+RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif")
 
 BG = "#161821"
 LINE = "#2d3141"
@@ -25,11 +31,12 @@ TEXT_FONT = "AtkinsonHyperlegible-Regular.ttf"
 
 
 class Cards:
-    def __init__(self, fonts_dir: Path, out_dir: Path, site_url: str):
+    def __init__(self, fonts_dir: Path, out_dir: Path, site_url: str, root: Path):
         from PIL import ImageFont
 
         self._font = lambda name, size: ImageFont.truetype(str(fonts_dir / name), size)
         self.out_dir = out_dir
+        self.root = root  # site source root; /images/... resolves under it
         self.site_url = site_url  # absolute, with base path
 
     # ---------- drawing ----------
@@ -87,13 +94,41 @@ class Cards:
         img.save(buf, "PNG", optimize=True)
         return buf.getvalue()
 
+    def post_images(self, body: str) -> list[Path]:
+        """Local raster images a post links, in order, at most MAX_IMAGES."""
+        found: list[Path] = []
+        for m in IMAGE_REF.finditer(body):
+            src = m.group("src").strip("<>")
+            if not src.startswith("/images/") or not src.lower().endswith(RASTER):
+                continue
+            path = self.root / src.lstrip("/")
+            if path.is_file() and path not in found:
+                found.append(path)
+                if len(found) == MAX_IMAGES:
+                    break
+        return found
+
+    def draw_images(self, paths: list[Path]) -> bytes:
+        from PIL import Image, ImageOps
+
+        img = Image.new("RGB", (W, H), BG)
+        slot = (W - GAP * (len(paths) - 1)) // len(paths)
+        for i, path in enumerate(paths):
+            with Image.open(path) as src:
+                tile = ImageOps.fit(src.convert("RGB"), (slot, H), Image.LANCZOS)
+            img.paste(tile, (i * (slot + GAP), 0))
+
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=85, optimize=True, progressive=True)
+        return buf.getvalue()
+
     # ---------- files ----------
 
-    def write(self, name: str, png: bytes) -> str:
+    def write(self, name: str, data: bytes, ext: str = "png") -> str:
         self.out_dir.mkdir(parents=True, exist_ok=True)
-        (self.out_dir / f"{name}.png").write_bytes(png)
-        version = hashlib.sha256(png).hexdigest()[:8]
-        return f"{self.site_url}/cards/{name}.png?v={version}"
+        (self.out_dir / f"{name}.{ext}").write_bytes(data)
+        version = hashlib.sha256(data).hexdigest()[:8]
+        return f"{self.site_url}/cards/{name}.{ext}?v={version}"
 
     def build(self, site_description: str, posts: list[Post]) -> dict[str, str]:
         """Return {page url: absolute card url}. "/" is the default for every other page."""
@@ -101,5 +136,7 @@ class Cards:
         urls = {"/": self.write("site", self.draw(site_description, domain))}
         for post in posts:
             footer = "   ".join([post.date.isoformat(), *(f"#{t}" for t in post.tags)])
-            urls[post.url] = self.write(post.slug, self.draw(post.title, footer))
+            images = self.post_images(post.body)
+            urls[post.url] = (self.write(post.slug, self.draw_images(images), "jpg") if images
+                              else self.write(post.slug, self.draw(post.title, footer)))
         return urls
