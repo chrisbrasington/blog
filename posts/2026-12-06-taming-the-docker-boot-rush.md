@@ -1,7 +1,7 @@
 ---
 title: "Taming the Docker boot rush"
 date: 2026-12-06
-tags: [selfhosting, docker, homelab]
+tags: [selfhosting, docker]
 summary: "Every container starts at once after a reboot. cpu_shares lets the important ones go first."
 draft: true
 ---
