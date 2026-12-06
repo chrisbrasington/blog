@@ -90,7 +90,7 @@ Kinds: `note`, `info`, `tip`, `important`, `warning`, `caution`, `disclaimer`. E
 | `pages/` | Standalone pages |
 | `templates/` | HTML and XML templates. `$name` placeholders, `$$` for a literal `$` |
 | `assets/css/` | One small stylesheet per concern. Load order is set in `engine/config.py` |
-| `assets/js/` | `theme.js` (dark/light), `copy-code.js` (copy button on code blocks) |
+| `assets/js/` | `theme.js` (dark/light), `copy-code.js` (copy button on code blocks), `toc.js`, `lightbox.js` (click a post image on desktop to view it full size; arrow keys step through a `.pair`; images inside links are skipped) |
 | `engine/` | The build: `config`, `post` (loading), `markdown`, `templates`, `assets` (fingerprints), `pages` (one builder per page type), `build`, `editor`, `images` (WebP processing, clipboard, srcset) |
 | `blog.py` | CLI |
 

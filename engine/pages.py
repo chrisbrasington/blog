@@ -75,11 +75,11 @@ def excerpt(body_html: str, limit: int = 160) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
 
 
-HEADING = re.compile(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
+HEADING = re.compile(r'<h([234]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
 
 
 def toc(site: Site, body_html: str, minimum: int = 2) -> str:
-    """Contents list from the h2/h3 headings in a post. Empty if there are too few."""
+    """Contents list from the h2/h3/h4 headings in a post. Empty if there are too few."""
     rows = [{"level": level, "id": esc(anchor),
              "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split()))}
             for level, anchor, inner in HEADING.findall(body_html)]

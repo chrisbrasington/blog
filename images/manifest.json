@@ -1,4 +1,28 @@
 {
+  "fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4": {
+    "width": 1280,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "encoding": "lossy",
+    "source": "originals/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4.jpg",
+    "sha": "916c6bc59f5833c8"
+  },
+  "fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/sulfur-5x4": {
+    "width": 1280,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "encoding": "lossy",
+    "source": "originals/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/sulfur-5x4.jpg",
+    "sha": "d1d8d736cf075b82"
+  },
   "subdomains-are-awesome/blog-preview": {
     "width": 1200,
     "height": 630,

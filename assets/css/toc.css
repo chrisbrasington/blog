@@ -25,6 +25,7 @@
 }
 .toc__item { margin: 0; }
 .toc__item--h3 { padding-left: var(--space-3); }
+.toc__item--h4 { padding-left: calc(var(--space-3) * 2); }
 .toc__link {
   display: block;
   padding: 0.2rem 0 0.2rem var(--space-2);

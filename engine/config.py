@@ -30,9 +30,10 @@ class Config:
         "css/code.css",
         "css/toc.css",
         "css/side-nav.css",
+        "css/lightbox.css",
     )
     head_js: tuple[str, ...] = ("js/theme.js",)  # runs before paint
-    body_js: tuple[str, ...] = ("js/copy-code.js", "js/toc.js")
+    body_js: tuple[str, ...] = ("js/copy-code.js", "js/toc.js", "js/lightbox.js")
     favicon: str = "img/favicon.svg"
 
     root: Path = ROOT

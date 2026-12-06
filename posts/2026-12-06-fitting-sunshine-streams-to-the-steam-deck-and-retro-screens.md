@@ -38,7 +38,19 @@ When the Deck disconnects:
 
 **Other devices too.** The same idea works for any client. I have a second setup for retro games that sends a squarer (5:4), old-school resolution (1280x1024) to an older low-end machine with that kind of monitor. This one benefits the most. A widescreen stream on a 5:4 screen leaves big black bars, and sending 5:4 from the start gets rid of them. In the repo, that's `retro_connect.sh` and `retro_disconnect.sh`. They work the same way as the Steam Deck scripts but use `RETRO_MODE` from the config.
 
-## The config
+### Not every game plays along, but it's awesome when they can
+
+Not all games support resolutions that aren't 16:9. Most of the time, a game that doesn't will fall back to 1280x720, and you get black bars anyway.
+
+Ultrawide mods are an interesting exception. Many of them also work at 16:10 and 5:4, so even a retro resolution works, because the mod removes the game's fixed aspect ratio. That applies when playing natively and on the stream host. [Silksong](https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/) is a great example: with [this ultrawide mod](https://www.nexusmods.com/hollowknightsilksong/mods/32) I can play it at 5:4, and it's a different experience of the game. [Sulfur](https://store.steampowered.com/app/2124120/SULFUR/) supports 5:4 natively (I scaled up the UI from the menu).
+
+![Hollow Knight: Silksong at 1280x1024 with the ultrawide mod](/images/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4.webp)
+![Sulfur at 1280x1024 with the UI scaled up](/images/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/sulfur-5x4.webp)
+{: .pair }
+
+## The Scripts
+
+### Config
 
 Each script reads one small config file. Monitor names come from `kscreen-doctor -o` (more on that below).
 
@@ -58,7 +70,7 @@ RESTORE_MODE="1920x1080@60"
 PRIMARY_MONITOR="DP-3"
 ```
 
-## Connect script
+### Connect script
 
 ```bash
 #!/bin/bash
@@ -89,7 +101,7 @@ fi
 
 One `kscreen-doctor` call does both jobs: it sets the mode and makes the monitor primary. The last block checks whether Big Picture is already open, so it doesn't launch it twice.
 
-## Disconnect script
+### Disconnect script
 
 ```bash
 #!/bin/bash
@@ -118,7 +130,7 @@ setsid steam steam://open/games >/dev/null 2>&1 &
 
 This is the connect script in reverse.
 
-## Hooking it into Sunshine
+### apps.json - hooking it into Sunshine
 
 Sunshine keeps its list of apps in `~/.config/sunshine/apps.json`. Each app can have a `prep-cmd` with two parts:
 
@@ -146,7 +158,7 @@ Sunshine keeps its list of apps in `~/.config/sunshine/apps.json`. Each app can 
 
 On the Deck, I open Moonlight and pick "Steam Deck Desktop." Sunshine runs the connect script, the monitor switches to 1280x800, and Big Picture opens. When I quit the stream, Sunshine runs the disconnect script and my desk goes back to normal.
 
-### It's a choice, not a default
+#### It’s a choice, not a default
 
 Each entry in `apps.json` shows up as its own tile in Moonlight. The resolution switch only happens when I pick the "Steam Deck Desktop" tile. Connecting doesn't trigger it by itself.
 
