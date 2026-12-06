@@ -22,6 +22,18 @@ $ python blog.py build               # writes _site/, drafts left out
 
 `new` creates `posts/YYYY-MM-DD-slug.md` as a draft and opens `$EDITOR`. Set `draft: false` to publish.
 
+### Preview in Docker
+
+To check drafts from another device (phone, laptop) before pushing, on whichever machine has the repo:
+
+```console
+$ docker compose up -d --build    # then open http://<hostname>:8000
+$ docker compose logs -f          # see rebuilds
+$ docker compose down
+```
+
+It serves the site with drafts and rebuilds when posts, pages, templates, assets or images change (`blog.py serve --watch`). Restart it after changing `engine/`. `PREVIEW_PORT=8080 docker compose up -d` picks another port. It doesn't start at boot.
+
 ### Post format
 
 ```markdown

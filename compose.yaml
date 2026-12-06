@@ -1,0 +1,25 @@
+# Draft preview of the blog, reachable from other machines on the network.
+# Builds with drafts included and rebuilds when posts, pages, templates,
+# assets or images change. The live site is still GitHub Pages.
+#
+#   docker compose up -d --build    then open http://<this machine's hostname>:8000
+#   docker compose logs -f          watch rebuilds
+#   docker compose down             stop it
+#
+# Set PREVIEW_PORT to use another port, e.g. PREVIEW_PORT=8080 docker compose up -d
+
+services:
+  preview:
+    build:
+      context: .
+      dockerfile: Dockerfile.preview
+    container_name: blog-preview
+    user: "${UID:-1000}:${GID:-1000}"   # so _site/ is owned by you, not root
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"             # show build output in docker logs right away
+    volumes:
+      - .:/blog
+    ports:
+      - "${PREVIEW_PORT:-8000}:8000"
+    restart: "no"                       # on demand only; don't start at boot

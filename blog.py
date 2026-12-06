@@ -5,7 +5,7 @@
     python blog.py edit [part-of-slug]
     python blog.py list
     python blog.py build [--drafts]
-    python blog.py serve [--port 8000] [--host 0.0.0.0]      (includes drafts)
+    python blog.py serve [--port 8000] [--host 0.0.0.0] [--watch]      (includes drafts)
 
     python blog.py image add <post> [FILE ...] [--alt TEXT] [--name NAME]   (no FILE = clipboard)
     python blog.py image sync [post]        process ![alt](clipboard) / ![alt](path) placeholders
@@ -17,6 +17,8 @@ import argparse
 import functools
 import http.server
 import sys
+import threading
+import time
 from pathlib import Path
 
 from engine.build import build
@@ -139,11 +141,47 @@ def cmd_build(cfg: Config, args) -> int:
     return 0
 
 
+# What --watch looks at. Engine code isn't here: Python doesn't reload it, so
+# restart serve after changing engine/.
+WATCHED_DIRS = ("posts", "pages", "templates", "assets", "images")
+
+
+def source_snapshot(cfg: Config) -> set:
+    """Every watched file with its modification time; changes when anything is edited, added or removed."""
+    snapshot = set()
+    for name in WATCHED_DIRS:
+        for path in (cfg.root / name).rglob("*"):
+            try:
+                if path.is_file():
+                    snapshot.add((path, path.stat().st_mtime))
+            except FileNotFoundError:  # deleted while we looked
+                pass
+    return snapshot
+
+
+def rebuild_on_change(cfg: Config, interval: float = 1.0) -> None:
+    """Runs in the background: rebuild the site (with drafts) whenever a watched file changes."""
+    last = source_snapshot(cfg)
+    while True:
+        time.sleep(interval)
+        current = source_snapshot(cfg)
+        if current == last:
+            continue
+        last = current
+        try:
+            build(cfg, include_drafts=True)
+        except Exception as err:  # a half-written post shouldn't stop the server
+            print(f"rebuild failed: {err}", file=sys.stderr)
+
+
 def cmd_serve(cfg: Config, args) -> int:
     out = build(cfg, include_drafts=True)
+    if args.watch:
+        threading.Thread(target=rebuild_on_change, args=(cfg,), daemon=True).start()
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
     with http.server.ThreadingHTTPServer((args.host, args.port), handler) as server:
-        print(f"serving http://{args.host}:{args.port}/  (ctrl+c to stop, re-run to rebuild)")
+        rebuild = "rebuilds on change" if args.watch else "re-run to rebuild"
+        print(f"serving http://{args.host}:{args.port}/  (ctrl+c to stop, {rebuild})")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
@@ -195,6 +233,7 @@ def parser() -> argparse.ArgumentParser:
     s = sub.add_parser("serve", help="build with drafts and preview locally")
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--host", default="127.0.0.1", help="0.0.0.0 = reachable from the LAN")
+    s.add_argument("--watch", action="store_true", help="rebuild when posts, pages, templates or assets change")
     s.set_defaults(run=cmd_serve)
     return p
 

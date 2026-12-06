@@ -1,0 +1,3 @@
+# The preview image only needs requirements.txt; the repo is mounted at runtime.
+*
+!requirements.txt

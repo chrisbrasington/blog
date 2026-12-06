@@ -1,0 +1,9 @@
+# Draft preview image: just Python and the blog's dependencies.
+# The repo itself is mounted at /blog by compose.yaml, so edits show up live.
+FROM python:3.12-slim
+
+WORKDIR /blog
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+CMD ["python", "blog.py", "serve", "--host", "0.0.0.0", "--port", "8000", "--watch"]

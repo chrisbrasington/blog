@@ -3,7 +3,6 @@ title: "Taming the Docker boot rush"
 date: 2026-12-06
 tags: [selfhosting, docker]
 summary: "Every container starts at once after a reboot. cpu_shares lets the important ones go first."
-draft: true
 ---
 
 When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU. I call it the boot rush.
