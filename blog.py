@@ -5,7 +5,7 @@
     python blog.py edit [part-of-slug]
     python blog.py list
     python blog.py build [--drafts]
-    python blog.py serve [--port 8000]      (includes drafts)
+    python blog.py serve [--port 8000] [--host 0.0.0.0]      (includes drafts)
 
     python blog.py image add <post> [FILE ...] [--alt TEXT] [--name NAME]   (no FILE = clipboard)
     python blog.py image sync [post]        process ![alt](clipboard) / ![alt](path) placeholders
@@ -142,8 +142,8 @@ def cmd_build(cfg: Config, args) -> int:
 def cmd_serve(cfg: Config, args) -> int:
     out = build(cfg, include_drafts=True)
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
-    with http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-        print(f"serving http://127.0.0.1:{args.port}/  (ctrl+c to stop, re-run to rebuild)")
+    with http.server.ThreadingHTTPServer((args.host, args.port), handler) as server:
+        print(f"serving http://{args.host}:{args.port}/  (ctrl+c to stop, re-run to rebuild)")
         try:
             server.serve_forever()
         except KeyboardInterrupt:
@@ -194,6 +194,7 @@ def parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("serve", help="build with drafts and preview locally")
     s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--host", default="127.0.0.1", help="0.0.0.0 = reachable from the LAN")
     s.set_defaults(run=cmd_serve)
     return p
 
