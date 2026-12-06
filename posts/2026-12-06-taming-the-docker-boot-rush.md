@@ -1,5 +1,5 @@
 ---
-title: "Taming the Docker boot rush"
+title: "Taming the Docker boot rush on server restart"
 date: 2026-12-06
 tags: [selfhosting, docker]
 summary: "Every container starts at once after a reboot. cpu_shares lets the important ones go first."
