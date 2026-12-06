@@ -1,5 +1,5 @@
 ---
-title: "Subdomains - what I learned about hosting public and private apps"
+title: "Subdomains and split-DNS - what I learned about hosting public and private apps"
 date: 2026-12-02
 tags: [selfhosting, caddy, docker, githubpages]
 summary: "Learning about reverse proxy"
@@ -21,6 +21,9 @@ I generally knew that domains and subdomains can be linked to repos in github, s
   [![nextfest.chrisincode.com link 
   preview](/images/subdomains-are-awesome/nextfest-preview.webp)](https://nextfest.chrisincode.com/)
   {: .pair }
+
+> [!INFO]
+> For GitHub Pages - read more about [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
 And self-hosted
 
@@ -50,3 +53,9 @@ For DNS I've resolved to use tailnet split DNS for `home.chrisincode.com` to res
 From this foundation you can really go ham on any container having a nice subdomain url. And not even containers. `plex.home/` is my server but `sunshine.home/` is my gaming PC for [sunshine](https://sunshine.lizardbyte.dev/)/moonlight streaming.
 
 ![](/images/subdomains-are-awesome/paste-20261202-170425.webp)
+
+## Split-DNS
+
+My server runs [adguard](https://adguard.com/en/welcome.html) which replaces my router's DNS. 
+
+I use DNS rewrites for `*.home` and `*.home.chrisincode.com` domains, so they route to the server internally. This also works for the [tailnet](https://tailscale.com/) which is pretty cool.
