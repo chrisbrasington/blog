@@ -1,9 +1,8 @@
 ---
-title: "stackup - updating my Docker Compose stacks in bulk"
+title: "updating my Docker Compose stacks in bulk - via stackup"
 date: 2026-12-06
 tags: [selfhosting, docker, python]
 summary: "A small menu-driven helper that does docker compose pull and up -d across all my self-hosted apps"
-draft: true
 ---
 
 I self-host a bunch of apps with Docker Compose, one folder per app. To update one, I'd go into its folder and run:
