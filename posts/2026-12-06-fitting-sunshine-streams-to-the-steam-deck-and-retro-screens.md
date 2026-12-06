@@ -42,11 +42,14 @@ When the Deck disconnects:
 
 Not all games support resolutions that aren't 16:9. Most of the time, a game that doesn't will fall back to 1280x720, and you get black bars anyway.
 
-Ultrawide mods are an interesting exception. Many of them also work at 16:10 and 5:4, so even a retro resolution works, because the mod removes the game's fixed aspect ratio. That applies when playing natively and on the stream host. [Silksong](https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/) is a great example: with [this ultrawide mod](https://www.nexusmods.com/hollowknightsilksong/mods/32) I can play it at 5:4, and it's a different experience of the game. [Sulfur](https://store.steampowered.com/app/2124120/SULFUR/) supports 5:4 natively (I scaled up the UI from the menu).
+Ultrawide mods are an interesting exception. Many of them also work at 16:10 and 5:4, so even a retro resolution works, because the mod removes the game's fixed aspect ratio. [Silksong](https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/) is a great example: with [this ultrawide mod](https://www.nexusmods.com/hollowknightsilksong/mods/32) I can play it at 5:4, and it's a different experience of the game. [Sulfur](https://store.steampowered.com/app/2124120/SULFUR/) supports 5:4 natively (I scaled up the UI from the menu).
 
 ![Hollow Knight: Silksong at 1280x1024 with the ultrawide mod](/images/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4.webp)
 ![Sulfur at 1280x1024 with the UI scaled up](/images/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/sulfur-5x4.webp)
 {: .pair }
+
+> [!INFO]
+> Ultrawide mods aren't only for streaming. They work the same when you play directly on a 16:10 or 5:4 monitor, with no Sunshine or Moonlight involved.
 
 ## The Scripts
 
