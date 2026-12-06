@@ -16,6 +16,11 @@
   --code-number: #f0a27a;
   --code-comment: #6f7589;
 
+  --term-green: #a6d189;      /* ```term blocks, see engine/terminal.py */
+  --term-yellow: #e5c890;
+  --term-red: #e78284;
+  --term-blue: #8cb8e8;
+
   --font-pixel: "DotGothic16", ui-monospace, monospace;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
@@ -56,4 +61,9 @@
   --code-name: #2b5f97;
   --code-number: #a84a1c;
   --code-comment: #737a8c;
+
+  --term-green: #3d7a2a;
+  --term-yellow: #8a6200;
+  --term-red: #b3261e;
+  --term-blue: #2b5f97;
 }

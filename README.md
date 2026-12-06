@@ -82,6 +82,20 @@ At build time each processed image gets `srcset`, `sizes`, `width`/`height` and 
 
 Kinds: `note`, `info`, `tip`, `important`, `warning`, `caution`, `disclaimer`. Each gets a thin coloured edge and a small label (`assets/css/callouts.css`). An unknown kind stays plain text, so typos show.
 
+### Terminal output
+
+For showing what a program printed, with colour:
+
+````markdown
+```term
+[[bold:Updating 2 stacks]][[dim:   (press q to stop)]]
+      adguard   [[green:running]]
+     [[green,bold:[ Run ]]]
+```
+````
+
+Styles: `green`, `yellow`, `red`, `blue`, `dim`, `bold`, `reverse`; combine with commas. Same box and copy button as other code blocks, and copied text has no markers (`engine/terminal.py`, colours in `assets/css/tokens.css`). An unknown style stays plain text, so typos show.
+
 ## Layout
 
 | Path | What |

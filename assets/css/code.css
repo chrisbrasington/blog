@@ -32,6 +32,15 @@
 .copy-btn[data-state="copied"] { color: var(--accent); border-color: var(--accent); }
 @media (hover: none) { .copy-btn { opacity: 1; } }
 
+/* ```term blocks: coloured terminal output (engine/terminal.py) */
+.term .t-green   { color: var(--term-green); }
+.term .t-yellow  { color: var(--term-yellow); }
+.term .t-red     { color: var(--term-red); }
+.term .t-blue    { color: var(--term-blue); }
+.term .t-dim     { color: var(--muted); }
+.term .t-bold    { font-weight: 700; }
+.term .t-reverse { background: var(--text); color: var(--bg); }
+
 /* Pygments token classes */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .ch, .highlight .cp, .highlight .cpf {
   color: var(--code-comment); font-style: italic;
