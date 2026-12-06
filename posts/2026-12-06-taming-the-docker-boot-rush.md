@@ -5,7 +5,7 @@ tags: [selfhosting, docker]
 summary: "Every container starts at once after a reboot. cpu_shares lets the important ones go first."
 ---
 
-When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU. I call it the boot rush.
+When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU. 
 
 Docker has no start order or priority for this. It also ignores compose's `depends_on` at boot. So my public site, [chrisandcodie.com](https://chrisandcodie.com), waits in line with everything else.
 
@@ -21,7 +21,7 @@ for id in $(docker ps -q --no-trunc); do
 done | sort -rn | head
 ```
 
-About 25 minutes after a reboot:
+After a reboot:
 
 | Container | CPU time |
 |---|---|
@@ -33,7 +33,7 @@ About 25 minutes after a reboot:
 
 [RomM](https://romm.app/) used as much as the next six containers combined. When I restarted it, it hit 381% CPU (nearly all 4 cores) within 40 seconds. Then it calms down.
 
-RomM is a game library. It can wait. The site and my network's DNS can't.
+RomM is a game library. It can wait. 
 
 ## cpu_shares
 
@@ -59,30 +59,15 @@ Apply it by recreating just that service:
 docker compose up -d romm
 ```
 
-Name the service. My RomM stack also defines two emulator containers, and a plain `docker compose up -d` would create and start them too.
-
 ## Things that don't need to start at all
 
-Those emulators (Dolphin and PCSX2) don't need to run all the time. They're now set to stay off until I want them:
+Some containers such as emulators (Dolphin and PCSX2) don't need to run all the time. They can drop on a restart. They're now set to stay off until I want them:
 
 ```yaml
   dolphin:
     restart: "no"   # start by hand: docker compose up -d dolphin
 ```
 
-## Watching it
+## Summary
 
-To see how fast the site comes back, I run this on another machine during a reboot:
-
-```bash
-while true; do
-  printf '%s  ' "$(date +%T)"
-  curl -s -o /dev/null -w '%{http_code}  %{time_total}s\n' --max-time 5 https://chrisandcodie.com \
-    || echo "no response"
-  sleep 2
-done
-```
-
-A `530` or `502` means Cloudflare is up but my tunnel isn't back yet. A `200` means the site is back.
-
-The next reboot will show how much this helps.
+In short, my [#selfhosted](/tags/selfhosting/) site should come up at higher priority. I could get more granular if I wanted, but this is enough of an improvement for me. 
