@@ -30,12 +30,30 @@
   var group = [];
   var index = 0;
 
+  // SVGs carry a small intrinsic size; scale them up to fill the screen. Photos stay at most 1:1.
+  function fit() {
+    var vector = /\.svg(\?|$)/i.test(full.getAttribute("src") || "");
+    full.style.width = full.style.height = "";
+    if (!vector || !dialog.open || !full.naturalWidth) return;
+    var cs = getComputedStyle(dialog);
+    var w = dialog.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var h = dialog.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var ratio = full.naturalWidth / full.naturalHeight;
+    var width = Math.min(w, h * ratio);
+    full.style.width = width + "px";
+    full.style.height = width / ratio + "px";
+  }
+
   function show(i) {
     index = (i + group.length) % group.length;
     var img = group[index];
     full.src = img.getAttribute("src");  // src is the largest processed width
     full.alt = img.alt;
+    if (full.complete) fit();
   }
+
+  full.addEventListener("load", fit);
+  window.addEventListener("resize", fit);
 
   function step(d) {
     if (group.length > 1) show(index + d);
@@ -61,8 +79,8 @@
         : [img];
       var multi = group.length > 1;
       prev.hidden = next.hidden = !multi;
-      show(group.indexOf(img));
       dialog.showModal();
+      show(group.indexOf(img));
     });
   });
 })();
