@@ -1,0 +1,19 @@
+/* Share button at the end of a post (js/share.js shows it). */
+.post__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-5);
+}
+.share-btn {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font: var(--step--1) var(--font-mono);
+  cursor: pointer;
+}
+.share-btn::before { content: "\2197\00a0"; color: var(--accent); }
+.share-btn:hover, .share-btn:focus-visible { color: var(--text); border-color: var(--accent); }
+.share-btn[data-state="link copied"] { color: var(--accent); border-color: var(--accent); }
+.share-btn[hidden] { display: none; }

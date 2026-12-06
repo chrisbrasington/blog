@@ -210,6 +210,7 @@ def post_pages(site: Site) -> Iterator[Output]:
             tags=tag_links(site, post.tags),
             draft=site.templates.render("partials/draft-note.html") if post.draft else "",
             body=site.html(post),
+            share_url=esc(site.absolute(post.url)),
             older=nav(older, "older", "&larr; older", "prev"),
             newer=nav(newer, "newer", "newer &rarr;", "next"),
             home=site.href("/"),
