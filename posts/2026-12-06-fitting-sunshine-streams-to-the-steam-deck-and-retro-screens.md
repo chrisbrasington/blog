@@ -4,6 +4,8 @@ date: 2026-12-06
 tags: [sunshine, moonlight, steamdeck, kde, linux]
 summary: "Sunshine hook scripts that switch a monitor to 1280x800 when the Steam Deck connects, and switch it back when it leaves"
 draft: false
+preview: 1
+preview_image: /images/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4.webp
 ---
 
 I stream games from my desktop to a Steam Deck. [Sunshine](https://github.com/LizardByte/Sunshine) runs on the PC and sends the stream. [Moonlight](https://moonlight-stream.org/) runs on the Deck and plays it.

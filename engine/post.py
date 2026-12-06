@@ -27,6 +27,8 @@ class Post:
     tags: list[str] = field(default_factory=list)
     summary: str = ""
     draft: bool = False
+    preview: int | None = None  # images on the link card: 0, 1 or 2; None picks from the post
+    preview_image: list[str] = field(default_factory=list)  # which images, before the post's own
 
     @property
     def url(self) -> str:
@@ -74,6 +76,20 @@ def _as_tags(value) -> list[str]:
     return [slugify(t) for t in value if str(t).strip()]
 
 
+def _as_preview(value) -> int | None:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"preview must be 0, 1 or 2, not {value!r}")
+    return min(value, 2)
+
+
+def _as_list(value) -> list[str]:
+    if not value:
+        return []
+    return [str(v) for v in ([value] if isinstance(value, str) else value)]
+
+
 def load_post(path: Path) -> Post:
     match = POST_FILENAME.match(path.name)
     if not match:
@@ -90,6 +106,8 @@ def load_post(path: Path) -> Post:
             tags=_as_tags(meta.get("tags")),
             summary=str(meta.get("summary") or ""),
             draft=bool(meta.get("draft", False)),
+            preview=_as_preview(meta.get("preview")),
+            preview_image=_as_list(meta.get("preview_image")),
         )
     except (ValueError, yaml.YAMLError) as err:
         raise ValueError(f"{path.name}: {err}") from None

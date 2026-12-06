@@ -102,6 +102,15 @@ To add a page type, write a builder in `engine/pages.py` that yields `(path, tex
 
 Sharing a link in Discord, Slack, iMessage and similar shows a card. Each build draws a 1200x630 PNG in `_site/cards/` (`engine/cards.py`): one for the home page, used by every non-post page, and one per post with its title, date and tags. The preview text is the post's `summary`, or its first paragraph when `summary` is empty. Card URLs carry `?v=<hash>` too, so an edited title shows up instead of the old cached card.
 
+A post's card can show its images. Set it in front matter:
+
+```yaml
+preview: 1        # 0 = title card only, 1 = one image behind the title, 2 = two images side by side (more counts as 2)
+preview_image: /images/my-post/screenshot.webp   # optional; a path or a list, used before the post's own images
+```
+
+Leave `preview` out and the card uses the post's first two images (one image gets the title on top), or the plain title card if the post has none. Only local raster images count: SVGs and remote URLs are skipped. Image cards are JPEG, title cards PNG.
+
 ## Cache busting
 
 Every CSS/JS file is linked as `file.css?v=<hash>`, where the hash comes from the file's contents. Edit a stylesheet, rebuild, and every page points to a new URL, so browsers fetch the new version. Nothing to bump by hand.

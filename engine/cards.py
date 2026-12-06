@@ -1,8 +1,16 @@
 """Link preview cards (Open Graph images) for Discord, Slack, iMessage and friends.
 
-Each build draws a 1200x630 PNG for the home page and for every post, in the
-site's colours. A post with images gets its first two raster images instead
-(one fills the card, two sit side by side); SVGs and remote images are skipped.
+Each build draws a 1200x630 card for the home page and for every post, in the
+site's colours. A post's front matter picks how many images the card shows:
+
+    preview: 0      title card, no image
+    preview: 1      one image behind the title card's text
+    preview: 2      two images side by side (more counts as 2)
+    preview_image:  which image(s) to use, a path or a list; the rest come from
+                    the post's own images in order
+
+Without `preview`, the card uses up to the post's first two images, or the
+title card if it has none. Only local raster images count (no SVG, no URLs).
 URLs carry ?v=<hash> so chat apps refetch a card that changed.
 """
 from __future__ import annotations
@@ -25,6 +33,7 @@ LINE = "#2d3141"
 TEXT = "#dfe2ea"
 MUTED = "#8f95a8"
 ACCENT = "#ffb000"
+SCRIM = 170  # opacity (of 255) of the dark layer between an image and the title text
 
 WORDMARK_FONT = "DotGothic16-Regular.ttf"
 TEXT_FONT = "AtkinsonHyperlegible-Regular.ttf"
@@ -60,10 +69,14 @@ class Cards:
         lines[-1] = lines[-1].rstrip(".,;: ") + "..."
         return font, lines
 
-    def draw(self, title: str, footer: str) -> bytes:
-        from PIL import Image, ImageDraw
+    def draw(self, title: str, footer: str, background: Path | None = None) -> bytes:
+        from PIL import Image, ImageDraw, ImageOps
 
         img = Image.new("RGB", (W, H), BG)
+        if background:
+            with Image.open(background) as src:
+                img = ImageOps.fit(src.convert("RGB"), (W, H), Image.LANCZOS)
+            img = Image.blend(img, Image.new("RGB", (W, H), BG), SCRIM / 255)
         d = ImageDraw.Draw(img)
 
         # frame and accent bar
@@ -91,22 +104,35 @@ class Cards:
         d.text((PAD, H - PAD - 24), foot[0], font=small, fill=MUTED)
 
         buf = io.BytesIO()
-        img.save(buf, "PNG", optimize=True)
+        if background:
+            img.save(buf, "JPEG", quality=85, optimize=True, progressive=True)
+        else:
+            img.save(buf, "PNG", optimize=True)
         return buf.getvalue()
 
-    def post_images(self, body: str) -> list[Path]:
-        """Local raster images a post links, in order, at most MAX_IMAGES."""
+    def _local(self, src: str) -> Path | None:
+        src = src.strip("<>")
+        if not src.startswith("/images/") or not src.lower().endswith(RASTER):
+            return None
+        path = self.root / src.lstrip("/")
+        return path if path.is_file() else None
+
+    def post_images(self, post: Post) -> list[Path]:
+        """The images for a post's card: preview_image first, then the post's own, in order."""
+        want = MAX_IMAGES if post.preview is None else min(post.preview, MAX_IMAGES)
         found: list[Path] = []
-        for m in IMAGE_REF.finditer(body):
-            src = m.group("src").strip("<>")
-            if not src.startswith("/images/") or not src.lower().endswith(RASTER):
-                continue
-            path = self.root / src.lstrip("/")
-            if path.is_file() and path not in found:
+        for src in post.preview_image:
+            path = self._local(src)
+            if not path:
+                raise ValueError(f"{post.path.name}: preview_image {src} is not a local "
+                                 "raster image under /images/")
+            if path not in found:
                 found.append(path)
-                if len(found) == MAX_IMAGES:
-                    break
-        return found
+        for m in IMAGE_REF.finditer(post.body):
+            path = self._local(m.group("src"))
+            if path and path not in found:
+                found.append(path)
+        return found[:want]
 
     def draw_images(self, paths: list[Path]) -> bytes:
         from PIL import Image, ImageOps
@@ -136,7 +162,11 @@ class Cards:
         urls = {"/": self.write("site", self.draw(site_description, domain))}
         for post in posts:
             footer = "   ".join([post.date.isoformat(), *(f"#{t}" for t in post.tags)])
-            images = self.post_images(post.body)
-            urls[post.url] = (self.write(post.slug, self.draw_images(images), "jpg") if images
-                              else self.write(post.slug, self.draw(post.title, footer)))
+            images = self.post_images(post)
+            if len(images) == 2:
+                urls[post.url] = self.write(post.slug, self.draw_images(images), "jpg")
+            elif images:
+                urls[post.url] = self.write(post.slug, self.draw(post.title, footer, images[0]), "jpg")
+            else:
+                urls[post.url] = self.write(post.slug, self.draw(post.title, footer))
         return urls

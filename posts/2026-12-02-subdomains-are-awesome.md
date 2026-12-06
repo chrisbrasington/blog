@@ -4,6 +4,8 @@ date: 2026-12-02
 tags: [selfhosting, caddy, docker, githubpages]
 summary: "Learning about reverse proxy"
 draft: false
+preview: 1
+preview_image: /images/subdomains-are-awesome/paste-20261202-183829.webp
 ---
 
 ## Public Apps
