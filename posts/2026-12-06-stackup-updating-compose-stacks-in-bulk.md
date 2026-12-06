@@ -92,6 +92,42 @@ It updates one stack at a time and prints each step. Pressing `q` stops after th
 
 Only the services with updates get pulled and restarted. At the end it prunes the old images the updates replaced, which gets that disk space back.
 
+## When something fails
+
+If a restart fails, stackup says so and moves on to the next stack. It also skips the cleanup. After a failed restart, the old image is the one that still works, and pruning would delete it.
+
+That happened with Plex:
+
+```term
+[[bold:[4/5] plex]]
+  -> Pulling new images: plex
+[[dim:    $ docker compose --progress plain pull plex]]
+       Image plexinc/pms-docker:latest Pulling
+       Image plexinc/pms-docker:latest Pulled
+  -> Restarting with the new images
+[[dim:    $ docker compose --progress plain up -d --no-deps plex]]
+       Container plex Recreate
+       Container plex Recreated
+       Container plex Starting
+       Container plex Error response from daemon: failed to create task for container: ... failed to initialize NVML: Driver/library version mismatch
+[[red:  x Restart failed. Check it with: docker compose logs]]
+
+[[yellow:Skipping cleanup: something failed, so old images are kept in case you need to roll back.]]
+```
+
+The new Plex image was fine. The problem was the NVIDIA driver. Ubuntu's automatic updates had installed a new driver a few days earlier, but the server hadn't rebooted, so the old driver was still loaded. Anything that touched the GPU failed with that "version mismatch" error, and Plex was just the first container to restart.
+
+A reboot loaded the new driver, and Plex came right back. To keep it from happening again, I took NVIDIA packages out of automatic updates, so driver updates only happen when I'm ready to reboot:
+
+```bash
+# /etc/apt/apt.conf.d/51-no-auto-nvidia
+Unattended-Upgrade::Package-Blacklist {
+    "nvidia-";
+    "libnvidia-";
+    "xserver-xorg-video-nvidia";
+};
+```
+
 ## Updating one container in a stack
 
 My site [chrisandcodie.com](https://www.chrisandcodie.com) is one compose file with several containers. The web app is built from my own Dockerfile, and I manage the rest of it myself too. The one thing I want kept current is `cloudflared`, the tunnel.
