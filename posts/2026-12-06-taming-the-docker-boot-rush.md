@@ -2,14 +2,33 @@
 title: "Taming the Docker boot rush on server restart"
 date: 2026-12-06
 tags: [selfhosting, docker]
-summary: "Every container starts at once after a reboot. cpu_shares lets the important ones go first."
+summary: "Only critical container start after a reboot. Non-critical exited containers are started manually later"
 ---
 
-When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU. 
+## not every docker-compose need restart - restart:no can make sense
 
-Docker has no start order or priority for this. It also ignores compose's `depends_on` at boot. So my public site, [chrisandcodie.com](https://chrisandcodie.com), waits in line with everything else.
+> ~~When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU.~~
+> 
+> ~~Docker has no start order or priority for this. It also ignores compose's `depends_on` at boot. So my public site, [chrisandcodie.com](https://chrisandcodie.com), waits in line with everything else.~~
 
-## Finding the heavy hitter
+**wait**.. it really doesn't make sense to turn on every docker container in a power-outage or restart scenario. I mean yes, eventually I want full infrastructure back online, but on a reboot I maybe want a few critical containers up. 
+
+My server is slow to boot and without changing aging hardware, less on startup makes sense. So aside from my [public site](https://chrisandcodie.com), `adguard`, `caddy`, `kopia` (backups) and some apps which I set to `restart: unless-stopped`, the rest are `restart: no`
+
+Mostly because I realized I can query exited containers and start them in a loop if I remote in..
+
+```
+# See the exited containers:
+docker ps -a --filter status=exited --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
+
+# Start the exited containers (the ones set to restart:no):
+docker start $(docker ps -aq --filter status=exited)
+```
+
+## Prioritization - sort of
+The rest of the blog post is about setting CPU priority on containers to turn on later. But to be honest, I ditched this for `restart:no`. I could refine this to `site` and `adguard` first, but those aren't slow to start tbh.
+
+### Finding the heavy hitter
 
 Each container's total CPU time since it started is a good stand-in. Most of them started at boot, so the big numbers are the ones that worked hardest during the rush:
 
@@ -35,7 +54,7 @@ After a reboot:
 
 RomM is a game library. It can wait. 
 
-## cpu_shares
+### cpu_shares
 
 One line per heavy container:
 
@@ -59,15 +78,6 @@ Apply it by recreating just that service:
 docker compose up -d romm
 ```
 
-## Things that don't need to start at all
-
-Some containers such as emulators (Dolphin and PCSX2) don't need to run all the time. They can drop on a restart. They're now set to stay off until I want them:
-
-```yaml
-  dolphin:
-    restart: "no"   # start by hand: docker compose up -d dolphin
-```
-
 ## Summary
 
-In short, my [#selfhosted](/tags/selfhosting/) site should come up at higher priority. I could get more granular if I wanted, but this is enough of an improvement for me. 
+Unless your server is fast to boot, you can get away with only restarting critical containers and running commands to restart the exited containers later. 
