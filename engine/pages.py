@@ -14,6 +14,7 @@ from typing import Callable, Iterator
 
 from .assets import pick
 from .config import Config
+from .links import post_links
 from .post import Page, Post
 from .templates import Templates
 
@@ -179,6 +180,17 @@ def index_pages(site: Site) -> Iterator[Output]:
                                     url=url, section="posts")
 
 
+def links_section(site: Site, post: Post) -> str:
+    """The "Links in this post" list, or nothing if the post has no links."""
+    links = post_links(site.html(post), site.absolute)
+    if not links:
+        return ""
+    return site.templates.render("partials/post-links.html", items=site.templates.render_each(
+        "partials/post-link.html", [{"href": esc(url), "text": esc(text),
+          "url": "" if text == url else f'<span class="post-links__url">{esc(url)}</span>'}
+         for url, text in links]))
+
+
 def post_pages(site: Site) -> Iterator[Output]:
     posts = site.posts
     for i, post in enumerate(posts):
@@ -210,6 +222,7 @@ def post_pages(site: Site) -> Iterator[Output]:
             tags=tag_links(site, post.tags),
             draft=site.templates.render("partials/draft-note.html") if post.draft else "",
             body=site.html(post),
+            links=links_section(site, post),
             share_url=esc(site.absolute(post.url)),
             older=nav(older, "older", "&larr; older", "prev"),
             newer=nav(newer, "newer", "newer &rarr;", "next"),
