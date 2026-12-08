@@ -144,6 +144,7 @@ def cmd_build(cfg: Config, args) -> int:
 # What --watch looks at. Engine code isn't here: Python doesn't reload it, so
 # restart serve after changing engine/.
 WATCHED_DIRS = ("posts", "pages", "templates", "assets", "images")
+WATCHED_FILES = ("links.yaml",)
 
 
 def source_snapshot(cfg: Config) -> set:
@@ -156,6 +157,10 @@ def source_snapshot(cfg: Config) -> set:
                     snapshot.add((path, path.stat().st_mtime))
             except FileNotFoundError:  # deleted while we looked
                 pass
+    for name in WATCHED_FILES:
+        path = cfg.root / name
+        if path.is_file():
+            snapshot.add((path, path.stat().st_mtime))
     return snapshot
 
 

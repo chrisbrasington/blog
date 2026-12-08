@@ -60,5 +60,9 @@ class Config:
         return self.root / "images"
 
     @property
+    def links_file(self) -> Path:
+        return self.root / "links.yaml"  # groups for the links list at the end of posts
+
+    @property
     def out_dir(self) -> Path:
         return self.root / "_site"

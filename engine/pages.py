@@ -14,7 +14,7 @@ from typing import Callable, Iterator
 
 from .assets import pick
 from .config import Config
-from .links import post_links
+from .links import LinkGroup, group_links, post_links
 from .post import Page, Post
 from .templates import Templates
 
@@ -32,6 +32,7 @@ class Site:
     templates: Templates
     render: Callable[[str], str]  # markdown -> html
     assets: dict[str, str]  # asset path -> fingerprinted url
+    link_groups: list[LinkGroup] = field(default_factory=list)  # from links.yaml
     cards: dict[str, str] = field(default_factory=dict)  # page url -> preview image url ("/" = default)
     _html: dict = field(default_factory=dict, init=False, repr=False)
 
@@ -79,11 +80,12 @@ def excerpt(body_html: str, limit: int = 160) -> str:
 HEADING = re.compile(r'<h([234]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
 
 
-def toc(site: Site, body_html: str, minimum: int = 2) -> str:
-    """Contents list from the h2/h3/h4 headings in a post. Empty if there are too few."""
+def toc(site: Site, body_html: str, minimum: int = 2, extra: list[dict] | None = None) -> str:
+    """Contents list from the h2/h3/h4 headings in a post, then extra rows (such as
+    the links list). Empty if there are too few."""
     rows = [{"level": level, "id": esc(anchor),
              "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split()))}
-            for level, anchor, inner in HEADING.findall(body_html)]
+            for level, anchor, inner in HEADING.findall(body_html)] + (extra or [])
     if len(rows) < minimum:
         return ""
     return site.templates.render("partials/toc.html",
@@ -181,14 +183,26 @@ def index_pages(site: Site) -> Iterator[Output]:
 
 
 def links_section(site: Site, post: Post) -> str:
-    """The "Links in this post" list, or nothing if the post has no links."""
+    """The "Links in this post" list, grouped by site, or nothing if the post has no links."""
     links = post_links(site.html(post), site.absolute)
     if not links:
         return ""
-    return site.templates.render("partials/post-links.html", items=site.templates.render_each(
-        "partials/post-link.html", [{"href": esc(url), "text": esc(text),
-          "url": "" if text == url else f'<span class="post-links__url">{esc(url)}</span>'}
-         for url, text in links]))
+    t = site.templates
+
+    def items(group):
+        return t.render_each("partials/post-link.html", [
+            {"href": esc(url), "text": esc(text),
+             "url": "" if text == url else f'<span class="post-links__url">{esc(url)}</span>'}
+            for url, text in group])
+
+    groups = group_links(links, site.link_groups)
+    if len(groups) == 1:  # one heading over everything says nothing
+        return t.render("partials/post-links.html", groups=t.render(
+            "partials/post-link-group.html", heading="", items=items(groups[0][1])))
+    return t.render("partials/post-links.html", groups="\n".join(
+        t.render("partials/post-link-group.html",
+                 heading=f'<h3 class="post-links__site">{esc(name)}</h3>', items=items(group))
+        for name, group in groups))
 
 
 def post_pages(site: Site) -> Iterator[Output]:
@@ -203,7 +217,9 @@ def post_pages(site: Site) -> Iterator[Output]:
             return site.templates.render("partials/post-nav-link.html", href=site.href(p.url),
                                          dir=direction, label=label, title=esc(p.title), rel=rel)
 
-        contents = toc(site, site.html(post))
+        links = links_section(site, post)
+        contents = toc(site, site.html(post),
+                       extra=[{"level": "2", "id": "post-links-title", "text": "Links"}] if links else None)
         side_links = "".join(
             site.templates.render("partials/side-nav-link.html", href=site.href(p.url), dir=d,
                                   label=label, title=esc(p.title), rel=rel)
@@ -222,7 +238,7 @@ def post_pages(site: Site) -> Iterator[Output]:
             tags=tag_links(site, post.tags),
             draft=site.templates.render("partials/draft-note.html") if post.draft else "",
             body=site.html(post),
-            links=links_section(site, post),
+            links=links,
             share_url=esc(site.absolute(post.url)),
             older=nav(older, "older", "&larr; older", "prev"),
             newer=nav(newer, "newer", "newer &rarr;", "next"),

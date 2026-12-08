@@ -1,0 +1,42 @@
+# Groups for the "Links in this post" list at the end of each post.
+#
+# Each link goes in the first group it matches, top to bottom, so put the
+# groups that should win first. GitHub is last, so github.com/LizardByte/Sunshine
+# is Streaming, and only GitHub links no other group claims show as GitHub.
+# Groups show in this order.
+#
+#   name:     the heading shown on the page
+#   domains:  matches the domain and its subdomains (github.com matches docs.github.com)
+#   contains: matches a whole word anywhere in the URL, so "amd" matches
+#             amd.com and /tags/amd/ but not "command"
+#
+# Links that match no group are grouped by domain when a post has 2+ links
+# to the same one (shown as the domain), and the rest go under "Other".
+
+groups:
+  - name: Gaming
+    domains: [steampowered.com, nexusmods.com]
+
+  - name: Tailscale
+    domains: [tailscale.com]
+
+  - name: Containers
+    domains: [bookorbit.app, plex.tv, home-assistant.io, immich.app, romm.app, adguard.com, pi-hole.net]
+
+  - name: Android
+    domains: [nura.eco, lineageos.org]
+
+  - name: E-reader
+    domains: [koreader.rocks, boox.com]
+
+  - name: Self-hosted
+    domains: [chrisincode.com, chrisandcodie.com]
+
+  - name: Graphics
+    contains: [cuda, amd, nvidia]
+
+  - name: Streaming
+    contains: [sunshine, moonlight]
+
+  - name: GitHub
+    domains: [github.com]

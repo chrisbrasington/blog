@@ -10,6 +10,7 @@ from .assets import publish
 from .cards import Cards
 from .config import Config
 from .images import Library, responsive_images
+from .links import load_groups
 from .markdown import render_markdown
 from .pages import BUILDERS, Site
 from .post import load_pages, load_posts
@@ -40,6 +41,7 @@ def build(config: Config, include_drafts: bool = False, log: Callable[[str], Non
         templates=Templates(config.templates_dir),
         render=functools.partial(render_markdown, extra=[responsive_images(images.manifest, config.base)]),
         assets=assets,
+        link_groups=load_groups(config.links_file),
     )
     site.cards = Cards(config.assets_dir / "fonts", out / "cards", site.absolute(""), config.root).build(config.description, site.posts)
 
