@@ -34,8 +34,10 @@ class LinkGroup:
         host = (urlsplit(url).hostname or "").lower()
         if any(host == d or host.endswith("." + d) for d in self.domains):
             return True
-        words = set(re.split(r"[^a-z0-9]+", url.lower()))
-        return any(w in words for w in self.contains)
+        url = url.lower()
+        return any(
+            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", url) for w in self.contains
+        )
 
 
 def load_groups(path: Path) -> list[LinkGroup]:

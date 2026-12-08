@@ -8,7 +8,8 @@
 #   name:     the heading shown on the page
 #   domains:  matches the domain and its subdomains (github.com matches docs.github.com)
 #   contains: matches a whole word anywhere in the URL, so "amd" matches
-#             amd.com and /tags/amd/ but not "command"
+#             amd.com and /tags/amd/ but not "command". Can be a phrase,
+#             like "pounat/absorb", to match one repo or path
 #
 # Links that match no group are grouped by domain when a post has 2+ links
 # to the same one (shown as the domain), and the rest go under "Other".
@@ -25,6 +26,7 @@ groups:
 
   - name: Android
     domains: [nura.eco, lineageos.org]
+    contains: [pounat/absorb]
 
   - name: E-reader
     domains: [koreader.rocks, boox.com]
