@@ -1,7 +1,7 @@
 ---
 title: "Subdomains and split-DNS - what I learned about hosting public and private apps"
 date: 2026-12-02
-tags: [selfhosting, caddy, docker, githubpages]
+tags: [selfhosting, caddy, docker, githubpages, networking]
 summary: "Learning about reverse proxy"
 draft: false
 preview: 1

@@ -114,5 +114,17 @@
     "encoding": "lossless",
     "source": "originals/subdomains-are-awesome/paste-20261202-183829.png",
     "sha": "7399a740eb87a7db"
+  },
+  "two-dns-adguard-servers-are-better-than-one/paste-20261207-221808": {
+    "width": 1200,
+    "height": 440,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "encoding": "lossy",
+    "source": "originals/two-dns-adguard-servers-are-better-than-one/paste-20261207-221808.png",
+    "sha": "8b8484d9fbeee5a4"
   }
 }

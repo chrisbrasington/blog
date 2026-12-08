@@ -1,7 +1,7 @@
 ---
 title: "Fitting Sunshine streams to the Steam Deck and retro screens"
 date: 2026-12-06
-tags: [sunshine, moonlight, steamdeck, kde, linux]
+tags: [sunshine, moonlight, steamdeck, kde, linux, networking]
 summary: "Sunshine hook scripts that switch a monitor to 1280x800 when the Steam Deck connects, and switch it back when it leaves"
 draft: false
 preview: 1
