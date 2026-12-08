@@ -16,7 +16,7 @@ scratch_note: "wait, let's try something else.."
 
 **wait**.. it really doesn't make sense to turn on every docker container in a power-outage or restart scenario. This might be unique to me, but on aging hardware *I don't have the luxury tbh*. I mean yes, eventually I want full infrastructure back online, but on a reboot I maybe want a few critical containers up. 
 
-Because less on startup makes sense, I've setup restart on a few priority containers. My [public site](https://chrisandcodie.com), `adguard`, `caddy`, `kopia` (backups) and some apps which I set to `restart: unless-stopped`, the rest are `restart: no`
+Because less on startup makes sense, I've setup restart on a few priority containers. My [public site](https://chrisandcodie.com), `adguard`, `caddy`, `kopia` (backups) and some apps which I set to `restart: unless-stopped`; the rest are `restart: no`
 
 Mostly because I realized I can query exited containers and start them in a loop if I remote in..
 
