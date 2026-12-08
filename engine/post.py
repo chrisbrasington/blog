@@ -29,6 +29,7 @@ class Post:
     draft: bool = False
     preview: int | None = None  # images on the link card: 0, 1 or 2; None picks from the post
     preview_image: list[str] = field(default_factory=list)  # which images, before the post's own
+    scratch_note: str = ""  # margin note on ~~struck~~ text; empty uses the default
 
     @property
     def url(self) -> str:
@@ -108,6 +109,7 @@ def load_post(path: Path) -> Post:
             draft=bool(meta.get("draft", False)),
             preview=_as_preview(meta.get("preview")),
             preview_image=_as_list(meta.get("preview_image")),
+            scratch_note=str(meta.get("scratch_note") or ""),
         )
     except (ValueError, yaml.YAMLError) as err:
         raise ValueError(f"{path.name}: {err}") from None

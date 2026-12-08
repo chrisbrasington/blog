@@ -13,6 +13,8 @@ EXTENSION_CONFIG = {
 }
 
 
-def render_markdown(text: str, extra: list | None = None) -> str:
-    """extra: more Markdown extensions, e.g. engine.images.responsive_images(...)."""
-    return md.Markdown(extensions=[*EXTENSIONS, CalloutExtension(), StrikethroughExtension(), TerminalExtension(), *(extra or [])], extension_configs=EXTENSION_CONFIG).convert(text)
+def render_markdown(text: str, extra: list | None = None, scratch_note: str = "") -> str:
+    """extra: more Markdown extensions, e.g. engine.images.responsive_images(...).
+    scratch_note: the post's margin note for struck text (front matter), if it sets one."""
+    strike = StrikethroughExtension(default_note=scratch_note)
+    return md.Markdown(extensions=[*EXTENSIONS, CalloutExtension(), strike, TerminalExtension(), *(extra or [])], extension_configs=EXTENSION_CONFIG).convert(text)

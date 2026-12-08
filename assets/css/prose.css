@@ -131,3 +131,52 @@
   font-size: var(--step--1);
   overflow-wrap: anywhere;
 }
+
+/* ~~text~~ and ~~ blocks (engine/strikethrough.py): a plain strike through the text, and
+   one handwritten "nope, scratch that" per struck block, scribbled in the right margin.
+   Hovering the block lifts the strike so the old text reads normally.
+   Narrow screens have no margin, so they get the strike alone. */
+.prose del {
+  color: var(--muted);
+  text-decoration: line-through var(--term-red) 2px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.prose del.scratch-block { display: block; }   /* the blocks inside keep their own spacing */
+.prose del a, .prose del code { color: inherit; }
+.prose .scratched:hover del,
+.prose del.scratched:hover {
+  color: inherit;
+  text-decoration-color: transparent;
+}
+.scratch-note { display: none; }
+
+@media (min-width: 76rem) {
+  .prose .scratched { position: relative; }
+  .scratch-note {
+    --scratch-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cpath d='M57 9C46 1 38 25 28 19S14 9 5 15M5 15l11-7M5 15l12 4' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    width: max-content;
+    max-width: 14rem;
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+    line-height: 1.05;
+    color: var(--term-red);
+    transform: translateY(-50%) rotate(-3deg);
+    transform-origin: left center;
+  }
+  /* curly hand-drawn arrow, its point level with the middle of the struck block */
+  .scratch-note::before {
+    content: "";
+    flex: none;
+    width: 2.8em;
+    height: 1.4em;
+    background: currentColor;
+    -webkit-mask: var(--scratch-arrow) center / contain no-repeat;
+    mask: var(--scratch-arrow) center / contain no-repeat;
+  }
+}

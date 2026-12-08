@@ -30,7 +30,7 @@ class Site:
     posts: list[Post]
     pages: list[Page]
     templates: Templates
-    render: Callable[[str], str]  # markdown -> html
+    render: Callable[..., str]  # markdown -> html; takes scratch_note= too
     assets: dict[str, str]  # asset path -> fingerprinted url
     link_groups: list[LinkGroup] = field(default_factory=list)  # from links.yaml
     cards: dict[str, str] = field(default_factory=dict)  # page url -> preview image url ("/" = default)
@@ -38,7 +38,7 @@ class Site:
 
     def html(self, item: Post | Page) -> str:
         if item.path not in self._html:
-            self._html[item.path] = self.render(item.body)
+            self._html[item.path] = self.render(item.body, scratch_note=getattr(item, "scratch_note", ""))
         return self._html[item.path]
 
     def href(self, path: str) -> str:

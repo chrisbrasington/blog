@@ -23,6 +23,7 @@
 
   --font-pixel: "DotGothic16", ui-monospace, monospace;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;   /* margin notes on ~~struck~~ text */
   --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code", Menlo, Consolas, monospace;
   --font-heading: var(--font-mono);   /* pixel font is only used for the wordmark */
 

@@ -43,6 +43,7 @@ date: 2026-12-02
 tags: [homelab, networking]
 summary: "One line shown in the post list and in link previews."
 draft: false
+scratch_note: "wait, no"   # optional: margin note on struck text, instead of "nope, scratch that"
 ---
 
 Markdown body. Fenced code blocks get syntax highlighting:
@@ -54,6 +55,7 @@ Markdown body. Fenced code blocks get syntax highlighting:
 
 - URL is `/posts/<slug>/`. The slug comes from the file name, so renaming the file changes the URL.
 - Images: see below. Don't drop files into `images/` by hand.
+- Strikethrough: `~~text~~` inline, or a line holding only `~~` before and after a whole section. Wide screens show a handwritten margin note beside it; hover un-strikes the text. Override the note for one section with `~~ your text` on the opening line, or for the whole post with `scratch_note` in front matter.
 - Standalone pages (like About) live in `pages/`. `pages/about.md` becomes `/about/`.
 
 ### Images

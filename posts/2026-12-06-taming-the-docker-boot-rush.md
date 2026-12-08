@@ -3,15 +3,18 @@ title: "Taming the Docker boot rush on server restart"
 date: 2026-12-06
 tags: [selfhosting, docker]
 summary: "Only critical container start after a reboot. Non-critical exited containers are started manually later"
+scratch_note: "wait, let's try something else.."
 ---
 
 ## not every docker-compose need restart - restart:no can make sense
 
-> ~~When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU.~~
+~~
+> When my server reboots, Docker starts every container with a restart policy at the same time. That's about twenty containers on a 4-core machine, all fighting for CPU.
 > 
-> ~~Docker has no start order or priority for this. It also ignores compose's `depends_on` at boot. So my public site, [chrisandcodie.com](https://chrisandcodie.com), waits in line with everything else.~~
+> Docker has no start order or priority for this. It also ignores compose's `depends_on` at boot. So my public site, [chrisandcodie.com](https://chrisandcodie.com), waits in line with everything else.
+~~
 
-**wait**.. it really doesn't make sense to turn on every docker container in a power-outage or restart scenario. I mean yes, eventually I want full infrastructure back online, but on a reboot I maybe want a few critical containers up. 
+**wait**.. it really doesn't make sense to turn on every docker container in a power-outage or restart scenario. This might be unique to me, but on aging hardware *I don't have the luxury tbh*. I mean yes, eventually I want full infrastructure back online, but on a reboot I maybe want a few critical containers up. 
 
 My server is slow to boot and without changing aging hardware, less on startup makes sense. So aside from my [public site](https://chrisandcodie.com), `adguard`, `caddy`, `kopia` (backups) and some apps which I set to `restart: unless-stopped`, the rest are `restart: no`
 
