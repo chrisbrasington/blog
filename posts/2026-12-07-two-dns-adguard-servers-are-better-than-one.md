@@ -24,6 +24,10 @@ And by two, I mean two separate physical machines not VMs or container instances
     - set both the primary/secondary on the router
     - change BIOS to automatic Power ON (machine will turn on from outage without physical power button)
 
+## Usage
+
+I'm finding by default about a 60/40 split between primary and secondary DNS servers on my network.
+
 ## Experimental - old android phone as a server?
 
 I've been thinking of running an experiment.. tbh I haven't tried this yet but turning old android phones into linux servers (removing the battery) has become a thing. I could see attempting to modify my old pixel-4a to run [postMarketOS](https://nura.eco/) with a usb-c/ethernet hub to run adguard. Could be a low wattage solution. 
