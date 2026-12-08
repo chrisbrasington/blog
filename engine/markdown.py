@@ -4,6 +4,7 @@ from __future__ import annotations
 import markdown as md
 
 from .callouts import CalloutExtension
+from .strikethrough import StrikethroughExtension
 from .terminal import TerminalExtension
 
 EXTENSIONS = ["fenced_code", "codehilite", "tables", "toc", "sane_lists", "attr_list", "smarty"]
@@ -14,4 +15,4 @@ EXTENSION_CONFIG = {
 
 def render_markdown(text: str, extra: list | None = None) -> str:
     """extra: more Markdown extensions, e.g. engine.images.responsive_images(...)."""
-    return md.Markdown(extensions=[*EXTENSIONS, CalloutExtension(), TerminalExtension(), *(extra or [])], extension_configs=EXTENSION_CONFIG).convert(text)
+    return md.Markdown(extensions=[*EXTENSIONS, CalloutExtension(), StrikethroughExtension(), TerminalExtension(), *(extra or [])], extension_configs=EXTENSION_CONFIG).convert(text)
