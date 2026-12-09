@@ -83,4 +83,10 @@ docker compose up -d romm
 
 ## Summary
 
-Unless your server is fast to boot, you can get away with only restarting critical containers and running commands to restart the exited containers later. 
+Unless your server is fast to boot, you can get away with only restarting critical containers and running commands to restart the exited containers later.
+
+> [!INFO]
+> This post is about Docker, not Podman. The boot rush happens because the Docker daemon starts every container with a restart policy at boot. Podman has no daemon, so it doesn't do this on its own. Containers only come back if `podman-restart.service` or systemd/Quadlet units start them.
+>
+> - **Carries over:** listing and starting exited containers (`podman ps -a --filter status=exited`, `podman start`), `restart: no` vs `unless-stopped`, and `cpu_shares` in a compose file.
+> - **Doesn't carry over:** the CPU-time loop. It reads Docker's cgroup path (`docker-<id>.scope`). Podman uses `libpod-<id>.scope`, and rootless Podman puts it under `user.slice`.
