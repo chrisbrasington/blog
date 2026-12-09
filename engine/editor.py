@@ -8,7 +8,7 @@ import shlex
 import subprocess
 from pathlib import Path
 
-from .post import Post, load_post, slugify
+from .post import Post, load_posts, slugify
 
 NEW_POST = """---
 title: {title}
@@ -38,8 +38,8 @@ def new_post(posts_dir: Path, title: str, tags: list[str], today: dt.date | None
 
 
 def all_posts(posts_dir: Path) -> list[Post]:
-    posts = [load_post(p) for p in posts_dir.glob("*.md")]
-    return sorted(posts, key=lambda p: (p.date, p.slug), reverse=True)
+    """Every post, drafts included, newest first."""
+    return load_posts(posts_dir, include_drafts=True)
 
 
 def find_posts(posts_dir: Path, query: str) -> list[Post]:

@@ -28,6 +28,7 @@ GAP = 6  # between two images
 MAX_IMAGES = 2
 RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif")
 
+# Dark theme colours, copied from assets/css/tokens.css. Change them together.
 BG = "#161821"
 LINE = "#2d3141"
 TEXT = "#dfe2ea"

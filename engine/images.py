@@ -262,8 +262,6 @@ class Library:
 
         try:
             entry = encode(orig, self.images / slug, name)
-        except ImageError:
-            raise
         except Exception as err:
             orig.unlink(missing_ok=True)
             raise ImageError(f"{source if isinstance(source, Path) else 'clipboard'} is not a readable image ({err})")
