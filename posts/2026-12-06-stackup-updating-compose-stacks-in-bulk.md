@@ -1,7 +1,7 @@
 ---
-title: "updating my Docker Compose stacks in bulk - via stackup"
+title: "updating my Podman/Docker Compose stacks in bulk - via stackup"
 date: 2026-12-06
-tags: [selfhosting, docker, python]
+tags: [selfhosting, docker, podman, python]
 summary: "A small menu-driven helper that does docker compose pull and up -d across all my self-hosted apps"
 ---
 
@@ -13,6 +13,8 @@ docker compose up -d
 ```
 
 Then do it again for the next folder, and the next. [stackup](https://github.com/chrisbrasington/stackup) does that in bulk. It's a basic helper for my setup, nothing magical.
+
+It works with both Docker and Podman. If it finds both, it asks which one to use and saves the answer in `.engine`, so it only asks once. Anywhere I say Docker on this blog, Podman works the same way.
 
 ## The menu
 

@@ -1,7 +1,7 @@
 ---
 title: "Two DNS/adguard servers are better than one"
 date: 2026-12-07
-tags: [selfhosting, adguard, docker, networking, android]
+tags: [selfhosting, adguard, docker, podman, networking, android]
 summary: "Simple advice on adguard and DNS"
 ---
 ![](/images/two-dns-adguard-servers-are-better-than-one/paste-20261207-221808.webp)

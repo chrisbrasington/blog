@@ -1,7 +1,7 @@
 ---
 title: "Taming the Docker boot rush on server restart"
 date: 2026-12-06
-tags: [selfhosting, docker]
+tags: [selfhosting, docker, podman]
 summary: "Only critical container start after a reboot. Non-critical exited containers are started manually later"
 scratch_note: "wait, let's try something else.."
 ---

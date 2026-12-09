@@ -6,9 +6,9 @@ summary: "Homelab, self-hosting and programming notes."
 ## Christopher Brasington's Blog
 Contact me at [chrisbrasington@gmail.com](mailto:chrisbrasington@gmail.com).
 
-This is where I write down what I learn with selfhosting and writing code: moslty how I host something. Maybe it helps you too.
+This is where I write down what I learn with selfhosting and writing code: mostly how I host something. Maybe it helps you too.
 
-Topics: self-hosting, Docker, Linux, networking, python - whatever I decide to bring online.
+Topics: [self-hosting](/tags/selfhosting/), [Docker](/tags/docker/)/[Podman](/tags/podman/), [Linux](/tags/linux/), [networking](/tags/networking/), [python](/tags/python/) - whatever I decide to bring online.
 
 The site is plain HTML built from markdown files by a small Python script. Subscribe with the [RSS feed](/feed.xml).
 
