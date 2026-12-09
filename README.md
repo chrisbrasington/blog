@@ -44,6 +44,7 @@ tags: [homelab, networking]
 summary: "One line shown in the post list and in link previews."
 draft: false
 scratch_note: "wait, no"   # optional: margin note on struck text, instead of "nope, scratch that"
+links: false               # optional: hide the "Links in this post" list at the end
 ---
 
 Markdown body. Fenced code blocks get syntax highlighting:
@@ -131,9 +132,9 @@ Body is normal markdown: paragraphs, links, lists, code.
 
 - Each `### ` line inside the block starts an entry: date (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), then `|`, then the title. Shown as `1999`, `Mar 2025`, `14 Sep 2025`.
 - Entries stay in the order you write them. Entries in the same year share one year marker (with "5 entries" under it, and it stays put while you scroll the year). A jump of more than a year draws a dashed "6 years" stretch on the line.
-- Images on their own lines become the entry's thumbnails: the first is a 16:10 crop, the rest a small strip under it. Lightbox shows the full image; arrow keys step through the entry's images. Image placeholders (`clipboard`, file paths) work as usual. Entries without images span the full width.
-- A `tags: #python #html` line anywhere in an entry becomes a row of tags under it (not linked; site tags stay in front matter). Two tags are icons before the title instead: `#container` (a container) and `#custom` (a pen, for things I wrote). Set them in `KINDS` in `engine/timeline.py`.
-- Years show in the contents list (anchors `#y-1999`); entry titles don't.
+- Images on their own lines become the entry's thumbnails: the first is a 16:10 crop, the rest a small strip under it. Lightbox shows the full image; arrow keys step through the entry's images. Image placeholders (`clipboard`, file paths) work as usual. Entries without images span the full width. For a logo instead of a photo, add `{: .logo}` after the image: it is shown whole on a plain tile instead of cropped.
+- A `tags: #python #html` line anywhere in an entry becomes a row of tags under it (not linked; site tags stay in front matter). Some tags are icons before the title instead: `#container` (a container), `#custom` (a pen, for things I wrote) and `#hardware` (a chip). Set them in `KINDS` in `engine/timeline.py`.
+- The contents list shows each year (anchors `#y-1999`) with icon counts for `#container`, `#custom` and `#hardware` entries that year. Entry titles stay out of it.
 - Code in `engine/timeline.py`, styles in `assets/css/timeline.css`. A missing closing `:::` leaves the block as plain text so it shows.
 
 ## Layout

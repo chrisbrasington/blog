@@ -103,6 +103,13 @@
   grid-column: span 1;
 }
 .prose .tl-media img:first-child { grid-column: 1 / -1; }
+/* ![Plex logo](...){: .logo} -- whole logo on a plain tile, not cropped */
+.prose .tl-media img.logo {
+  object-fit: contain;
+  padding: 1.25rem;
+  background: var(--surface);
+  box-sizing: border-box;
+}
 .tl-media--multi img:not(:first-child) { opacity: 0.85; transition: opacity 0.15s; }
 .tl-media--multi img:not(:first-child):hover { opacity: 1; }
 
@@ -157,12 +164,16 @@
 }
 .tl-kind + .tl-kind { margin-left: -0.15em; }
 /* a shipping container: box with ribs */
-.tl-kind--container {
+.tl-kind--container, .toc__badge--container {
   --tl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2' y='6' width='20' height='12' rx='1'/%3E%3Cpath d='M6.5 9v6M10.5 9v6M14.5 9v6M18.5 9v6'/%3E%3C/svg%3E");
 }
 /* a pen: made it myself */
-.tl-kind--custom {
+.tl-kind--custom, .toc__badge--custom {
   --tl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M14 7l3 3'/%3E%3C/svg%3E");
+}
+/* a chip: hardware */
+.tl-kind--hardware, .toc__badge--hardware {
+  --tl-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='1'/%3E%3Crect x='10' y='10' width='4' height='4'/%3E%3Cpath d='M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'/%3E%3C/svg%3E");
 }
 
 .prose .tl-tags {
@@ -178,4 +189,31 @@
   font-family: var(--font-mono);
   font-size: var(--step--1);
   color: var(--muted);
+}
+
+/* ---- contents list: icon counts beside each year (engine/pages.py toc_badges) ---- */
+.toc__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  margin-left: 0.7em;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+.toc__badge::before {
+  content: "";
+  width: 0.95em;
+  height: 0.95em;
+  background: currentColor;
+  -webkit-mask: var(--tl-icon) center / contain no-repeat;
+  mask: var(--tl-icon) center / contain no-repeat;
+}
+.toc__badge-name {   /* read out by screen readers, not shown */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

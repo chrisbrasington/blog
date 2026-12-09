@@ -23,6 +23,354 @@
     "source": "originals/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/sulfur-5x4.jpg",
     "sha": "d1d8d736cf075b82"
   },
+  "my-selfhosting-journey/bookorbit-logo": {
+    "width": 180,
+    "height": 180,
+    "widths": [
+      180
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/bookorbit-logo.png",
+    "sha": "44242b72957bd1ed"
+  },
+  "my-selfhosting-journey/chris-and-codie-blog-post": {
+    "width": 1600,
+    "height": 908,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chris-and-codie-blog-post.png",
+    "sha": "36ad85a5e05f3232"
+  },
+  "my-selfhosting-journey/chris-and-codie-home-page": {
+    "width": 1600,
+    "height": 843,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chris-and-codie-home-page.png",
+    "sha": "27a6aeb1b0d2fbab"
+  },
+  "my-selfhosting-journey/chris-and-codie-photo-gallery": {
+    "width": 1600,
+    "height": 843,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chris-and-codie-photo-gallery.png",
+    "sha": "b0ceceb2a6f1022f"
+  },
+  "my-selfhosting-journey/chrisincode-com-books-by-genre": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chrisincode-com-books-by-genre.png",
+    "sha": "bb0d090e8fc06e6a"
+  },
+  "my-selfhosting-journey/chrisincode-com-home-page": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chrisincode-com-home-page.png",
+    "sha": "f8f168a50343b08f"
+  },
+  "my-selfhosting-journey/chrisincode-com-portfolio": {
+    "width": 1600,
+    "height": 843,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chrisincode-com-portfolio.png",
+    "sha": "b6b0360d04309d1c"
+  },
+  "my-selfhosting-journey/chrisincode-com-reading-list": {
+    "width": 1600,
+    "height": 843,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chrisincode-com-reading-list.png",
+    "sha": "789952f35701c045"
+  },
+  "my-selfhosting-journey/chrisincode-com-today": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/chrisincode-com-today.png",
+    "sha": "a444cfd40670f088"
+  },
+  "my-selfhosting-journey/cowboy-bebop-title-card": {
+    "width": 1448,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1448
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/cowboy-bebop-title-card.jpg",
+    "sha": "429477a0fc5b2eef"
+  },
+  "my-selfhosting-journey/denver-sky-image-multi-view": {
+    "width": 769,
+    "height": 429,
+    "widths": [
+      480,
+      769
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/denver-sky-image-multi-view.png",
+    "sha": "3a4ec9423a08c84b"
+  },
+  "my-selfhosting-journey/denver-sky-image-timeline-view": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/denver-sky-image-timeline-view.png",
+    "sha": "9ebcc4a07fb53125"
+  },
+  "my-selfhosting-journey/diun-logo": {
+    "width": 502,
+    "height": 511,
+    "widths": [
+      502
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/diun-logo.png",
+    "sha": "0e4f1edea3b289bb"
+  },
+  "my-selfhosting-journey/dungeon-crawl-stone-soup-in-ascii": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossless",
+    "source": "originals/my-selfhosting-journey/dungeon-crawl-stone-soup-in-ascii.png",
+    "sha": "56e13dae87066ba6"
+  },
+  "my-selfhosting-journey/game-turn-bot-in-discord": {
+    "width": 560,
+    "height": 868,
+    "widths": [
+      480,
+      560
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/game-turn-bot-in-discord.png",
+    "sha": "e27fd551b2398b9a"
+  },
+  "my-selfhosting-journey/game-turn-bot-posting-a-round": {
+    "width": 466,
+    "height": 840,
+    "widths": [
+      466
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/game-turn-bot-posting-a-round.png",
+    "sha": "c5c0655b369419b4"
+  },
+  "my-selfhosting-journey/homepage-logo": {
+    "width": 494,
+    "height": 512,
+    "widths": [
+      494
+    ],
+    "encoding": "lossless",
+    "source": "originals/my-selfhosting-journey/homepage-logo.png",
+    "sha": "8973bb95a4062acf"
+  },
+  "my-selfhosting-journey/manga-downloader-web-interface": {
+    "width": 797,
+    "height": 537,
+    "widths": [
+      480,
+      797
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/manga-downloader-web-interface.png",
+    "sha": "5a256f9e67e96f70"
+  },
+  "my-selfhosting-journey/manga-pdf-on-a-kobo": {
+    "width": 975,
+    "height": 1149,
+    "widths": [
+      480,
+      800,
+      975
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/manga-pdf-on-a-kobo.png",
+    "sha": "510095b5678127ca"
+  },
+  "my-selfhosting-journey/minecraft-in-2009-when-it-was-still-called-cave-game": {
+    "width": 1048,
+    "height": 783,
+    "widths": [
+      480,
+      800,
+      1048
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/minecraft-in-2009-when-it-was-still-called-cave-game.png",
+    "sha": "abccb8018bdf4115"
+  },
+  "my-selfhosting-journey/one-piece-chapter-list": {
+    "width": 697,
+    "height": 563,
+    "widths": [
+      480,
+      697
+    ],
+    "encoding": "lossless",
+    "source": "originals/my-selfhosting-journey/one-piece-chapter-list.png",
+    "sha": "293efa4436acada9"
+  },
+  "my-selfhosting-journey/one-piece-chapter-on-an-e-reader": {
+    "width": 1350,
+    "height": 1794,
+    "widths": [
+      480,
+      800,
+      1200,
+      1350
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/one-piece-chapter-on-an-e-reader.jpg",
+    "sha": "018eb197a82c136b"
+  },
+  "my-selfhosting-journey/portfolio-start-page-in-march-2024": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/portfolio-start-page-in-march-2024.webp",
+    "sha": "63a610eb75b395fa"
+  },
+  "my-selfhosting-journey/portfolio-start-page-now": {
+    "width": 1521,
+    "height": 893,
+    "widths": [
+      480,
+      800,
+      1200,
+      1521
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/portfolio-start-page-now.png",
+    "sha": "68ac1ab04118c6b1"
+  },
+  "my-selfhosting-journey/screenshot-bot-posting-to-discord": {
+    "width": 634,
+    "height": 445,
+    "widths": [
+      480,
+      634
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/screenshot-bot-posting-to-discord.png",
+    "sha": "ceaef6185b1ff515"
+  },
+  "my-selfhosting-journey/seti-home-multi-beam-screensaver": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/my-selfhosting-journey/seti-home-multi-beam-screensaver.png",
+    "sha": "274163ddce9490de"
+  },
+  "my-selfhosting-journey/steam-screenshots-page": {
+    "width": 584,
+    "height": 348,
+    "widths": [
+      480,
+      584
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/steam-screenshots-page.png",
+    "sha": "b08692b2796c4a2c"
+  },
+  "my-selfhosting-journey/youtube-zero-subscription-list": {
+    "width": 1600,
+    "height": 795,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/youtube-zero-subscription-list.png",
+    "sha": "eaca64c75a43f1c2"
+  },
+  "my-selfhosting-journey/youtube-zero-video-menu": {
+    "width": 672,
+    "height": 741,
+    "widths": [
+      480,
+      672
+    ],
+    "encoding": "lossy",
+    "source": "originals/my-selfhosting-journey/youtube-zero-video-menu.png",
+    "sha": "2def466c29d52e09"
+  },
   "subdomains-are-awesome/blog-preview": {
     "width": 1200,
     "height": 630,

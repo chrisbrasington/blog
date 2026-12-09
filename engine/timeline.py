@@ -16,8 +16,8 @@ in the same year share one year marker; a jump of more than a year gets a quiet
 become its thumbnails: the first one large, the rest in a strip under it. Click
 opens the lightbox, and the arrow keys step through that entry's images.
 
-Year markers are h2 with id "y-YYYY" (2025 twice in one post: "y-2025-2"), so they
-show in the contents list. Entry titles are h3 but stay out of it.
+Year markers are h2 with id "y-YYYY" (2025 twice in one post: "y-2025-2"), and entry
+titles are h3, so the contents list shows each year with its entries under it.
 Styled in assets/css/timeline.css.
 """
 from __future__ import annotations
@@ -35,7 +35,7 @@ CLOSE = ":::"
 ENTRY = re.compile(r"^###[ \t]+(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?[ \t]*(?:[|:\-–—][ \t]*)?(.*?)[ \t]*#*$")
 TAGS = re.compile(r"^[ \t]*tags:[ \t]*(.*?)[ \t]*$", re.I)
 # Tags shown as an icon before the title instead of in the tag row.
-KINDS = {"container": "Container", "custom": "Written by me"}
+KINDS = {"container": "Container", "custom": "Written by me", "hardware": "Hardware"}
 THUMB_SIZES = "(min-width: 40rem) 13rem, 100vw"
 
 
@@ -107,7 +107,7 @@ class TimelineBlockProcessor(BlockProcessor):
             text = etree.SubElement(item, "div", {"class": "tl-entry__text"})
             when = etree.SubElement(text, "time", {"class": "tl-entry__date", "datetime": iso})
             when.text = label
-            # data-toc="skip": years go in the contents list, entry titles don't (engine/pages.py)
+            # data-toc="skip": the contents list shows years, with kind counts, not every entry
             h = etree.SubElement(text, "h3", {"class": "tl-entry__title", "data-toc": "skip"})
             h.text = title
 
@@ -127,9 +127,13 @@ class TimelineBlockProcessor(BlockProcessor):
                     etree.SubElement(row, "li", {"class": "tl-tag"}).text = f"#{t}"
 
         for section in root.iter("section"):
-            n = len(section.find("ol"))
-            if n > 1:
-                section.find("h2").set("data-count", f"{n} entries")
+            entries, head = section.find("ol"), section.find("h2")
+            if len(entries) > 1:
+                head.set("data-count", f"{len(entries)} entries")
+            kinds = [k for li in entries for k in li.get("data-kinds", "").split()]
+            badges = [f"{k}:{kinds.count(k)}" for k in KINDS if k in kinds]
+            if badges:
+                head.set("data-toc-badges", " ".join(badges))   # counts beside the year (engine/pages.py)
         return True
 
 
@@ -181,5 +185,5 @@ class TimelineExtension(Extension):
     def extendMarkdown(self, md) -> None:
         # ahead of the ### heading processor (70) and the scratch blocks
         md.parser.blockprocessors.register(TimelineBlockProcessor(md.parser), "timeline", 105)
-        # after inline parsing (20) so <img> exists; before responsive images (0)
-        md.treeprocessors.register(TimelineMediaProcessor(md), "timeline_media", 9)
+        # after inline parsing (20) and attr_list (8), so <img> exists with its {: .class}; before responsive images (0)
+        md.treeprocessors.register(TimelineMediaProcessor(md), "timeline_media", 5)

@@ -82,15 +82,30 @@ def excerpt(body_html: str, limit: int = 160) -> str:
 
 HEADING = re.compile(r'<h([234])([^>]*)>(.*?)</h\1>', re.S)
 HEADING_ID = re.compile(r'\bid="([^"]+)"')
+HEADING_BADGES = re.compile(r'\bdata-toc-badges="([^"]+)"')
+
+
+def toc_badges(attrs: str) -> str:
+    """data-toc-badges="container:12 custom:2" -> small counts after the entry, each with
+    an icon drawn by CSS (.toc__badge--container)."""
+    found = HEADING_BADGES.search(attrs)
+    out = []
+    for item in found.group(1).split() if found else []:
+        name, _, count = item.partition(":")
+        out.append(f'<span class="toc__badge toc__badge--{esc(name)}" title="{esc(count)} {esc(name)}">'
+                   f'<span class="toc__badge-name">{esc(name)} </span>{esc(count)}</span>')
+    return "".join(out)
 
 
 def toc(site: Site, body_html: str, minimum: int = 2, extra: list[dict] | None = None) -> str:
     """Contents list from the h2/h3/h4 headings in a post, then extra rows (such as
-    the links list). Headings with data-toc="skip" are left out. Empty if there are too few."""
+    the links list). Headings with data-toc="skip" are left out; data-toc-badges adds counts. Empty if there are too few."""
     rows = [{"level": level, "id": esc(anchor.group(1)),
-             "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split()))}
+             "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split())),
+             "badges": toc_badges(attrs)}
             for level, attrs, inner in HEADING.findall(body_html)
-            if (anchor := HEADING_ID.search(attrs)) and 'data-toc="skip"' not in attrs] + (extra or [])
+            if (anchor := HEADING_ID.search(attrs)) and 'data-toc="skip"' not in attrs]
+    rows += [{"badges": "", **row} for row in extra or []]
     if len(rows) < minimum:
         return ""
     return site.templates.render("partials/toc.html",
@@ -235,7 +250,7 @@ def post_pages(site: Site) -> Iterator[Output]:
             return site.templates.render("partials/post-nav-link.html", href=site.href(p.url),
                                          dir=direction, label=label, title=esc(p.title), rel=rel)
 
-        links = links_section(site, post)
+        links = links_section(site, post) if post.links else ""
         contents = toc(site, site.html(post),
                        extra=[{"level": "2", "id": "post-links-title", "text": "Links"}] if links else None)
         side_links = "".join(

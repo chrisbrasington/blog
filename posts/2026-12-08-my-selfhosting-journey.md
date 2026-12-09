@@ -1,46 +1,72 @@
 ---
 title: "My self-hosting journey"
 date: 2026-12-08
-tags: [selfhosting, homelab]
-summary: "Twenty-seven years of computers in closets, one year at a time."
-draft: true
+tags: [linux, selfhosting, docker, podman]
+summary: "Twenty-seven years of linux computers in closets, one year at a time."
+links: false   # no "Links in this post" list; the timeline links each entry already
 ---
 
-Placeholder data. Every entry, date and image below is made up so the timeline layout has something to show. Replace as you go.
+What I self-host today is a journey of my hobbies and my career through the lens of technology.
 
 ::: timeline
 
 ### 2000 | 800 MHz Pentium II
+![Cowboy Bebop title card](/images/my-selfhosting-journey/cowboy-bebop-title-card.webp)
 
 After the `Apple II`, my first computer with `Windows Melinnium Edition (ME)` was so atrocious that even my twelve-year-old self started experimenting with because a friend's father had `Red Hat` CDs. 
 
 I remember taking a mechanical drive out of this machine into a friend's machine for a copy of the anime `Cowboy Bebop`. 
 
-### 2004 | Ubuntu LAMP server
+tags: #hardware
+
+### 2004 | [Ubuntu](https://ubuntu.com/download) LAMP server
+![Ubuntu logo](/images/my-selfhosting-journey/ubuntu-logo.svg){: .logo}
 
 Ubuntu was a large jump for accessibility. Here I remember experimenting with a LAMP (linux, apache, mysql, php) server and making a simple HTML private website.
 
+tags: #hardware
+
 ### 2008 | mt-daapd music
+![Music note](/images/my-selfhosting-journey/music-note.svg){: .logo}
 
 In college, I hosted a linux music server compatible with iTunes. I found out many people on campus liked it because it was an "outdated" version where music could be downloaded from it - I had no idea. It just let me play music over the network. This was when ipods were a thing but before iphones. I had neither, but I did have a macbook for a year or two. 
 
+### 2009 | Minecraft
+![Minecraft in 2009, when it was still called Cave Game](/images/my-selfhosting-journey/minecraft-in-2009-when-it-was-still-called-cave-game.webp)
+
+Hosted a beta minecraft server for others in computer science.
+
+That game really went places.
+
+### 2009 | [Stone Crawl Soup](https://crawl.develz.org/)
+![Dungeon Crawl Stone Soup in ASCII](/images/my-selfhosting-journey/dungeon-crawl-stone-soup-in-ascii.webp)
+
+Hosted a leaderboard for friends for the game [Stone Crawl Soup](https://crawl.develz.org/).
+
 ### 2010 | Seti@home
+![SETI@home Multi-Beam screensaver](/images/my-selfhosting-journey/seti-home-multi-beam-screensaver.webp)
 
 I got into [Seti@home](https://setiathome.berkeley.edu/) part of distributed computing [Folding@home](https://en.wikipedia.org/wiki/Folding%40home) cause my first job out of college didn't care what I did on a server all that much. 
 
 ### 2011 | Raspberry Pi
+![Raspberry Pi logo](/images/my-selfhosting-journey/raspberry-pi-logo.svg){: .logo}
 
 [Raspberry Pi](https://www.raspberrypi.com/) is still one of the coolest way to host a lightweight server.
+
+tags: #hardware
 
 ### 2013 | RAID System
 
 4x RAID haddrive system, the server let it become a NAS (network assisted storage). Nothing fancy, I would just use `sftp` and still do over [nextcloud](https://nextcloud.com/).
 
+tags: #hardware
+
 ### 2015 | Plex
+![Plex logo](/images/my-selfhosting-journey/plex-logo.svg){: .logo}
 
 [Plex](https://plex.tv/) was the first third-party program I really got into for a home server. It let me me stream my video to my TV. 
 
-I still use this today. I never switched to [jellyfin](https://jellyfin.org/)
+I still use this today. I never switched to [jellyfin](https://jellyfin.org/) tbh.
 tags: #container
 
 ### 2016 | Washer/Dryer Monitor
@@ -52,42 +78,55 @@ tags: #custom
 
 Obtained a 12-year old decomissioned server from work. In 2026 it's still running.
 
+tags: #hardware
+
 ### 2021-05 | [Home Assistant](https://www.home-assistant.io/)
+![Home Assistant logo](/images/my-selfhosting-journey/home-assistant-logo.svg){: .logo}
 
 Home automation of lights, thermometers, cameras, and various iOT devices.
 tags: #container
 
 ### 2022-12-03 | AI Telephone Bot
+![Discord logo](/images/my-selfhosting-journey/discord-logo.svg){: .logo}
 
 When chatGPT AI was new, I experimented learning python and how to construct a discord bot. Honestly, it was mostl reading disord.py documentation. But I was able to make a [game-turn-bot](https://github.com/chrisbrasington/discord-game-turn-bot) listened to players for an image and maintained game-state and active turns. The game is still being played to this day.
 tags: #python #custom
 
 ### 2022-12-14 | Deep Rock Bot
+![Discord logo](/images/my-selfhosting-journey/discord-logo.svg){: .logo}
 
 Discord Bot #2 - kept automated events before discord added reoccuring events.
 tags: #python #custom
 
 ### 2022-12-31 | Manga Downloader
+![Manga downloader web interface](/images/my-selfhosting-journey/manga-downloader-web-interface.webp)
+![Manga PDF on a Kobo](/images/my-selfhosting-journey/manga-pdf-on-a-kobo.webp)
 
 Using [mangadex](https://mangadex.org) [API](https://api.mangadex.org/docs/?ref=public_apis), [manga-downloader-sync](https://github.com/chrisbrasington/manga-downloader-sync) but downloaded manga images and created PDFs for my kobo ereader. It later got a web interface.
 tags: #python #html #lua #custom
 
 ### 2023-04-15 | Screenshot Bot
+![Discord logo](/images/my-selfhosting-journey/discord-logo.svg){: .logo}
 
 Discord Bot #3 - [screenshot-bot](https://github.com/chrisbrasington/screenshot-bot) uses [steam API](https://steamcommunity.com/dev) to download uploaded screenshots and post into reddit. 
 tags: #python #custom
 
 ### 2023-04-15 | Sonic Bot
+![Discord logo](/images/my-selfhosting-journey/discord-logo.svg){: .logo}
 
 Discord Bot #4 - [sonic-bot](https://github.com/chrisbrasington/sonic-bot) uses [VADER](https://vadersentiment.readthedocs.io/en/latest/) sentiment analysis to detect if a person is positive, negative or neutral. I mostly use it to annoy my friends. 
 tags: #python #custom
 
 ### 2024-03-28 | Portfolio - [chrisincode.com](https://chrisincode.com/)
+![chrisincode.com portfolio](/images/my-selfhosting-journey/chrisincode-com-portfolio.webp)
+![chrisincode.com reading list](/images/my-selfhosting-journey/chrisincode-com-reading-list.webp)
 
 A static github pages. Started pretty basic and got refreshed for a single-screen app interface.
 tags: #python #html #js #custom
 
 ### 2024-07-27 | One Piece Downloader
+![One Piece chapter list](/images/my-selfhosting-journey/one-piece-chapter-list.webp)
+![One Piece chapter on an e-reader](/images/my-selfhosting-journey/one-piece-chapter-on-an-e-reader.webp)
 
 A breakout of manga-downloader, [onepiece_dl](https://github.com/chrisbrasington/onepiece_dl) required special scheduling. Latest One Piece manga chapters generally release a chapter a week sometimes with a 2 week break. 
 
@@ -95,86 +134,107 @@ This grew to a discord notifier (bot #5) to upload PDFs.
 tags: #python #html #custom
 
 ### 2025-05-16 | [Denver Sky Image](https://github.com/chrisbrasington/denver-skyimage)
+![Denver Sky Image timeline view](/images/my-selfhosting-journey/denver-sky-image-timeline-view.webp)
+![Denver Sky Image multi-view](/images/my-selfhosting-journey/denver-sky-image-multi-view.webp)
 
 A way to record the Denver Museum of Nature & Science's City Park camera (and others) without overlap and play in a dashboard. 
 tags: #python #custom 
 
 ### 2026-04-13 | [YouTube Zero](https://github.com/chrisbrasington/youtube-zero)
+![YouTube Zero subscription list](/images/my-selfhosting-journey/youtube-zero-subscription-list.webp)
+![YouTube Zero video menu](/images/my-selfhosting-journey/youtube-zero-video-menu.webp)
 
 A way for me to add my youtube descriptions to folders (like gaming) and when I watch or dismiss a video it disappears. This removes the addictive algorithmic discover feed and becomes a reductive subscription list where I can glance at many videos without scrolling.  
 tags: #python #custom 
 
 ### 2026-05-04 | [Calibre-web](https://github.com/janeczku/calibre-web) 
+![Calibre-web logo](/images/my-selfhosting-journey/calibre-web-logo.svg){: .logo}
 
 Calibre for epub ebooks was on this server's NAS but this is when I shifted it to a server. [Calibre-web](https://github.com/janeczku/calibre-web) with [OPDS](https://opds.io/learn.html) (Open Public Distribution System) let me pull books from my server to my ereader over wifi. 
 tags: #container
 
 ### 2026-05-16 | Homepage Dashboard
+![Homepage logo](/images/my-selfhosting-journey/homepage-logo.webp){: .logo}
 
 [dash](https://gethomepage.dev/) is just a fancy homepage for containers.
 tags: #container
 
 ### 2026-05-16 | [Flatnotes](https://github.com/Dullage/flatnotes)
+![Flatnotes logo](/images/my-selfhosting-journey/flatnotes-logo.svg){: .logo}
 
 A private replacement to google keep.
 tags: #container
 
 ### 2026-05-19 | Docker Registry 
+![Docker logo](/images/my-selfhosting-journey/docker-logo.svg){: .logo}
 
 A private container registry because I was building images on a machine different than the server.
 tags: #container
 
 ### 2026-06-04 | [Caddy](https://caddyserver.com/)
+![Caddy logo](/images/my-selfhosting-journey/caddy-logo.svg){: .logo}
 
 A way to reverse proxy and get off using http and ports and start using subdomains
 tags: #container
 
 ### 2026-06-06 | [Audiobookshelf](https://audiobookshelf.org/) 
+![Audiobookshelf logo](/images/my-selfhosting-journey/audiobookshelf-logo.svg){: .logo}
 
 Immediately became my favorite container, this became a host for all my audiobooks and an alternative to audible.
 tags: #container
 
 ### 2026-06-08 | [RomM](https://romm.app/)
+![RomM logo](/images/my-selfhosting-journey/romm-logo.svg){: .logo}
 
 A way to host all my retro game files because I only kept what I was playing on my device.
 tags: #container
 
 ### 2026-06-11 | [Portainer](https://www.portainer.io/)
+![Portainer logo](/images/my-selfhosting-journey/portainer-logo.svg){: .logo}
 
 A way to track containers. 
 tags: #container
 
 ### 2026-06-13 | [Mealie](https://mealie.io/) 
+![Mealie logo](/images/my-selfhosting-journey/mealie-logo.svg){: .logo}
 
 A way for the family to record and extract receipes websites.
 tags: #container
 
 ### 2026-06-13 | [Plex](https://plex.tv) 
+![Plex logo](/images/my-selfhosting-journey/plex-logo.svg){: .logo}
 
 I had finally gained enough confidence to port my plex library from the host to a container because I found containers easier to update.
 tags: #container
 
 ### 2026-07-01 | [AdGuard](https://adguard.com/en/welcome.html) 
+![AdGuard Home logo](/images/my-selfhosting-journey/adguard-home-logo.svg){: .logo}
 
-Adblocking for the network.
-tags: #container
+Adblocking for the network. This became two physical servers.
+tags: #container #hardware
 
 ### 2026-07-03 | [Chris and Codie .com](https://chrisandcodie.com/) 
+![Chris and Codie home page](/images/my-selfhosting-journey/chris-and-codie-home-page.webp)
+![Chris and Codie photo gallery](/images/my-selfhosting-journey/chris-and-codie-photo-gallery.webp)
+![Chris and Codie blog post](/images/my-selfhosting-journey/chris-and-codie-blog-post.webp)
 
 Originally made in wordpress in 2018, I both ported it into a custom webapp and moved to self hosting.
 tags: #custom #container #python #html #js
 
 ### 2026-07-05 | [Beszel](https://www.beszel.dev/)
+![Beszel logo](/images/my-selfhosting-journey/beszel-logo.svg){: .logo}
 
 [Beszel](https://www.beszel.dev/), the cooler [Portainer](https://www.portainer.io/)
 tags: #container
 
 ### 2026-07-29 | [Diun](https://github.com/crazy-max/diun) 
+![Diun logo](/images/my-selfhosting-journey/diun-logo.webp){: .logo}
 
 I started using duin to text me (via signal) when containers had updates. Until I replaced this with a custom updater script called [stackup](https://github.com/chrisbrasington/stackup).
 tags: #container
 
 ### 2026-11-21 | [BookOrbit](https://bookorbit.app/)
+![BookOrbit logo](/images/my-selfhosting-journey/bookorbit-logo.webp){: .logo}
 
 [BookOrbit](https://bookorbit.app/) did not replace [Calibre-web](https://github.com/janeczku/calibre-web) or [Audiobookshelf](https://audiobookshelf.org/), but it did offer a cool combination of both and a way to make a [read-aloud worker](https://blog.chrisincode.com/posts/the-painful-heroic-journey-of-adding-an-old-gpu-to-a-server/#book-orbit-custom-read-aloud-worker) to create a file that both play audio and display epub a the same time or sync an audiobook player app like [absorb](https://github.com/pounat/absorb) to a epub reader like [koreader](https://koreader.rocks/)
 tags: #container
@@ -186,4 +246,4 @@ tags: #custom #python
 
 :::
 
-Text after the timeline is a normal post again.
+Cheers!
