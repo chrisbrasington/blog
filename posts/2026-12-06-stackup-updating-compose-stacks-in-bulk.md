@@ -17,7 +17,7 @@ Then do it again for the next folder, and the next. [stackup](https://github.com
 It works with both Docker and Podman. If it finds both, it asks which one to use and saves the answer in `.engine`, so it only asks once.
 
 > [!INFO]
-> Anywhere I say Docker on this blog, Podman works the same way.
+> Anywhere I say Docker on this blog, Podman generally works the same way. I can use the phrase interchangeably. 
 
 ## The menu
 
