@@ -18,6 +18,8 @@ It works with both Docker and Podman. If it finds both, it asks which one to use
 
 > [!INFO]
 > Anywhere I say Docker on this blog, Podman generally works the same way. I can use the phrase interchangeably. 
+> 
+> Actually I've been moving off docker to podman on new machines over time.
 
 ## The menu
 
