@@ -23,6 +23,9 @@ Builder = Callable[["Site"], Iterator[Output]]
 
 RESERVED = {"posts", "tags", "page", "assets", "images", "cards"}
 
+# Tags that stay separate but render as one "#a/#b" item when a post has both.
+TAG_PAIRS = [("docker", "podman")]
+
 
 @dataclass
 class Site:
@@ -133,8 +136,21 @@ def layout(site: Site, *, title: str, content: str, url: str, section: str = "",
 
 
 def tag_links(site: Site, tags: list[str]) -> str:
-    return site.templates.render_each(
-        "partials/tag-link.html", [{"href": site.href(tag_url(t)), "name": esc(t)} for t in tags])
+    partners = {}
+    for a, b in TAG_PAIRS:
+        if a in tags and b in tags:
+            partners[a], partners[b] = b, None  # b is drawn alongside a
+    items = []
+    for t in tags:
+        if t not in partners:
+            items.append(site.templates.render(
+                "partials/tag-link.html", href=site.href(tag_url(t)), name=esc(t)))
+        elif (b := partners[t]) is not None:
+            items.append(site.templates.render(
+                "partials/tag-pair.html",
+                href_a=site.href(tag_url(t)), name_a=esc(t),
+                href_b=site.href(tag_url(b)), name_b=esc(b)))
+    return "\n".join(items)
 
 
 def post_items(site: Site, posts: list[Post]) -> str:
