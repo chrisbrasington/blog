@@ -132,6 +132,7 @@ Body is normal markdown: paragraphs, links, lists, code.
 - Each `### ` line inside the block starts an entry: date (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), then `|`, then the title. Shown as `1999`, `Mar 2025`, `14 Sep 2025`.
 - Entries stay in the order you write them. Entries in the same year share one year marker (with "5 entries" under it, and it stays put while you scroll the year). A jump of more than a year draws a dashed "6 years" stretch on the line.
 - Images on their own lines become the entry's thumbnails: the first is a 16:10 crop, the rest a small strip under it. Lightbox shows the full image; arrow keys step through the entry's images. Image placeholders (`clipboard`, file paths) work as usual. Entries without images span the full width.
+- A `tags: #python #html` line anywhere in an entry becomes a row of tags under it (not linked; site tags stay in front matter). Two tags are icons before the title instead: `#container` (a container) and `#custom` (a pen, for things I wrote). Set them in `KINDS` in `engine/timeline.py`.
 - Years show in the contents list (anchors `#y-1999`); entry titles don't.
 - Code in `engine/timeline.py`, styles in `assets/css/timeline.css`. A missing closing `:::` leaves the block as plain text so it shows.
 

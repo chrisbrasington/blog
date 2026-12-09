@@ -2,6 +2,7 @@ _site/
 __pycache__/
 *.pyc
 .venv/
+backup
 
 # Claude Code notes and settings (local only)
 CLAUDE.md

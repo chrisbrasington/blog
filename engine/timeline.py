@@ -33,6 +33,9 @@ from markdown.treeprocessors import Treeprocessor
 OPEN = re.compile(r"^:::[ \t]*timeline[ \t]*$")
 CLOSE = ":::"
 ENTRY = re.compile(r"^###[ \t]+(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?[ \t]*(?:[|:\-–—][ \t]*)?(.*?)[ \t]*#*$")
+TAGS = re.compile(r"^[ \t]*tags:[ \t]*(.*?)[ \t]*$", re.I)
+# Tags shown as an icon before the title instead of in the tag row.
+KINDS = {"container": "Container", "custom": "Written by me"}
 THUMB_SIZES = "(min-width: 40rem) 13rem, 100vw"
 
 
@@ -107,7 +110,21 @@ class TimelineBlockProcessor(BlockProcessor):
             # data-toc="skip": years go in the contents list, entry titles don't (engine/pages.py)
             h = etree.SubElement(text, "h3", {"class": "tl-entry__title", "data-toc": "skip"})
             h.text = title
+
+            tags = []
+            for line in [line for line in body if TAGS.match(line)]:
+                body.remove(line)
+                tags += [t.lstrip("#").lower() for t in re.split(r"[\s,]+", TAGS.match(line).group(1)) if t.strip("#")]
+            kinds = [t for t in KINDS if t in tags]
+            if kinds:
+                item.set("data-kinds", " ".join(kinds))   # icons go in after inline parsing, below
+
             self.parser.parseBlocks(text, re.split(r"\n[ \t]*\n", "\n".join(body).strip()))
+            shown = [t for t in dict.fromkeys(tags) if t not in KINDS]
+            if shown:
+                row = etree.SubElement(text, "ul", {"class": "tl-tags", "aria-label": "Tags"})
+                for t in shown:
+                    etree.SubElement(row, "li", {"class": "tl-tag"}).text = f"#{t}"
 
         for section in root.iter("section"):
             n = len(section.find("ol"))
@@ -117,13 +134,15 @@ class TimelineBlockProcessor(BlockProcessor):
 
 
 class TimelineMediaProcessor(Treeprocessor):
-    """After inline parsing: pull each entry's images out of the text into a media column."""
+    """After inline parsing: put the kind icons before each title, and pull each entry's
+    images out of the text into a media column."""
 
     def run(self, root: etree.Element) -> None:
         for entry in root.iter("li"):
             if entry.get("class") != "tl-entry":
                 continue
             text = entry.find("div")
+            self._icons(entry, text.find("h3"))
             images = []
             for p in list(text.findall("p")):
                 imgs = [c for c in p if c.tag == "img"]
@@ -133,7 +152,7 @@ class TimelineMediaProcessor(Treeprocessor):
                     images += imgs
                     text.remove(p)
             if not images:
-                entry.set("class", "tl-entry tl-entry--text")
+                entry.set("class", entry.get("class") + " tl-entry--text")
                 continue
             media = etree.Element("div", {"class": "tl-media"})
             entry.insert(0, media)
@@ -143,6 +162,19 @@ class TimelineMediaProcessor(Treeprocessor):
                 media.append(img)
             if len(images) > 1:
                 media.set("class", "tl-media tl-media--multi")
+
+
+    @staticmethod
+    def _icons(entry: etree.Element, title: etree.Element) -> None:
+        kinds = entry.attrib.pop("data-kinds", "").split()
+        for kind in reversed(kinds):
+            icon = etree.Element("span", {"class": f"tl-kind tl-kind--{kind}", "role": "img",
+                                          "aria-label": KINDS[kind], "title": KINDS[kind]})
+            icon.tail = title.text
+            title.text = None
+            title.insert(0, icon)
+        if kinds:
+            entry.set("class", " ".join(["tl-entry", *(f"tl-entry--{k}" for k in kinds)]))
 
 
 class TimelineExtension(Extension):
