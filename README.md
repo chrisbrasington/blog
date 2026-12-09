@@ -110,6 +110,31 @@ For showing what a program printed, with colour:
 
 Styles: `green`, `yellow`, `red`, `blue`, `dim`, `bold`, `reverse`; combine with commas. Same box and copy button as other code blocks, and copied text has no markers (`engine/terminal.py`, colours in `assets/css/tokens.css`). An unknown style stays plain text, so typos show.
 
+### Timeline
+
+For "how this changed over the years" posts. Works in any post, with normal markdown before and after it:
+
+```markdown
+::: timeline
+
+### 1999 | A beige tower under the desk
+![Beige tower](~/Pictures/tower.jpg)
+![Desktop](~/Pictures/desktop.jpg)
+
+Body is normal markdown: paragraphs, links, lists, code.
+
+### 2025-03 | Adding an old GPU
+### 2025-09-14 | A second DNS server
+
+:::
+```
+
+- Each `### ` line inside the block starts an entry: date (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`), then `|`, then the title. Shown as `1999`, `Mar 2025`, `14 Sep 2025`.
+- Entries stay in the order you write them. Entries in the same year share one year marker (with "5 entries" under it, and it stays put while you scroll the year). A jump of more than a year draws a dashed "6 years" stretch on the line.
+- Images on their own lines become the entry's thumbnails: the first is a 16:10 crop, the rest a small strip under it. Lightbox shows the full image; arrow keys step through the entry's images. Image placeholders (`clipboard`, file paths) work as usual. Entries without images span the full width.
+- Years show in the contents list (anchors `#y-1999`); entry titles don't.
+- Code in `engine/timeline.py`, styles in `assets/css/timeline.css`. A missing closing `:::` leaves the block as plain text so it shows.
+
 ## Layout
 
 | Path | What |

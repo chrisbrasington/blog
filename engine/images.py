@@ -379,6 +379,8 @@ def responsive_images(manifest: Manifest, base: str = ""):
                 attrs = manifest.img_attrs(src, base)
                 if attrs:
                     for k, v in attrs.items():
+                        if k == "sizes" and img.get("sizes"):
+                            continue  # set by another extension (timeline thumbnails)
                         img.set(k, v)
                 elif base and src.startswith("/images/"):
                     img.set("src", base + src)

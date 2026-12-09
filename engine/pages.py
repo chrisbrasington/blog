@@ -80,15 +80,17 @@ def excerpt(body_html: str, limit: int = 160) -> str:
     return text[:limit].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
 
 
-HEADING = re.compile(r'<h([234]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
+HEADING = re.compile(r'<h([234])([^>]*)>(.*?)</h\1>', re.S)
+HEADING_ID = re.compile(r'\bid="([^"]+)"')
 
 
 def toc(site: Site, body_html: str, minimum: int = 2, extra: list[dict] | None = None) -> str:
     """Contents list from the h2/h3/h4 headings in a post, then extra rows (such as
-    the links list). Empty if there are too few."""
-    rows = [{"level": level, "id": esc(anchor),
+    the links list). Headings with data-toc="skip" are left out. Empty if there are too few."""
+    rows = [{"level": level, "id": esc(anchor.group(1)),
              "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split()))}
-            for level, anchor, inner in HEADING.findall(body_html)] + (extra or [])
+            for level, attrs, inner in HEADING.findall(body_html)
+            if (anchor := HEADING_ID.search(attrs)) and 'data-toc="skip"' not in attrs] + (extra or [])
     if len(rows) < minimum:
         return ""
     return site.templates.render("partials/toc.html",

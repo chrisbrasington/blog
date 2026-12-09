@@ -1,0 +1,144 @@
+/* ::: timeline blocks (engine/timeline.py).
+
+   Wide (the block itself is 34rem+, so it works in any column):
+     year |  rail  | [thumb]  date
+     2025 |   ●    | [     ]  Title
+          |        |          text...
+          |   ●    | [thumb]  next entry in 2025
+          ┆ 6 years
+     2031 |   ●    | ...
+   The year sticks while you scroll through a busy year.
+   Narrow: year above, thumbnail above the text, rail on the left. */
+
+.timeline {
+  --tl-year-col: 5.5rem;
+  --tl-rail-gap: 1.75rem;      /* rail to entry content */
+  --tl-thumb: 13rem;
+  --tl-dot: 0.7rem;
+  container-type: inline-size;
+  margin-block: var(--space-5);
+}
+
+/* ---- year -------------------------------------------------------------- */
+.tl-year { position: relative; }
+
+.prose .tl-year__label {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-2);
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.prose .tl-year__label::before { content: none; }   /* no "##" on years */
+.tl-year__label[data-count]::after {
+  content: attr(data-count);
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--step--1);
+  letter-spacing: 0;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+/* ---- rail and entries -------------------------------------------------- */
+.prose .tl-year__entries {
+  margin: 0;
+  padding: 0 0 var(--space-4) var(--tl-rail-gap);
+  list-style: none;
+  border-left: 2px solid var(--line);
+}
+
+.prose .tl-entry {
+  position: relative;
+  margin: 0;
+  padding-bottom: var(--space-5);
+}
+.prose .tl-entry:last-child { padding-bottom: var(--space-2); }
+
+/* dot on the rail, level with the date */
+.tl-entry::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: calc(-1 * var(--tl-rail-gap) - 1px - var(--tl-dot) / 2);
+  width: var(--tl-dot);
+  height: var(--tl-dot);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  box-sizing: border-box;
+}
+.tl-year__entries > .tl-entry:first-child::before { background: var(--accent); }
+
+.tl-entry__date {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--accent);
+}
+.prose .tl-entry__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+.prose .tl-entry__title::before { content: none; }
+.tl-entry__text > :last-child { margin-bottom: 0; }
+.prose .tl-entry__text p { margin-bottom: var(--space-3); }
+
+/* ---- thumbnails -------------------------------------------------------- */
+.tl-media {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  align-content: start;
+}
+.prose .tl-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  grid-column: span 1;
+}
+.prose .tl-media img:first-child { grid-column: 1 / -1; }
+.tl-media--multi img:not(:first-child) { opacity: 0.85; transition: opacity 0.15s; }
+.tl-media--multi img:not(:first-child):hover { opacity: 1; }
+
+/* ---- years apart ------------------------------------------------------- */
+.prose .tl-gap {
+  position: relative;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) 0 var(--space-3) var(--tl-rail-gap);
+  border-left: 2px dashed var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+/* ---- wide: year column, thumbnail beside the text --------------------- */
+@container (min-width: 34rem) {
+  .tl-year {
+    display: grid;
+    grid-template-columns: var(--tl-year-col) minmax(0, 1fr);
+    align-items: start;
+  }
+  .prose .tl-year__label {
+    position: sticky;
+    top: var(--space-4);
+    margin: 0;
+    padding: 0.15rem var(--space-3) 0 0;
+  }
+  .prose .tl-gap { margin: 0 0 0 var(--tl-year-col); }
+  .prose .tl-year + .tl-year .tl-year__entries,
+  .prose .tl-gap + .tl-year .tl-year__entries { padding-top: 0; }
+
+  .tl-entry:not(.tl-entry--text) {
+    display: grid;
+    grid-template-columns: var(--tl-thumb) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .tl-entry:not(.tl-entry--text) .tl-media { margin-bottom: 0; }
+}

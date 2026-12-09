@@ -1,5 +1,5 @@
 /* Click a post image on desktop to view it full size. Esc, click or the close button to dismiss.
-   Images in the same .pair are a group: left/right arrow keys or the prev/next buttons step
+   Images in the same .pair (or timeline entry) are a group: left/right arrow keys or the prev/next buttons step
    through them. Images inside links are left alone so the link still works. */
 (function () {
   "use strict";
@@ -73,7 +73,7 @@
     img.classList.add("zoomable");
     img.addEventListener("click", function () {
       if (!desktop.matches) return;
-      var pair = img.closest(".pair");
+      var pair = img.closest(".pair, .tl-media");
       group = pair
         ? Array.prototype.filter.call(pair.querySelectorAll("img"), function (el) { return !el.closest("a"); })
         : [img];

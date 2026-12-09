@@ -27,6 +27,7 @@ class Config:
         "css/post-list.css",
         "css/prose.css",
         "css/callouts.css",
+        "css/timeline.css",
         "css/code.css",
         "css/toc.css",
         "css/side-nav.css",
