@@ -13,7 +13,7 @@ What I self-host today is a journey of my hobbies and my career through the lens
 ### 2000 | 800 MHz Pentium II
 ![Cowboy Bebop title card](/images/my-selfhosting-journey/cowboy-bebop-title-card.webp)
 
-After the `Apple II`, my first computer with `Windows Melinnium Edition (ME)` was so atrocious that even my twelve-year-old self started experimenting with because a friend's father had `Red Hat` CDs. 
+After the `Apple II`, my first computer with `Windows Millennium Edition (ME)` was so atrocious that even my young self started experimenting with Linux because a friend's father had `Red Hat` CDs. 
 
 I remember taking a mechanical drive out of this machine into a friend's machine for a copy of the anime `Cowboy Bebop`. 
 
