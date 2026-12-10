@@ -142,7 +142,7 @@ Funny enough was when the detection on the doorbell camera wasn't happening at a
 
 But this was okay, it counted as `Salem` in tracking and I got my first porch to home movement between two cameras.
 
-With the black detection, I'm thinking a `white cat` will fail the criteria. It remains to be seen.
+With the black detection, I'm thinking a `white cat` will log as `friend` but fail the matching criteria and not change `Salem`'s state. It remains to be seen.
 
 ![](/images/salem-cat-camera/paste-20261210-001528.webp)
 
