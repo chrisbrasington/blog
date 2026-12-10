@@ -15,6 +15,10 @@ services:
       dockerfile: Dockerfile.preview
     container_name: blog-preview
     user: "${UID:-1000}:${GID:-1000}"   # so _site/ is owned by you, not root
+    # Rootless podman maps your host user to root inside the container, so uid 1000
+    # in there can't write your files. keep-id maps your uid straight through.
+    # Podman only: remove this line if running under real Docker.
+    userns_mode: keep-id
     environment:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"             # show build output in docker logs right away

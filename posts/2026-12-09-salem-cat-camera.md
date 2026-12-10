@@ -8,13 +8,15 @@ draft: true
 
 Salem is a black cat with a heated cat house outside, and there's a Tapo camera in it. I wanted to see her cameras and know if she's home, without anything going through a cloud.
 
+![Salem cat camera web app](/images/salem-cat-camera/salem-cat-camera-web-app.webp)
+
 ## Connecting the cameras
 
 **Tapo** cameras speak RTSP, but only after you turn it on. In the Tapo app: camera → Advanced Settings → **Camera Account**, and on newer firmware also Me → Tapo Lab → **Third-Party Compatibility**. The camera account is separate from your TP-Link login and lives on the camera itself.
 
 ```text
-rtsp://USER:PASS@192.168.0.29:554/stream1   # HD
-rtsp://USER:PASS@192.168.0.29:554/stream2   # SD
+rtsp://USER:PASS@192.168.XX.YY:554/stream1   # HD
+rtsp://USER:PASS@192.168.XX.YY:554/stream2   # SD
 ```
 
 My garage camera has two lenses. The second lens is on `stream6` / `stream7`, which TP-Link's RTSP FAQ confirms for its dual-lens models.
@@ -26,14 +28,14 @@ Tapo cameras lock you out for a while after a few bad logins. I hit that while t
 ```bash
 pass_b64=$(printf '%s' "$KASA_PASS" | base64 -w0)
 curl -sk -u "$KASA_USER:$pass_b64" \
-  'https://192.168.0.28:19443/https/stream/mixed?video=h264&audio=g711&resolution=hd'
+  'https://192.168.XX.YY:19443/https/stream/mixed?video=h264&audio=g711&resolution=hd'
 ```
 
 That returned `HTTP 200` with `multipart/x-mixed-replace` chunks of H.264. To make it look like a normal camera, I run [go2rtc](https://github.com/AlexxIT/go2rtc), which has a `kasa://` source, and re-serve it as RTSP on localhost:
 
 ```yaml
 streams:
-  doorbell: kasa://USER:BASE64PASS@192.168.0.28:19443/https/stream/mixed
+  doorbell: kasa://USER:BASE64PASS@192.168.XX.YY:19443/https/stream/mixed
 ```
 
 Now Home Assistant's Generic Camera and everything else just uses `rtsp://127.0.0.1:8554/doorbell`.
@@ -90,8 +92,6 @@ curl -s 127.0.0.1:8097/status
 Other endpoints: `/visits`, `/sightings`, `/stats?days=7`, `/weather`, `/health`, and `/latest/salem.jpg` for the last frame with the detection box drawn on it.
 
 ## The web app
-
-![Salem cat camera web app](/images/salem-cat-camera/salem-cat-camera-web-app.webp)
 
 It says whether Salem is home and since when, shows the outside temperature (from [Open-Meteo](https://open-meteo.com/) by ZIP code until I have a sensor), and has all the cameras. Swipe between them on my phone, or use the tabs on desktop. If she's out it opens on the doorbell, and when the doorbell sees her it says "Salem is on the front porch".
 
