@@ -12,14 +12,14 @@ Salem is a black cat with a heated cat house outside, and there's a Tapo camera 
 
 ## Connecting the cameras
 
-**Tapo** cameras speak RTSP, but only after you turn it on. In the Tapo app: camera → Advanced Settings → **Camera Account**, and on newer firmware also Me → Tapo Lab → **Third-Party Compatibility**. The camera account is separate from your TP-Link login and lives on the camera itself.
+**Tapo** cameras speak RTSP (Real-Time Streaming Protocol), but only after you turn it on. In the Tapo app: camera → Advanced Settings → **Camera Account**, and on newer firmware also Me → Tapo Lab → **Third-Party Compatibility**. The camera account is separate from your TP-Link login and lives on the camera itself.
 
 ```text
 rtsp://USER:PASS@192.168.XX.YY:554/stream1   # HD
 rtsp://USER:PASS@192.168.XX.YY:554/stream2   # SD
 ```
 
-My garage camera has two lenses. The second lens is on `stream6` / `stream7`, which TP-Link's RTSP FAQ confirms for its dual-lens models.
+My garage camera has two lenses. The second lens is on `stream6` / `stream7`, which [TP-Link's RTSP FAQ](https://www.tp-link.com/us/support/faq/4465/) confirms for its dual-lens models.
 
 Tapo cameras lock you out for a while after a few bad logins. I hit that while testing: everything returned `401 Unauthorized` until it cooled off.
 
@@ -86,7 +86,16 @@ curl -s 127.0.0.1:8097/status
 ```
 
 ```json
-{"in_house":true,"last_seen":"2026-12-09T17:06:51-07:00","last_seen_camera":"salem","tracking_since":"2026-12-09T17:02:57-07:00",...,"since":"2026-12-09T17:06:15-07:00","duration_s":65,"duration_text":"1 m"}
+{
+  "in_house": true,
+  "last_seen": "2026-12-09T17:06:51-07:00",
+  "last_seen_camera": "salem",
+  "tracking_since": "2026-12-09T17:02:57-07:00",
+  ...
+  "since": "2026-12-09T17:06:15-07:00",
+  "duration_s": 65,
+  "duration_text": "1 m"
+}
 ```
 
 Other endpoints: `/visits`, `/sightings`, `/stats?days=7`, `/weather`, `/health`, and `/latest/salem.jpg` for the last frame with the detection box drawn on it.
