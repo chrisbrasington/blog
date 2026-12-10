@@ -8,6 +8,12 @@
 #
 # Set PREVIEW_PORT to use another port, e.g. PREVIEW_PORT=8080 docker compose up -d
 
+# podman-compose puts services in a pod by default, and a pod can't be combined
+# with userns_mode below ("--userns and --pod cannot be set together").
+# Docker ignores x- keys.
+x-podman:
+  in_pod: false
+
 services:
   preview:
     build:
