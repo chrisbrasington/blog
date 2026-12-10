@@ -1,0 +1,104 @@
+---
+title: "Salem cat camera"
+date: 2026-12-09
+tags: [selfhosting, docker, python, cameras, homeassistant]
+summary: "Local-only Tapo and Kasa cameras, a tiny cat tracker API, and a web app that says if Salem is home."
+draft: true
+---
+
+Salem is a black cat with a heated cat house outside, and there's a Tapo camera in it. I wanted to see her cameras and know if she's home, without anything going through a cloud.
+
+## Connecting the cameras
+
+**Tapo** cameras speak RTSP, but only after you turn it on. In the Tapo app: camera → Advanced Settings → **Camera Account**, and on newer firmware also Me → Tapo Lab → **Third-Party Compatibility**. The camera account is separate from your TP-Link login and lives on the camera itself.
+
+```text
+rtsp://USER:PASS@192.168.0.29:554/stream1   # HD
+rtsp://USER:PASS@192.168.0.29:554/stream2   # SD
+```
+
+My garage camera has two lenses. The second lens is on `stream6` / `stream7`, which TP-Link's RTSP FAQ confirms for its dual-lens models.
+
+Tapo cameras lock you out for a while after a few bad logins. I hit that while testing: everything returned `401 Unauthorized` until it cooled off.
+
+**Kasa** (the older line) is different. My KD110 doorbell has no RTSP. It serves a stream over HTTPS on port 19443, with basic auth using the Kasa account email and the password **base64-encoded**:
+
+```bash
+pass_b64=$(printf '%s' "$KASA_PASS" | base64 -w0)
+curl -sk -u "$KASA_USER:$pass_b64" \
+  'https://192.168.0.28:19443/https/stream/mixed?video=h264&audio=g711&resolution=hd'
+```
+
+That returned `HTTP 200` with `multipart/x-mixed-replace` chunks of H.264. To make it look like a normal camera, I run [go2rtc](https://github.com/AlexxIT/go2rtc), which has a `kasa://` source, and re-serve it as RTSP on localhost:
+
+```yaml
+streams:
+  doorbell: kasa://USER:BASE64PASS@192.168.0.28:19443/https/stream/mixed
+```
+
+Now Home Assistant's Generic Camera and everything else just uses `rtsp://127.0.0.1:8554/doorbell`.
+
+## Viewing with mpv
+
+A small script opens any camera in [mpv](https://mpv.io/): `./tapo-view.sh salem`, `./tapo-view.sh garage 2`, `./tapo-view.sh doorbell`. Logins live in a `chmod 600` file, and Python URL-encodes them for the URL:
+
+```bash
+urlenc() { python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1"; }
+```
+
+Tapo's timestamps jump around, so mpv kept complaining about audio/video sync. Stamping packets with arrival time fixed most of it:
+
+```bash
+mpv --cache=yes --cache-secs=1 --hwdec=auto \
+    --demuxer-lavf-o-add=use_wallclock_as_timestamps=1 \
+    --rtsp-transport=tcp "rtsp://..."
+```
+
+Over 12 seconds of the garage stream, warnings went from 37 to 6.
+
+## The tracker
+
+`salem-watch` is a small Python container. It keeps the old 4-core Xeon (no AVX) mostly idle:
+
+- **ffmpeg decodes keyframes only** from the low-res stream, about one frame every 2 seconds:
+
+  ```python
+  cmd += ["-skip_frame", "nokey", "-i", self.url, "-an",
+          "-fps_mode", "passthrough", "-vf", "scale=640:360",
+          "-pix_fmt", "bgr24", "-f", "rawvideo", "pipe:1"]
+  ```
+
+- A cheap frame-difference check decides when to look harder.
+- Then a [YOLO11n](https://docs.ultralytics.com/) model, exported to ONNX and run with [onnxruntime](https://onnxruntime.ai/) on the CPU, looks for a "cat". About 50–100 ms per check.
+
+In daylight it saw Salem at 0.87 confidence. At dusk, with only her dark back in frame, it gave 0.15 and thought "bed" was more likely. So it uses two cutoffs: 0.35 to count as entering, 0.12 to stay home. She also can't leave without movement, so a sleeping cat stays "home". Night vision turned out to be easier: she's a clear shape in black and white.
+
+Measured: about 2% of one core, ~14 checks a minute, ~185 MB RAM.
+
+## The API
+
+FastAPI, SQLite in a named Docker volume, and every visit and sighting saved with a location (cat house, front porch, garage).
+
+```bash
+curl -s 127.0.0.1:8097/status
+```
+
+```json
+{"in_house":true,"last_seen":"2026-12-09T17:06:51-07:00","last_seen_camera":"salem","tracking_since":"2026-12-09T17:02:57-07:00",...,"since":"2026-12-09T17:06:15-07:00","duration_s":65,"duration_text":"1 m"}
+```
+
+Other endpoints: `/visits`, `/sightings`, `/stats?days=7`, `/weather`, `/health`, and `/latest/salem.jpg` for the last frame with the detection box drawn on it.
+
+## The web app
+
+![Salem cat camera web app](/images/salem-cat-camera/salem-cat-camera-web-app.webp)
+
+It says whether Salem is home and since when, shows the outside temperature (from [Open-Meteo](https://open-meteo.com/) by ZIP code until I have a sensor), and has all the cameras. Swipe between them on my phone, or use the tabs on desktop. If she's out it opens on the doorbell, and when the doorbell sees her it says "Salem is on the front porch".
+
+Browsers can't play RTSP, so a second go2rtc turns the cameras into a stream the browser can play over a websocket. nginx only exposes what the page needs (the page, the read-only API, the player scripts and the websocket), and Caddy puts it at `salem.home...`.
+
+## Temperature: not Tapo after all
+
+I wanted Tapo's hub and T310 sensors for outside and inside her house. But Tapo hubs on firmware 1.7.10 and later switched to a new encryption scheme that python-kasa (and Home Assistant's built-in TP-Link integration) doesn't support yet. A new hub would likely ship with it, and the workarounds replace the library for all of Home Assistant. The T310 isn't rated for outdoors either.
+
+So I'm going with an ESP Wi-Fi board I already have and a temperature sensor inside the heated house, running [ESPHome](https://esphome.io/). It's local, Home Assistant supports it directly, and the tracker can read it the same way it reads the weather.
