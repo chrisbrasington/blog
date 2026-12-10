@@ -19,7 +19,9 @@ services:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"             # show build output in docker logs right away
     volumes:
-      - .:/blog
+      # :z relabels the folder for containers on SELinux hosts (Fedora); without it the
+      # container can't read files under $HOME. No effect on hosts without SELinux.
+      - .:/blog:z
     ports:
       - "${PREVIEW_PORT:-8000}:8000"
     restart: "no"                       # on demand only; don't start at boot
