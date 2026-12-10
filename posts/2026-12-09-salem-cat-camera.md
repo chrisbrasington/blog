@@ -133,7 +133,20 @@ location ~ ^/salem/visits/\d+/(never-left|not-in|undo)$ {
 
 I'm letting this data grow. Snapshots are deleted after 30 days, but the visit rows, confidence scores and corrections stay. Over time that's a labeled record of where the tracker was right and wrong, which I plan to use to tune the cutoffs and timeouts and make it more accurate.
 
-## Debug mode
+### The Bear  Problem
+
+Or... does that say `cow`?
+![](/images/salem-cat-camera/paste-20261210-001210.webp)
+
+Funny enough was when the detection on the doorbell camera wasn't happening at all. But I realized the model was simply miscategorizing a dark cat animal incorrect as a `bear`. When I loosed it up to any four legged animal in the model with a balance of black detection.. well then I also got `cow`. `dog`.. whatever, let's count it. One day I'll miscount a `racoon`..
+
+But this was okay, it counted as `Salem` in tracking and I got my first porch to home movement between two cameras.
+
+With the black detection, I'm thinking a `white cat` will fail the criteria. It remains to be seen.
+
+![](/images/salem-cat-camera/paste-20261210-001528.webp)
+
+### Debug mode
 
 A `/debug` page shows the last frame each detector checked, with its boxes and scores, and the numbers it compared against the cutoffs. I'll use it to spot wrong events and tweak the detection to get them more accurate.
 

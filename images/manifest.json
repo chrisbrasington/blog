@@ -371,6 +371,30 @@
     "source": "originals/my-selfhosting-journey/youtube-zero-video-menu.png",
     "sha": "2def466c29d52e09"
   },
+  "salem-cat-camera/paste-20261210-001210": {
+    "width": 1072,
+    "height": 650,
+    "widths": [
+      480,
+      800,
+      1072
+    ],
+    "encoding": "lossy",
+    "source": "originals/salem-cat-camera/paste-20261210-001210.png",
+    "sha": "79f1bbdc0c0bb4d0"
+  },
+  "salem-cat-camera/paste-20261210-001528": {
+    "width": 989,
+    "height": 262,
+    "widths": [
+      480,
+      800,
+      989
+    ],
+    "encoding": "lossy",
+    "source": "originals/salem-cat-camera/paste-20261210-001528.png",
+    "sha": "80aeb257b8bbdadb"
+  },
   "salem-cat-camera/salem-cat-camera-web-app": {
     "width": 968,
     "height": 857,
