@@ -383,6 +383,19 @@
     "source": "originals/salem-cat-camera/salem-cat-camera-web-app.png",
     "sha": "b13b6f6738bca52f"
   },
+  "salem-cat-camera/salem-history-page-with-a-corrected-visit": {
+    "width": 1376,
+    "height": 592,
+    "widths": [
+      480,
+      800,
+      1200,
+      1376
+    ],
+    "encoding": "lossy",
+    "source": "originals/salem-cat-camera/salem-history-page-with-a-corrected-visit.png",
+    "sha": "7797cd0b6c120f2d"
+  },
   "subdomains-are-awesome/blog-preview": {
     "width": 1200,
     "height": 630,

@@ -3,6 +3,8 @@ title: "Salem's cat camera"
 date: 2026-12-09
 tags: [selfhosting, docker, podman, python, cameras, homeassistant, cats, iot]
 summary: "Local-only Tapo and Kasa cameras, a tiny cat tracker API, and a web app that says if Salem is home."
+preview: 1
+preview_image: /images/salem-cat-camera/salem-cat-camera-web-app.webp
 ---
 
 For years we've left a water bowl on our front porch for cats and racoons to drink from. About 2 years ago a feral black cat started hanging around more often. It was clear this cat was not adoptable, but with winter approaching I started to get a little worried.
@@ -108,6 +110,28 @@ Other endpoints: `/visits`, `/sightings`, `/stats?days=7`, `/weather`, `/health`
 It says whether Salem is home and since when, shows the outside temperature (from [Open-Meteo](https://open-meteo.com/) by ZIP code until I have a sensor), and has all the cameras. Swipe between them on my phone, or use the tabs on desktop. If she's out it opens on the doorbell, and when the doorbell sees her it says "Salem is on the front porch".
 
 Browsers can't play RTSP, so a second go2rtc turns the cameras into a stream the browser can play over a websocket. nginx only exposes what the page needs (the page, the read-only API, the player scripts and the websocket), and Caddy puts it at `salem.home/`.
+
+## History and corrections
+
+A `/history` page lists every visit: time in, time out, how long, how it ended, and the photos. Each visit now also saves the detector's confidence: the best score on the checks that started it, the last score before she left, and the peak. Older visits show "–" because that wasn't logged yet.
+
+The first evening it already got one wrong. It logged her out at 6:45 PM (the exit rule is movement in the house, then 3 minutes without seeing a cat) and back in at 6:49. She never left.
+
+So every visit has two buttons: **She never left** cancels the exit and folds the next visit into this one, and **She wasn't in** marks a false entry, which stays listed but doesn't count. Under a corrected visit there's a line saying what changed, an **Undo**, and the photos behind it, which open in a lightbox.
+
+![Salem history page with a corrected visit](/images/salem-cat-camera/salem-history-page-with-a-corrected-visit.webp)
+
+Corrections don't overwrite anything. The row gets `overridden = 1`, a reason (`never_left`, `not_in`, or `merged` for the visit that was folded in), and the tracker's original exit saved as JSON so Undo can put it back. These are the site's only writes, and nginx allows just those three URLs:
+
+```nginx
+location ~ ^/salem/visits/\d+/(never-left|not-in|undo)$ {
+    limit_except POST { deny all; }
+    rewrite ^/salem/(.*)$ /$1 break;
+    proxy_pass http://127.0.0.1:8097;
+}
+```
+
+I'm letting this data grow. Snapshots are deleted after 30 days, but the visit rows, confidence scores and corrections stay. Over time that's a labeled record of where the tracker was right and wrong, which I plan to use to tune the cutoffs and timeouts and make it more accurate.
 
 ## Temperature: not Tapo after all
 
