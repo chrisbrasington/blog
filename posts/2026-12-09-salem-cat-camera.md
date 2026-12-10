@@ -1,14 +1,17 @@
 ---
-title: "Salem cat camera"
+title: "Salem's cat camera"
 date: 2026-12-09
-tags: [selfhosting, docker, python, cameras, homeassistant]
+tags: [selfhosting, docker, podman, python, cameras, homeassistant, cats, iot]
 summary: "Local-only Tapo and Kasa cameras, a tiny cat tracker API, and a web app that says if Salem is home."
-draft: true
 ---
 
-Salem is a black cat with a heated cat house outside, and there's a Tapo camera in it. I wanted to see her cameras and know if she's home, without anything going through a cloud.
+For years we've left a water bowl on our front porch for cats and racoons to drink from. About 2 years ago a feral black cat started hanging around more often. It was clear this cat was not adoptable, but with winter approaching I started to get a little worried.
+
+We made the decision to provide shelter: a cat house (and insulation), heating pad, heated water bowl, and food. We added a camera and named the cat `Salem`. 🐱
 
 ![Salem cat camera web app](/images/salem-cat-camera/salem-cat-camera-web-app.webp)
+
+*Now for the nerd stuff...*
 
 ## Connecting the cameras
 
@@ -38,7 +41,7 @@ streams:
   doorbell: kasa://USER:BASE64PASS@192.168.XX.YY:19443/https/stream/mixed
 ```
 
-Now Home Assistant's Generic Camera and everything else just uses `rtsp://127.0.0.1:8554/doorbell`.
+Now [Home Assistant](https://www.home-assistant.io/)'s Generic Camera and everything else just uses `rtsp://127.0.0.1:8554/doorbell`.
 
 ## Viewing with mpv
 
@@ -60,7 +63,7 @@ Over 12 seconds of the garage stream, warnings went from 37 to 6.
 
 ## The tracker
 
-`salem-watch` is a small Python container. It keeps the old 4-core Xeon (no AVX) mostly idle:
+`salem-watch` is a small Python container. It keeps the older CPU mostly idle:
 
 - **ffmpeg decodes keyframes only** from the low-res stream, about one frame every 2 seconds:
 
@@ -104,7 +107,7 @@ Other endpoints: `/visits`, `/sightings`, `/stats?days=7`, `/weather`, `/health`
 
 It says whether Salem is home and since when, shows the outside temperature (from [Open-Meteo](https://open-meteo.com/) by ZIP code until I have a sensor), and has all the cameras. Swipe between them on my phone, or use the tabs on desktop. If she's out it opens on the doorbell, and when the doorbell sees her it says "Salem is on the front porch".
 
-Browsers can't play RTSP, so a second go2rtc turns the cameras into a stream the browser can play over a websocket. nginx only exposes what the page needs (the page, the read-only API, the player scripts and the websocket), and Caddy puts it at `salem.home...`.
+Browsers can't play RTSP, so a second go2rtc turns the cameras into a stream the browser can play over a websocket. nginx only exposes what the page needs (the page, the read-only API, the player scripts and the websocket), and Caddy puts it at `salem.home/`.
 
 ## Temperature: not Tapo after all
 
