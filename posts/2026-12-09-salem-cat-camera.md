@@ -133,6 +133,12 @@ location ~ ^/salem/visits/\d+/(never-left|not-in|undo)$ {
 
 I'm letting this data grow. Snapshots are deleted after 30 days, but the visit rows, confidence scores and corrections stay. Over time that's a labeled record of where the tracker was right and wrong, which I plan to use to tune the cutoffs and timeouts and make it more accurate.
 
+## Debug mode
+
+A `/debug` page shows the last frame each detector checked, with its boxes and scores, and the numbers it compared against the cutoffs. I'll use it to spot wrong events and tweak the detection to get them more accurate.
+
+![Salem detector debug page](/images/salem-cat-camera/salem-detector-debug-page-2.webp)
+
 ## Temperature: not Tapo after all
 
 I wanted Tapo's hub and T310 sensors for outside and inside her house. But Tapo hubs on firmware 1.7.10 and later switched to a new encryption scheme that python-kasa (and Home Assistant's built-in TP-Link integration) doesn't support yet. A new hub would likely ship with it, and the workarounds replace the library for all of Home Assistant. The T310 isn't rated for outdoors either.

@@ -383,6 +383,30 @@
     "source": "originals/salem-cat-camera/salem-cat-camera-web-app.png",
     "sha": "b13b6f6738bca52f"
   },
+  "salem-cat-camera/salem-detector-debug-page": {
+    "width": 1252,
+    "height": 621,
+    "widths": [
+      480,
+      800,
+      1252
+    ],
+    "encoding": "lossy",
+    "source": "originals/salem-cat-camera/salem-detector-debug-page.png",
+    "sha": "0ec1721d209ee53f"
+  },
+  "salem-cat-camera/salem-detector-debug-page-2": {
+    "width": 1231,
+    "height": 625,
+    "widths": [
+      480,
+      800,
+      1231
+    ],
+    "encoding": "lossy",
+    "source": "originals/salem-cat-camera/salem-detector-debug-page-2.png",
+    "sha": "a0710e4d44d840f4"
+  },
   "salem-cat-camera/salem-history-page-with-a-corrected-visit": {
     "width": 1376,
     "height": 592,
