@@ -76,7 +76,7 @@ Over 12 seconds of the garage stream, warnings went from 37 to 6.
   ```
 
 - A cheap frame-difference check decides when to look harder.
-- Then a [YOLO11n](https://docs.ultralytics.com/) model, exported to ONNX and run with [onnxruntime](https://onnxruntime.ai/) on the CPU, looks for a "cat". About 50–100 ms per check.
+- Then a [YOLO11n](https://docs.ultralytics.com/) model, exported to ONNX and run with [onnxruntime](https://onnxruntime.ai/) on the CPU, looks for a "cat". And for improved accuracy percentage of a white bed that is obscured by a black cat. About 50–100 ms per check.
 
 In daylight it saw Salem at 0.87 confidence. At dusk, with only her dark back in frame, it gave 0.15 and thought "bed" was more likely. So it uses two cutoffs: 0.35 to count as entering, 0.12 to stay home. She also can't leave without movement, so a sleeping cat stays "home". Night vision turned out to be easier: she's a clear shape in black and white.
 

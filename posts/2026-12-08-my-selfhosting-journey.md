@@ -364,7 +364,9 @@ tags: #custom #python
 ![Salem cat camera web app](/images/salem-cat-camera/salem-cat-camera-web-app.webp)
 ![Salem detector debug page](/images/salem-cat-camera/salem-detector-debug-page-2.webp)
 
-Making sure our outdoor cat is comfy in the winter. 
+Making sure our outdoor cat is comfy in the winter. Uses a [YOLO11n](https://docs.ultralytics.com/) model and [onnxruntime](https://onnxruntime.ai/) to detect "cat" and for improved accuracy percentage of a white bed that is obscured by a black cat. 
+
+Read more at [Salem's cat camera](https://blog.chrisincode.com/posts/salem-cat-camera/) post.
 
 :::
 
