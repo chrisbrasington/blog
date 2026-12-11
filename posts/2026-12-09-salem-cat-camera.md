@@ -111,6 +111,12 @@ It says whether Salem is home and since when, shows the outside temperature (fro
 
 Browsers can't play RTSP, so a second go2rtc turns the cameras into a stream the browser can play over a websocket. nginx only exposes what the page needs (the page, the read-only API, the player scripts and the websocket), and Caddy puts it at `salem.home/`.
 
+## Timeline
+
+A timeline of her day: green is in her house, blue is the front porch, with a photo for each event.
+
+![Timeline of Salem's day: in her house, out, and on the front porch, with a photo for each event](/images/salem-cat-camera/timeline-of-salem-s-day-in-her-house-out-and-on-the-front.webp)
+
 ## History and corrections
 
 A `/history` page lists every visit: time in, time out, how long, how it ended, and the photos. Each visit now also saves the detector's confidence: the best score on the checks that started it, the last score before she left, and the peak. Older visits show "–" because that wasn't logged yet.

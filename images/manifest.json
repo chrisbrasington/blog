@@ -444,6 +444,19 @@
     "source": "originals/salem-cat-camera/salem-history-page-with-a-corrected-visit.png",
     "sha": "7797cd0b6c120f2d"
   },
+  "salem-cat-camera/timeline-of-salem-s-day-in-her-house-out-and-on-the-front": {
+    "width": 1600,
+    "height": 797,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/salem-cat-camera/timeline-of-salem-s-day-in-her-house-out-and-on-the-front.png",
+    "sha": "972defc8b0b7a03b"
+  },
   "subdomains-are-awesome/blog-preview": {
     "width": 1200,
     "height": 630,
