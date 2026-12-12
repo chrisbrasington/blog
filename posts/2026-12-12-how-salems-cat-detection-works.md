@@ -2,15 +2,14 @@
 title: "How Salem's cat detection works"
 date: 2026-12-12
 tags: [selfhosting, python, cameras, cats, yolo, onnx]
-summary: "Keyframes, a cheap motion test, a tiny YOLO model and a few extra checks: how my cat camera decides Salem is on the porch, with real pictures from each step."
+summary: "Keyframes, a cheap motion test, a tiny YOLO model and a few extra checks: how the Salem cat camera works."
 preview: 1
 preview_image: /images/how-salems-cat-detection-works/salem-nms.webp
-draft: true
 ---
 
-Salem is the feral black cat who lives on our front porch. In my first post, [Salem's cat camera](/posts/salem-cat-camera/), I set up the cameras and a tracker for her. Every few seconds the tracker looks at the camera pictures and decides whether she's in her house, on the porch or away. I built it, but I didn't really understand the part that spots her. Then a hay bale next to her house started getting logged as Salem: as a horse, a sheep, even an elephant. I wanted to know why.
+Salem is the feral black cat who lives on our front porch. In my first post, [Salem's cat camera](/posts/salem-cat-camera/), I set up the cameras and a tracker for her. Every few seconds the tracker looks at the camera pictures and decides whether she's in her house, on the porch or away. In this post, I wanted to learn more about how the model I was using works. Also a hay bale next to her house started getting logged as Salem: as a horse, a sheep, even an elephant. I wanted to know why.
 
-Here's the whole path, from a camera picture to "Salem is on the porch." Every picture below is a real snapshot from my cameras.
+Here's the whole path..
 
 ## 1. Pictures come in
 
@@ -46,7 +45,7 @@ This part lives in `detector.py`.
 
 **YOLO** ("You Only Look Once") is an object detector. You give it a picture, and it gives back **boxes**. Each box has a score for each of the 80 everyday things it learned, a set of labeled photos called **COCO** (person, cat, dog, horse, bird, chair…). It finds them all in one pass, hence the name. **11n** means version 11, size *nano*: the smallest and fastest one, made to run on an ordinary CPU.
 
-I didn't train it. It's the stock model, so it has never seen Salem. It knows no raccoon or fox. When it sees something odd, it picks the closest thing it knows. At night a black cat can come out as "bear" or "cow", and in daylight a hay bale can come out as "horse".
+I didn't train it. It's the stock model, so it has never seen Salem. It knows no raccoons which could be a false positive in the future. When it sees something odd, it picks the closest thing it knows. At night a black cat can come out as "bear" or "cow", and in daylight a hay bale can come out as "horse".
 
 **ONNX and onnxruntime.** The model comes from a Python library called Ultralytics. I exported it once to a file, `yolo11n.onnx`:
 
@@ -74,7 +73,7 @@ ONNX is a standard file format for trained models. **onnxruntime** is a small en
 
 ## 5. Digging deeper
 
-The model alone isn't enough, so each camera adds its own checks.
+The model alone isn't quite enough, so each camera adds its own checks.
 
 ### Doorbell
 
@@ -84,7 +83,7 @@ The model alone isn't enough, so each camera adds its own checks.
 
 *The three close-ups at night. The whole picture finds nothing, while the first close-up finds her as "cow" at 0.59.*
 
-**Black or not?** If at least half of a box is darker than 60 (on 0–255), it's Salem. Otherwise it's "a friend" (another animal): it goes into the history, but it doesn't change where Salem is.
+**Black or not?** If at least half of a box is darker than 60 (on 0–255), it's Salem. Otherwise it's "a friend" (another animal - I have caught a brown squirrel): it goes into the history, but it doesn't change where Salem is.
 
 ![Salem's box 64% dark and the hay bale's box 71% dark, with dark pixels tinted blue](/images/how-salems-cat-detection-works/salem-black-test.webp)
 
@@ -111,3 +110,11 @@ I tested it against every past doorbell event. It removed all the bale and chair
 *The bed at night: 38% dark when empty, and 82% dark with Salem in it.*
 
 **Leaving.** She has left when something moved and then she wasn't seen for 3 minutes, or when the doorbell sees her.
+
+### Tuning
+
+![](/images/how-salems-cat-detection-works/paste-20261212-133329.webp)
+
+Before the red zone exclusions, I was letting the SQLite db record these events and snapshots on disk and manually marking them as incorrect. This gave me a few days of event data and false-positives to understand a trend of incorrect detection. While the solution was simple, it wouldn't have been understood without keeping a record of events in history to analyze myself.
+
+This has also helped me adjust the thresholds values and ranges of acceptance critiera to be more accurate.
