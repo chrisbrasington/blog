@@ -180,3 +180,24 @@
     mask: var(--scratch-arrow) center / contain no-repeat;
   }
 }
+
+/* Links to other posts: hovering shows that post's share card above the link.
+   The card isn't loaded until first shown (display: none + loading="lazy"). */
+.post-peek { position: relative; }
+.post-peek__card { display: none; }
+@media (hover: hover) {
+  .post-peek:hover .post-peek__card {
+    display: block;
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    bottom: calc(100% + var(--space-2));
+    width: 20rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 35%);
+    pointer-events: none;
+  }
+  .prose .post-peek__card img { width: 100%; height: auto; border: 0; border-radius: 0; }
+}

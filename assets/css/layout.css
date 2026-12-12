@@ -29,7 +29,8 @@
 .page-title { margin: 0; font-size: var(--step-3); }
 .page-sub { margin: var(--space-2) 0 0; color: var(--muted); }
 
-.intro { margin-bottom: var(--space-5); }
+.main:has(> .intro) { padding-top: var(--space-4); }   /* home page: less gap under the header */
+.intro { margin-bottom: var(--space-2); }   /* the first post adds its own space above its rule */
 .intro__text {
   margin: 0;
   max-width: 40ch;

@@ -5,6 +5,7 @@ tags: [selfhosting, docker, podman, python, cameras, homeassistant, cats, iot]
 summary: "Local-only Tapo and Kasa cameras, a tiny cat tracker API, and a web app that says if Salem is home."
 preview: 1
 preview_image: /images/salem-cat-camera/salem-cat-camera-web-app.webp
+thumbnail: /images/salem-cat-camera/salem-detector-debug-page-2.webp
 ---
 
 For years we've left a water bowl on our front porch for cats and racoons to drink from. About 2 years ago a feral black cat started hanging around more often. It was clear this cat was not adoptable, but with winter approaching I started to get a little worried.

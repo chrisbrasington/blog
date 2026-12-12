@@ -29,6 +29,10 @@ class Post:
     draft: bool = False
     preview: int | None = None  # images on the link card: 0, 1 or 2; None picks from the post
     preview_image: list[str] = field(default_factory=list)  # which images, before the post's own
+    thumbnail: str | None = None  # post list image; None = first preview_image, "" = none
+    thumbnail_fit: str = "top"  # how the thumbnail is cropped: top, center or contain
+    thumbnail_keep_aspect: bool = False  # show the thumbnail at its own aspect ratio, uncropped
+    thumbnail_zoom: bool = True  # larger copy on mouse hover; thumbnail_zoom: false turns it off
     scratch_note: str = ""  # margin note on ~~struck~~ text; empty uses the default
     links: bool = True  # "Links in this post" list at the end; links: false hides it
 
@@ -92,6 +96,24 @@ def _as_list(value) -> list[str]:
     return [str(v) for v in ([value] if isinstance(value, str) else value)]
 
 
+THUMBNAIL_FITS = ("top", "center", "contain")
+
+
+def _as_thumbnail(value) -> str | None:
+    if value is None:
+        return None
+    if value is False:
+        return ""
+    return str(value)
+
+
+def _as_fit(value) -> str:
+    fit = str(value or "top")
+    if fit not in THUMBNAIL_FITS:
+        raise ValueError(f"thumbnail_fit must be one of {', '.join(THUMBNAIL_FITS)}, not {fit!r}")
+    return fit
+
+
 def load_post(path: Path) -> Post:
     match = POST_FILENAME.match(path.name)
     if not match:
@@ -110,6 +132,10 @@ def load_post(path: Path) -> Post:
             draft=bool(meta.get("draft", False)),
             preview=_as_preview(meta.get("preview")),
             preview_image=_as_list(meta.get("preview_image")),
+            thumbnail=_as_thumbnail(meta.get("thumbnail")),
+            thumbnail_fit=_as_fit(meta.get("thumbnail_fit")),
+            thumbnail_keep_aspect=bool(meta.get("thumbnail_keep_aspect", False)),
+            thumbnail_zoom=bool(meta.get("thumbnail_zoom", True)),
             scratch_note=str(meta.get("scratch_note") or ""),
             links=bool(meta.get("links", True)),
         )

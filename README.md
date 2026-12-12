@@ -45,6 +45,7 @@ summary: "One line shown in the post list and in link previews."
 draft: false
 scratch_note: "wait, no"   # optional: margin note on struck text, instead of "nope, scratch that"
 links: false               # optional: hide the "Links in this post" list at the end
+thumbnail: /images/my-post/shot.webp   # optional: home page thumbnail, see below
 ---
 
 Markdown body. Fenced code blocks get syntax highlighting:
@@ -165,6 +166,19 @@ preview_image: /images/my-post/screenshot.webp   # optional; a path or a list, u
 ```
 
 Leave `preview` out and the card uses the post's first two images (one image gets the title on top), or the plain title card if the post has none. Only local raster images count: SVGs and remote URLs are skipped. Image cards are JPEG, title cards PNG.
+
+## Thumbnails
+
+The post list (home page and tag pages) shows a thumbnail under each post's date, linked to the post. By default it's the post's first `preview_image`; posts without one get no thumbnail. Override it in front matter, separately from the link preview card:
+
+```yaml
+thumbnail: /images/my-post/shot.webp   # this image instead; false = no thumbnail
+thumbnail_fit: center        # crop: top (default), center, or contain (whole image on a panel, for logos)
+thumbnail_keep_aspect: true  # show the image at its own aspect ratio, uncropped
+thumbnail_zoom: false        # no larger copy on mouse hover (on by default)
+```
+
+Thumbnails are 16:10 unless `thumbnail_keep_aspect` is set. Hovering one with a mouse shows the image larger over the text; it's loaded only when first shown. Use a processed image under `/images/` so it gets a srcset; the browser picks a small width.
 
 ## Cache busting
 

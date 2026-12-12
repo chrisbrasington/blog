@@ -42,6 +42,7 @@ def build(config: Config, include_drafts: bool = False, log: Callable[[str], Non
         render=functools.partial(render_markdown, extra=[responsive_images(images.manifest, config.base)]),
         assets=assets,
         link_groups=load_groups(config.links_file),
+        image_attrs=functools.partial(images.manifest.img_attrs, base=config.base),
     )
     site.cards = Cards(config.assets_dir / "fonts", out / "cards", site.absolute(""), config.root).build(config.description, site.posts)
 

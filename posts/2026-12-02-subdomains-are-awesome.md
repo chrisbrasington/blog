@@ -6,6 +6,7 @@ summary: "Learning about reverse proxy"
 draft: false
 preview: 1
 preview_image: /images/subdomains-are-awesome/paste-20261202-183829.webp
+thumbnail: /images/subdomains-are-awesome/paste-20261202-183542.webp
 ---
 
 ## Public Apps

@@ -37,6 +37,7 @@ class Site:
     assets: dict[str, str]  # asset path -> fingerprinted url
     link_groups: list[LinkGroup] = field(default_factory=list)  # from links.yaml
     cards: dict[str, str] = field(default_factory=dict)  # page url -> preview image url ("/" = default)
+    image_attrs: Callable[[str], dict | None] = lambda url: None  # /images/... -> srcset etc., from the manifest
     _html: dict = field(default_factory=dict, init=False, repr=False)
 
     def html(self, item: Post | Page) -> str:
@@ -180,8 +181,61 @@ def post_items(site: Site, posts: list[Post]) -> str:
         "date": nice_date(p.date),
         "summary": esc(p.summary),
         "tags": tag_links(site, p.tags),
-        "draft": " post-item--draft" if p.draft else "",
-    } for p in posts])
+        "draft": (" post-item--draft" if p.draft else "")
+                 + (" post-item--same-date" if i and p.date == posts[i - 1].date else ""),
+        "image": post_item_image(site, p),
+    } for i, p in enumerate(posts)])
+
+
+def post_item_image(site: Site, post: Post) -> str:
+    """The post's list thumbnail, linked to the post; empty if it has none.
+
+    `thumbnail` in front matter wins (false hides it), else the first preview_image."""
+    src = post.thumbnail if post.thumbnail is not None else next(iter(post.preview_image), "")
+    if not src:
+        return ""
+    attrs = site.image_attrs(src) or {"src": site.href(src)}
+
+    def img_attrs(sizes: str) -> str:
+        return "".join(f' {k}="{esc(v)}"' for k, v in {**attrs, "sizes": sizes}.items() if k != "src")
+
+    return site.templates.render("partials/post-item-image.html", href=site.href(post.url),
+                                 fit=post.thumbnail_fit + (" post-item__image--keep-aspect" if post.thumbnail_keep_aspect else ""),
+                                 src=esc(attrs["src"]), attrs=img_attrs("(max-width: 36rem) 100vw, 10rem"),
+                                 zoom=site.templates.render("partials/post-item-zoom.html", src=esc(attrs["src"]),
+                                                            attrs=img_attrs("36rem"))
+                                 if post.thumbnail_zoom else "",
+                                 alt=esc(post.title))
+
+
+LINK_TAG = re.compile(r'<a ([^>]*?)href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
+
+
+def link_previews(site: Site, body_html: str, current: Post) -> str:
+    """Give links to other posts a hover preview of that post's share card."""
+    prefixes = (site.absolute("/posts/"), site.href("/posts/"))
+    local = site.absolute("")  # card urls are absolute; serve them from this site instead
+
+    def swap(m: re.Match) -> str:
+        before, href, after, text = m.groups()
+        path = next((href[len(p) - len("/posts/"):] for p in prefixes if href.startswith(p)), None)
+        if path is None:
+            return m.group(0)
+        url = path.split("#", 1)[0].split("?", 1)[0]
+        url = url if url.endswith("/") else url + "/"
+        card = site.cards.get(url)
+        if not card or url == current.url:
+            return m.group(0)
+        card = site.href(card[len(local):]) if card.startswith(local) else card
+        attrs = f"{before}href=\"{href}\"{after}"
+        if 'class="' in attrs:
+            attrs = attrs.replace('class="', 'class="post-peek ', 1)
+        else:
+            attrs = f'class="post-peek" {attrs}'
+        return (f'<a {attrs}>{text}' + site.templates.render("partials/post-peek.html", src=esc(card))
+                + "</a>")
+
+    return LINK_TAG.sub(swap, body_html)
 
 
 def link(site: Site, *, href: str, label: str, cls: str, rel: str = "") -> str:
@@ -270,7 +324,7 @@ def post_pages(site: Site) -> Iterator[Output]:
             date=nice_date(post.date),
             tags=tag_links(site, post.tags),
             draft=site.templates.render("partials/draft-note.html") if post.draft else "",
-            body=site.html(post),
+            body=link_previews(site, site.html(post), post),
             links=links,
             share_url=esc(site.absolute(post.url)),
             older=nav(older, "older", "&larr; older", "prev"),
