@@ -23,6 +23,88 @@
     "source": "originals/fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/sulfur-5x4.jpg",
     "sha": "d1d8d736cf075b82"
   },
+  "how-salems-cat-detection-works/salem-black-test": {
+    "width": 979,
+    "height": 240,
+    "widths": [
+      480,
+      800,
+      979
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-black-test.jpg",
+    "sha": "ec4a61a342ee3cb7"
+  },
+  "how-salems-cat-detection-works/salem-dark-bed": {
+    "width": 968,
+    "height": 270,
+    "widths": [
+      480,
+      800,
+      968
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-dark-bed.jpg",
+    "sha": "a3f85da7a16c440f"
+  },
+  "how-salems-cat-detection-works/salem-debug-ignore": {
+    "width": 640,
+    "height": 360,
+    "widths": [
+      480,
+      640
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-debug-ignore.jpg",
+    "sha": "e235a36752f72b06"
+  },
+  "how-salems-cat-detection-works/salem-model-input": {
+    "width": 1008,
+    "height": 360,
+    "widths": [
+      480,
+      800,
+      1008
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-model-input.jpg",
+    "sha": "7983d508235ee980"
+  },
+  "how-salems-cat-detection-works/salem-motion-test": {
+    "width": 1294,
+    "height": 240,
+    "widths": [
+      480,
+      800,
+      1294
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-motion-test.jpg",
+    "sha": "a1a111f75a2a2f80"
+  },
+  "how-salems-cat-detection-works/salem-nms": {
+    "width": 776,
+    "height": 324,
+    "widths": [
+      480,
+      776
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-nms.jpg",
+    "sha": "c23ff11444319143"
+  },
+  "how-salems-cat-detection-works/salem-tiles-night": {
+    "width": 1032,
+    "height": 360,
+    "widths": [
+      480,
+      800,
+      1032
+    ],
+    "encoding": "lossy",
+    "source": "originals/how-salems-cat-detection-works/salem-tiles-night.jpg",
+    "sha": "ac5944cb22164402"
+  },
   "my-selfhosting-journey/bookorbit-logo": {
     "width": 180,
     "height": 180,
