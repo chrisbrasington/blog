@@ -58,6 +58,7 @@ Markdown body. Fenced code blocks get syntax highlighting:
 - URL is `/posts/<slug>/`. The slug comes from the file name, so renaming the file changes the URL.
 - Images: see below. Don't drop files into `images/` by hand.
 - Strikethrough: `~~text~~` inline, or a line holding only `~~` before and after a whole section. Wide screens show a handwritten margin note beside it; hover un-strikes the text. Override the note for one section with `~~ your text` on the opening line, or for the whole post with `scratch_note` in front matter.
+- The home page shows an entry above the first post older than `blog_start` in `engine/config.py` (the day this blog started; older posts came from the old Blogger site). It is laid out like a post; the text is `blog_start_title` and `blog_start_note`. While fewer than `per_page` posts are newer than `blog_start`, page 1 holds only those and the entry starts page 2.
 - Standalone pages (like About) live in `pages/`. `pages/about.md` becomes `/about/`.
 
 ### Images

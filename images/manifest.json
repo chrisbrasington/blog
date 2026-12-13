@@ -118,6 +118,196 @@
     "source": "originals/how-salems-cat-detection-works/salem-tiles-night.jpg",
     "sha": "ac5944cb22164402"
   },
+  "learning-music-theory-with-ruby/a-minor-scale-highlighted-on-a-piano-keyboard": {
+    "width": 491,
+    "height": 65,
+    "widths": [
+      491
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/a-minor-scale-highlighted-on-a-piano-keyboard.gif",
+    "sha": "19808e87efd91663"
+  },
+  "learning-music-theory-with-ruby/a-minor-scale-on-a-treble-staff": {
+    "width": 336,
+    "height": 54,
+    "widths": [
+      336
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/a-minor-scale-on-a-treble-staff.gif",
+    "sha": "20305774a97e4d98"
+  },
+  "learning-music-theory-with-ruby/akai-mpk-mini-midi-controller": {
+    "width": 600,
+    "height": 450,
+    "widths": [
+      480,
+      600
+    ],
+    "encoding": "lossy",
+    "source": "originals/learning-music-theory-with-ruby/akai-mpk-mini-midi-controller.jpg",
+    "sha": "88d4b2b5dbc2698f"
+  },
+  "learning-music-theory-with-ruby/c-harmonic-minor-scale-highlighted-on-a-piano-keyboard": {
+    "width": 491,
+    "height": 65,
+    "widths": [
+      491
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/c-harmonic-minor-scale-highlighted-on-a-piano-keyboard.gif",
+    "sha": "5a83256a52e7f196"
+  },
+  "learning-music-theory-with-ruby/c-harmonic-minor-scale-on-a-treble-staff": {
+    "width": 336,
+    "height": 53,
+    "widths": [
+      336
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/c-harmonic-minor-scale-on-a-treble-staff.gif",
+    "sha": "7d75da04a5256926"
+  },
+  "learning-music-theory-with-ruby/c-major-scale-highlighted-on-a-piano-keyboard": {
+    "width": 491,
+    "height": 65,
+    "widths": [
+      491
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/c-major-scale-highlighted-on-a-piano-keyboard.gif",
+    "sha": "96ce0b8ba23ad240"
+  },
+  "learning-music-theory-with-ruby/c-major-scale-on-a-piano-with-whole-and-half-steps-marked-b": {
+    "width": 362,
+    "height": 258,
+    "widths": [
+      362
+    ],
+    "encoding": "lossy",
+    "source": "originals/learning-music-theory-with-ruby/c-major-scale-on-a-piano-with-whole-and-half-steps-marked-b.jpg",
+    "sha": "9583d9903acabf45"
+  },
+  "learning-music-theory-with-ruby/c-major-scale-on-a-treble-staff": {
+    "width": 336,
+    "height": 53,
+    "widths": [
+      336
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/c-major-scale-on-a-treble-staff.gif",
+    "sha": "040b88c5961ca08b"
+  },
+  "learning-music-theory-with-ruby/c-natural-minor-scale-highlighted-on-a-piano-keyboard": {
+    "width": 491,
+    "height": 65,
+    "widths": [
+      491
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/c-natural-minor-scale-highlighted-on-a-piano-keyboard.gif",
+    "sha": "09fd856f3d5110fc"
+  },
+  "learning-music-theory-with-ruby/c-natural-minor-scale-on-a-treble-staff": {
+    "width": 336,
+    "height": 53,
+    "widths": [
+      336
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/c-natural-minor-scale-on-a-treble-staff.gif",
+    "sha": "6621516c2c80f1fa"
+  },
+  "learning-music-theory-with-ruby/cartoon-of-a-pianist-scratching-his-head-at-a-grand-piano-wi": {
+    "width": 400,
+    "height": 345,
+    "widths": [
+      400
+    ],
+    "encoding": "lossy",
+    "source": "originals/learning-music-theory-with-ruby/cartoon-of-a-pianist-scratching-his-head-at-a-grand-piano-wi.jpg",
+    "sha": "48ef676fce639580"
+  },
+  "learning-music-theory-with-ruby/circle-of-fifths-chart-from-basicmusictheory-com": {
+    "width": 600,
+    "height": 915,
+    "widths": [
+      480,
+      600
+    ],
+    "encoding": "lossless",
+    "source": "originals/learning-music-theory-with-ruby/circle-of-fifths-chart-from-basicmusictheory-com.png",
+    "sha": "34a368ba830c5974"
+  },
+  "learning-music-theory-with-ruby/the-circle-of-fifths-showing-major-and-minor-keys-with-thei": {
+    "width": 1600,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "encoding": "lossy",
+    "source": "originals/learning-music-theory-with-ruby/the-circle-of-fifths-showing-major-and-minor-keys-with-thei.png",
+    "sha": "ee6398534b30dc4d"
+  },
+  "learning-music-theory-with-ruby/wolfram-alpha-result-for-midi-note-48-c3-its-place-on-a": {
+    "width": 673,
+    "height": 743,
+    "widths": [
+      480,
+      673
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/learning-music-theory-with-ruby/wolfram-alpha-result-for-midi-note-48-c3-its-place-on-a.png",
+    "sha": "832e258be7a0e5ab"
+  },
+  "learning-music-theory-with-ruby/wolfram-alpha-result-for-the-c-major-scale": {
+    "width": 670,
+    "height": 785,
+    "widths": [
+      480,
+      670
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/learning-music-theory-with-ruby/wolfram-alpha-result-for-the-c-major-scale.png",
+    "sha": "7e2c7c16ee75bdef"
+  },
+  "learning-music-theory-with-ruby/wolfram-alpha-showing-a-sharp-and-b-flat-are-the-same-key": {
+    "width": 658,
+    "height": 754,
+    "widths": [
+      480,
+      658
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/learning-music-theory-with-ruby/wolfram-alpha-showing-a-sharp-and-b-flat-are-the-same-key.png",
+    "sha": "6a18acb73e4de708"
+  },
+  "learning-music-theory-with-ruby/wolfram-alpha-showing-b-sharp-is-the-same-key-as-c": {
+    "width": 669,
+    "height": 789,
+    "widths": [
+      480,
+      669
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/learning-music-theory-with-ruby/wolfram-alpha-showing-b-sharp-is-the-same-key-as-c.png",
+    "sha": "26d9981c882ceb21"
+  },
+  "learning-music-theory-with-ruby/yamaha-mx49-synthesizer": {
+    "width": 640,
+    "height": 425,
+    "widths": [
+      480,
+      640
+    ],
+    "encoding": "lossy",
+    "source": "originals/learning-music-theory-with-ruby/yamaha-mx49-synthesizer.jpg",
+    "sha": "8a450e8e10a4dba5"
+  },
   "my-selfhosting-journey/bookorbit-logo": {
     "width": 180,
     "height": 180,

@@ -15,10 +15,26 @@
     .filter(Boolean);
   if (!headings.length || !("IntersectionObserver" in window)) return;
 
+  // Wide screens: the contents column scrolls on its own when it is taller than
+  // the window. Keep the current entry in view, near the middle, without moving the page.
+  var side = toc.closest(".post-side");
+  var shown = null;
+  function follow(link) {
+    if (!side || !wide.matches || side.scrollHeight <= side.clientHeight) return;
+    var box = side.getBoundingClientRect();
+    var r = link.getBoundingClientRect();
+    var margin = box.height / 4;
+    if (r.top >= box.top + margin && r.bottom <= box.bottom - margin) return;
+    var target = side.scrollTop + (r.top - box.top) - (box.height - r.height) / 2;
+    side.scrollTo({ top: target, behavior: "smooth" });
+  }
+
   function mark(id) {
     links.forEach(function (a) {
-      if (a.hash.slice(1) === id) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+      if (a.hash.slice(1) === id) {
+        a.setAttribute("aria-current", "true");
+        if (a !== shown) { shown = a; follow(a); }
+      } else a.removeAttribute("aria-current");
     });
   }
 

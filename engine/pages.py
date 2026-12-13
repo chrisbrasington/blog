@@ -83,6 +83,8 @@ def excerpt(body_html: str, limit: int = 160) -> str:
 
 HEADING = re.compile(r'<h([234])([^>]*)>(.*?)</h\1>', re.S)
 HEADING_ID = re.compile(r'\bid="([^"]+)"')
+# Left out of contents entries: margin notes on struck text, and the struck text itself.
+TOC_DROP = re.compile(r'<span class="scratch-note">.*?</span>|<del>.*?</del>', re.S)
 HEADING_BADGES = re.compile(r'\bdata-toc-badges="([^"]+)"')
 
 
@@ -102,7 +104,7 @@ def toc(site: Site, body_html: str, minimum: int = 2, extra: list[dict] | None =
     """Contents list from the h2/h3/h4 headings in a post, then extra rows (such as
     the links list). Headings with data-toc="skip" are left out; data-toc-badges adds counts. Empty if there are too few."""
     rows = [{"level": level, "id": esc(anchor.group(1)),
-             "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split())),
+             "text": esc(" ".join(html.unescape(re.sub(r"<[^>]+>", "", TOC_DROP.sub("", inner))).split())),
              "badges": toc_badges(attrs)}
             for level, attrs, inner in HEADING.findall(body_html)
             if (anchor := HEADING_ID.search(attrs)) and 'data-toc="skip"' not in attrs]
@@ -171,10 +173,10 @@ def tag_links(site: Site, tags: list[str]) -> str:
     return "\n".join(items)
 
 
-def post_items(site: Site, posts: list[Post]) -> str:
+def post_items(site: Site, posts: list[Post], divider: bool = False) -> str:
     if not posts:
         return site.templates.render("partials/empty.html")
-    return site.templates.render_each("partials/post-item.html", [{
+    items = site.templates.render_each("partials/post-item.html", [{
         "href": site.href(p.url),
         "title": esc(p.title),
         "iso": p.date.isoformat(),
@@ -185,6 +187,28 @@ def post_items(site: Site, posts: list[Post]) -> str:
                  + (" post-item--same-date" if i and p.date == posts[i - 1].date else ""),
         "image": post_item_image(site, p),
     } for i, p in enumerate(posts)])
+    if divider:
+        items = blog_start_divider(site, posts, items)
+    return items
+
+
+def blog_start_divider(site: Site, posts: list[Post], items: str) -> str:
+    """A line before the first post older than config.blog_start, if it is on this page."""
+    start = site.config.blog_start
+    old = next((p for p in site.posts if p.date < start), None)
+    if old is None or old not in posts or old is site.posts[0]:
+        return items
+    marker = f'<li class="post-item'
+    parts = items.split(marker)
+    # parts[0] is whatever precedes the first item; item k is parts[k + 1].
+    k = posts.index(old) + 1
+    years = start.year - old.date.year - ((start.month, start.day) < (old.date.month, old.date.day))
+    gap = f"{years} year{'s' if years != 1 else ''}" if years else "a while"
+    line = site.templates.render("partials/blog-start.html", iso=start.isoformat(),
+                                 date=nice_date(start), gap=gap,
+                                 title=esc(site.config.blog_start_title),
+                                 note=esc(site.config.blog_start_note))
+    return marker.join(parts[:k]) + line + marker + marker.join(parts[k:])
 
 
 def post_item_image(site: Site, post: Post) -> str:
@@ -247,7 +271,13 @@ def link(site: Site, *, href: str, label: str, cls: str, rel: str = "") -> str:
 
 def index_pages(site: Site) -> Iterator[Output]:
     per = site.config.per_page
-    chunks = [site.posts[i:i + per] for i in range(0, len(site.posts), per)] or [[]]
+    posts = site.posts
+    # While there are fewer than a page of posts since config.blog_start, keep the
+    # archived ones (and the blog-start entry) off page 1: it starts page 2 instead.
+    first_old = next((i for i, p in enumerate(posts) if p.date < site.config.blog_start), None)
+    head = posts[:first_old] if first_old and first_old < per else []
+    rest = posts[len(head):]
+    chunks = ([head] if head else []) + [rest[i:i + per] for i in range(0, len(rest), per)] or [[]]
     total = len(chunks)
     for n, chunk in enumerate(chunks, 1):
         pager = ""
@@ -261,7 +291,7 @@ def index_pages(site: Site) -> Iterator[Output]:
             "index.html",
             intro=site.templates.render("partials/intro.html", description=esc(site.config.description))
             if n == 1 else "",
-            items=post_items(site, chunk),
+            items=post_items(site, chunk, divider=True),
             pager=pager,
         )
         url = index_url(n)

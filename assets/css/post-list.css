@@ -208,3 +208,43 @@
   .post-nav { grid-template-columns: 1fr; }
   .post-nav__link--newer { grid-column: 1; text-align: left; }
 }
+
+/* Entry on the home page where this blog started (config.blog_start). Laid out
+   like a post; posts after it came back from the old Blogger site. */
+.post-item--milestone {
+  margin-inline: calc(-1 * var(--space-3));
+  padding-inline: var(--space-3);
+  background: var(--accent-soft);
+  border-radius: 6px;
+}
+.post-item--milestone::before { border-top: 1px dashed var(--accent); }
+.post-item--milestone .post-item__title {
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.post-item--milestone .post-item__title::before { content: "// "; opacity: 0.6; }
+.milestone__tile {
+  grid-column: 1;
+  grid-row: 3 / span 3;
+  align-self: start;
+  margin-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.milestone__gap {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: var(--step-1);
+}
+@media (max-width: 36rem) {
+  .post-item--milestone .milestone__tile { display: none; }
+}

@@ -1,6 +1,7 @@
 """Site settings. Change values here, not in the code that uses them."""
 from __future__ import annotations
 
+import datetime as dt
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,6 +17,11 @@ class Config:
     base: str = ""  # path prefix if the site is not at the domain root, e.g. "/blog"
     per_page: int = 10
     feed_size: int = 20
+    # The home page draws a line above the first post older than this date: the day this
+    # blog started. Posts before it came back from the old Blogger site.
+    blog_start: dt.date = dt.date(2026, 12, 2)
+    blog_start_title: str = "blog.chrisincode.com was created"
+    blog_start_note: str = "Older posts below are resurrected from the archives."
 
     # Asset load order. Add a file to assets/ and list it here.
     css: tuple[str, ...] = (
