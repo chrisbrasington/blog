@@ -2,8 +2,8 @@
    - out: Escape hands the keyboard back to the portfolio's tab list, unless a lightbox image is open
      (Escape closes that first, as usual).
    - in: when a browser won't move focus into the frame (Firefox, sometimes), the portfolio relays the keys
-     as 'portfolio:key' messages. A synthetic key event doesn't scroll the page, so up/down scroll it here,
-     and Escape gets the same treatment as a real one.
+     as 'portfolio:key' messages. These go through keys.js like real presses (up/down/j/k select posts,
+     h/l page), Enter opens the selected post, and Escape gets the same treatment as a real one.
    Only the portfolio's origins are talked to. Not embedded: nothing happens. */
 (function () {
   "use strict";
@@ -24,9 +24,17 @@
 
   window.addEventListener("message", function (e) {
     if (PORTFOLIO.indexOf(e.origin) < 0 || !e.data || e.data.type !== "portfolio:key") return;
+    var key = e.data.key;
+    if (key === "Escape") { escape(); return; }
+    if (document.querySelector("dialog[open]")) return;
+    if (key === "Enter") {   // open the post selected with j/k or the arrows
+      var a = document.activeElement;
+      if (a && a.href) window.location.href = a.href;
+      return;
+    }
+    if (window.blogKeys && window.blogKeys.press(key)) return;   // keys.js: select posts, h/l paging
     var step = Math.round(window.innerHeight * 0.15);
-    if (e.data.key === "ArrowDown") window.scrollBy({ top: step, behavior: "smooth" });
-    else if (e.data.key === "ArrowUp") window.scrollBy({ top: -step, behavior: "smooth" });
-    else if (e.data.key === "Escape") escape();
+    if (key === "ArrowDown") window.scrollBy({ top: step, behavior: "smooth" });
+    else if (key === "ArrowUp") window.scrollBy({ top: -step, behavior: "smooth" });
   });
 })();

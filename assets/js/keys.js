@@ -5,7 +5,7 @@
      in the portfolio, where embed.js hands Escape back to the portfolio instead.
    - Vim keys (the post sidebar's Controls shows these): j/k = down/up (select on lists, scroll elsewhere),
      h/l = [ and ].
-   In a post the arrow keys are left alone and scroll as usual. Ignored while typing,
+   In a post the arrow keys are left alone and scroll as usual (relayed ones scroll like j/k). Ignored while typing,
    with modifier keys, or while a dialog (the lightbox) is open. */
 (function () {
   "use strict";
@@ -44,6 +44,28 @@
     });
   }
 
+  function postLinks() {
+    return Array.prototype.slice.call(document.querySelectorAll(".post-list .post-item__title a"));
+  }
+
+  // One press of a key (h/j/k/l mapped to what they stand for). Returns true if it did something.
+  function press(name) {
+    var key = VIM[name] || name;
+    if (key === "[" || key === "]") {
+      follow(key === "[" ? "prev" : "next");
+      return true;
+    }
+    if (key !== "ArrowDown" && key !== "ArrowUp") return false;
+    var step = key === "ArrowDown" ? 1 : -1;
+    var links = postLinks();
+    if (links.length) move(links, step);
+    else window.scrollBy(0, step * SCROLL);
+    return true;
+  }
+
+  // embed.js uses this for keys the portfolio relays when the browser won't focus the frame
+  window.blogKeys = { press: function (key) { flash(key); return press(key); } };
+
   document.addEventListener("keydown", function (e) {
     if (busy(e)) return;
     flash(e.key);
@@ -55,20 +77,8 @@
       return;
     }
     var key = VIM[e.key] || e.key;
-    if (key === "[" || key === "]") {
-      e.preventDefault();
-      follow(key === "[" ? "prev" : "next");
-      return;
-    }
-    if (key !== "ArrowDown" && key !== "ArrowUp") return;
-    var step = key === "ArrowDown" ? 1 : -1;
-    var links = Array.prototype.slice.call(document.querySelectorAll(".post-list .post-item__title a"));
-    if (links.length) {
-      e.preventDefault();
-      move(links, step);
-    } else if (key !== e.key) {   // j/k scroll like the arrow keys do
-      e.preventDefault();
-      window.scrollBy(0, step * SCROLL);
-    }
+    // a real arrow key in a post (no list) keeps the browser's own scrolling
+    if (key === e.key && (key === "ArrowDown" || key === "ArrowUp") && !postLinks().length) return;
+    if (press(e.key)) e.preventDefault();
   });
 })();
