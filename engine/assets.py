@@ -23,7 +23,7 @@ def publish(src: Path, dest: Path, base: str) -> dict[str, str]:
         rel = path.relative_to(src).as_posix()
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, target)
+        shutil.copy(path, target)
         urls[rel] = f"{base}/assets/{rel}?v={fingerprint(path)}"
     return urls
 

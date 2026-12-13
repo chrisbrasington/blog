@@ -256,7 +256,7 @@ class Library:
         if ext in PASSTHROUGH:
             target = self.images / slug / f"{name}{ext}"
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(orig, target)
+            shutil.copy(orig, target)
             self.log(f"  copy   {slug}/{name}{ext} (vector, served as-is)")
             return f"/images/{slug}/{name}{ext}"
 

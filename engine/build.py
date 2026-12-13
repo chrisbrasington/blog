@@ -19,6 +19,17 @@ from .templates import Templates
 ROOT_FILES = ("CNAME", "robots.txt")
 
 
+def copy_tree(src: Path, dest: Path, skip: set[str]) -> None:
+    """Copy files only, without metadata. shutil.copytree/copy2 also copy extended
+    attributes, including the SELinux label, which a container may not set (Fedora
+    logs an AVC denial, though the copy still works)."""
+    for path in sorted(src.rglob("*")):
+        if path.is_file() and path.name not in skip:
+            target = dest / path.relative_to(src)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(path, target)
+
+
 def build(config: Config, include_drafts: bool = False, log: Callable[[str], None] = print) -> Path:
     out = config.out_dir
     if out.exists():
@@ -27,10 +38,10 @@ def build(config: Config, include_drafts: bool = False, log: Callable[[str], Non
 
     assets = publish(config.assets_dir, out / "assets", config.base)
     if config.images_dir.exists():
-        shutil.copytree(config.images_dir, out / "images", ignore=shutil.ignore_patterns(".gitkeep", "manifest.json"))
+        copy_tree(config.images_dir, out / "images", skip={".gitkeep", "manifest.json"})
     for name in ROOT_FILES:
         if (config.root / name).exists():
-            shutil.copy2(config.root / name, out / name)
+            shutil.copy(config.root / name, out / name)
     (out / ".nojekyll").write_text("")
 
     images = Library(config.root, log=log)
