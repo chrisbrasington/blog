@@ -82,6 +82,36 @@
 .post-item__image:hover,
 .post-item:focus-within .post-item__image { border-color: var(--accent); }
 
+/* Keyboard-selected post (arrow keys or Tab, see keys.js): a box around the whole
+   post, starting under its separator rule, instead of an outline on the title link. */
+.post-item { position: relative; }
+.post-item:has(.post-item__title a:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-3) + 1px + var(--space-1)) calc(-1 * var(--space-3)) 0;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.post-item__title a:focus-visible { outline: none; }
+.post-item--milestone:has(.post-item__title a:focus-visible)::after { inset-inline: 0; }
+/* "enter open post" beside the selected post's box; only with room to the right */
+.post-item__enter { display: none; }
+@media (min-width: 72rem) {
+  .post-item:has(.post-item__title a:focus-visible) .post-item__enter {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    position: absolute;
+    left: calc(100% + 2 * var(--space-3));
+    top: calc(var(--space-3) + 1px + var(--space-1) + var(--space-3));
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+}
+
 /* Hovering a thumbnail shows the image larger, over the text column. Not
    loaded until first shown (display: none + loading="lazy"). */
 .post-item__zoom { display: none; }

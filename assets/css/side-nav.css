@@ -48,3 +48,60 @@
     text-decoration-color: var(--accent);
   }
 }
+
+/* "Controls": keyboard hint for the vim keys (keys.js) in the post sidebar (under the
+   links) and on the home page (beside the intro). Key caps drawn like the portfolio's. */
+.side-nav__controls {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.side-nav__controls-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.side-nav__keys {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.side-nav__keys + .side-nav__keys { margin-top: var(--space-2); }
+/* h j k l, each key over its label */
+.side-nav__keys--grid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  justify-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+.side-nav__keys--grid kbd + kbd { margin-left: 0; }
+.side-nav__arrow { font-family: var(--font-body); font-size: 1.3em; line-height: 1; }
+.side-nav__keys kbd + kbd { margin-left: -0.2em; }
+.side-nav__keys kbd,
+.post-item__enter kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font: 600 0.75rem/1 system-ui, sans-serif;
+  color: var(--text);
+}
+/* flashes when its key is pressed (keys.js) */
+.side-nav__keys kbd, .post-item__enter kbd {
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+kbd.is-pressed {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  transition: none;
+}

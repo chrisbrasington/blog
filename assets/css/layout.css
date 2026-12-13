@@ -31,6 +31,12 @@
 
 .main:has(> .intro) { padding-top: var(--space-4); }   /* home page: less gap under the header */
 .intro { margin-bottom: var(--space-2); }   /* the first post adds its own space above its rule */
+/* Keyboard controls (keys.js) to the right of the intro text; only where there's a
+   keyboard and room for both. */
+.intro { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.intro .intro__controls { flex: none; gap: var(--space-3); white-space: nowrap; }
+.intro .intro__controls > span { display: flex; align-items: center; gap: 0.35em; }
+@media not ((hover: hover) and (min-width: 40rem)) { .intro .intro__controls { display: none; } }
 .intro__text {
   margin: 0;
   max-width: 40ch;

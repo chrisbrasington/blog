@@ -342,7 +342,9 @@ def post_pages(site: Site) -> Iterator[Output]:
                                   label=label, title=esc(p.title), rel=rel)
             for p, d, label, rel in ((older, "older", "older", "prev"),
                                      (newer, "newer", "newer", "next")) if p)
-        side_nav = site.templates.render("partials/side-nav.html", links=side_links) if side_links else ""
+        side_keys = site.templates.render("partials/side-nav-keys.html")
+        side_nav = (site.templates.render("partials/side-nav.html", keys=side_keys, links=side_links)
+                    if side_links else "")
         side = (site.templates.render("partials/post-side.html", toc=contents, nav=side_nav)
                 if contents or side_nav else "")
         body = site.templates.render(
