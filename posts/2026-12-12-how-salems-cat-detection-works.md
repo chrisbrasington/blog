@@ -57,17 +57,17 @@ ONNX is a standard file format for trained models. **onnxruntime** is a small en
 
 ### One check, step by step
 
-**1. Make a square.** The model only takes 320×320 pictures. The camera picture is shrunk so its long side is 320, and the rest is filled with gray.
+1. **Make a square.** The model only takes 320×320 pictures. The camera picture is shrunk so its long side is 320, and the rest is filled with gray.
 
-![The 640x360 camera picture next to the 320x320 square the model gets, with gray filling the bottom](/images/how-salems-cat-detection-works/salem-model-input.webp)
+    ![The 640x360 camera picture next to the 320x320 square the model gets, with gray filling the bottom](/images/how-salems-cat-detection-works/salem-model-input.webp)
 
-**2. Run it.** The model always returns 2,100 candidate boxes, everywhere in the picture. Each has a position, a size and 80 scores.
+2. **Run it.** The model always returns 2,100 candidate boxes, everywhere in the picture. Each has a position, a size and 80 scores.
 
-**3. Keep what matters.** Only the scores for the animals I care about are kept (for example cat and dog). A box's score is its best one, and its label is that animal. Boxes under the cutoff are dropped.
+3. **Keep what matters.** Only the scores for the animals I care about are kept (for example cat and dog). A box's score is its best one, and its label is that animal. Boxes under the cutoff are dropped.
 
-**4. One box per animal (NMS).** Several candidates usually land on the same animal. *Non-maximum suppression* keeps the best one and drops the others that overlap it a lot.
+4. **One box per animal (NMS).** Several candidates usually land on the same animal. *Non-maximum suppression* keeps the best one and drops the others that overlap it a lot.
 
-![Close-up of Salem: 12 raw boxes scoring 0.10 or more on the left, one cat 0.83 box after NMS on the right](/images/how-salems-cat-detection-works/salem-nms.webp)
+    ![Close-up of Salem: 12 raw boxes scoring 0.10 or more on the left, one cat 0.83 box after NMS on the right](/images/how-salems-cat-detection-works/salem-nms.webp)
 
 **What a score means.** A score (confidence) is not the chance that it's Salem. It's how strongly the model thinks a box holds that animal. Salem on the porch has scored anywhere from 0.20 to 0.92, and the hay bale 0.20–0.32. Because those ranges overlap, a score cutoff alone can't tell them apart.
 
