@@ -179,11 +179,24 @@ def rebuild_on_change(cfg: Config, interval: float = 1.0) -> None:
             print(f"rebuild failed: {err}", file=sys.stderr)
 
 
+class PreviewHandler(http.server.SimpleHTTPRequestHandler):
+    """Static files, but the browser must recheck every response before reusing it.
+
+    Without this, browsers guess a cache lifetime from Last-Modified and can keep an
+    old HTML page after a rebuild; ?v= fingerprints only help once the new HTML loads.
+    Unchanged files still come back as a cheap 304.
+    """
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+
 def cmd_serve(cfg: Config, args) -> int:
     out = build(cfg, include_drafts=True)
     if args.watch:
         threading.Thread(target=rebuild_on_change, args=(cfg,), daemon=True).start()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
+    handler = functools.partial(PreviewHandler, directory=str(out))
     with http.server.ThreadingHTTPServer((args.host, args.port), handler) as server:
         rebuild = "rebuilds on change" if args.watch else "re-run to rebuild"
         print(f"serving http://{args.host}:{args.port}/  (ctrl+c to stop, {rebuild})")
