@@ -20,8 +20,12 @@
     return el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
   }
 
+  function relLink(rel) {
+    return document.querySelector('a[rel~="' + rel + '"]');
+  }
+
   function follow(rel) {
-    var link = document.querySelector('a[rel~="' + rel + '"]');
+    var link = relLink(rel);
     if (link) window.location.href = link.href;
   }
 
@@ -32,15 +36,33 @@
     links[next].closest(".post-item").scrollIntoView({ block: "nearest" });
   }
 
-  // Light up the matching key caps on the page (the Controls hints) for a moment.
+  // Whether a key has nowhere to go: h/l with no older/newer page, j/k already on the
+  // last/first post of a list, or (in a post) already scrolled to the bottom/top.
+  function blocked(key) {
+    if (key === "[" || key === "]") return !relLink(key === "[" ? "prev" : "next");
+    if (key !== "ArrowDown" && key !== "ArrowUp") return false;
+    var down = key === "ArrowDown";
+    var links = postLinks();
+    if (links.length) {
+      var i = links.indexOf(document.activeElement);
+      return i >= 0 && i === (down ? links.length - 1 : 0);
+    }
+    var doc = document.documentElement;
+    return down ? window.scrollY + window.innerHeight >= doc.scrollHeight - 1 : window.scrollY <= 0;
+  }
+
+  // Light up the matching key caps on the page (the Controls hints) for a moment:
+  // red instead of the accent when the key has nowhere to go.
   var CAPS = { h: "h", j: "j", k: "k", l: "l", "[": "h", "]": "l", ArrowDown: "j", ArrowUp: "k",
                Escape: "esc", Enter: "enter" };
   function flash(key) {
     if (!CAPS[key]) return;
+    var cls = blocked(VIM[key] || key) ? "is-blocked" : "is-pressed";
     document.querySelectorAll('kbd[data-key="' + CAPS[key] + '"]').forEach(function (cap) {
-      cap.classList.add("is-pressed");
+      cap.classList.remove("is-pressed", "is-blocked");
+      cap.classList.add(cls);
       clearTimeout(cap._flash);
-      cap._flash = setTimeout(function () { cap.classList.remove("is-pressed"); }, 150);
+      cap._flash = setTimeout(function () { cap.classList.remove(cls); }, 150);
     });
   }
 

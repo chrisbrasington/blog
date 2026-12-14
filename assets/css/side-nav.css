@@ -105,3 +105,10 @@ kbd.is-pressed {
   color: var(--on-accent);
   transition: none;
 }
+/* h/l with no older/newer page to go to */
+kbd.is-blocked {
+  background: var(--term-red);
+  border-color: var(--term-red);
+  color: var(--on-accent);
+  transition: none;
+}
