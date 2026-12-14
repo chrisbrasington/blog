@@ -26,7 +26,8 @@ My server hosts a public website, so these tasks I would not want to run on the 
 
 What sucked about using a 1000x series and older [CUDA](https://en.wikipedia.org/wiki/CUDA) is that these containers by default use newer CUDA. I had to lock in older versions of dependancies of containers - in the case of `book orbit` building my own worker container. 
 
-> **Disclaimer:** Targeting older GPU/CUDA dependancies was AI assisted - it's a challenging task.
+> [!DISCLAIMER]
+> Targeting older GPU/CUDA dependancies was AI assisted - it's a challenging task.
 
 ## Results
 
@@ -116,6 +117,7 @@ services:
 
 ### book orbit - custom read-aloud worker
 
+> [!WARNING]
 > **Before copying:** this Dockerfile pipes the NodeSource setup script into `bash`, lets every package run its install scripts (`--dangerously-allow-all-builds`) and builds whatever is on Book Orbit's main branch. Fine for a box you control. Read the script and pin a commit if you want repeatable builds.
 
 `Dockerfile.cuda`
