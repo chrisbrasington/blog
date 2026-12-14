@@ -1,7 +1,7 @@
 /* Header search: "/" focuses the box, typing lists matching posts in a dropdown
    (up/down + Enter, or click), Enter with nothing picked goes to /search/?q=.
    On /search/ it hides the listed posts that don't match ?q=. Matching: every word
-   of the query appears in the title, tags, summary or text; title hits first. */
+   of the query appears as a whole word in the title, tags, summary or text; title hits first. */
 (function () {
   "use strict";
 
@@ -16,14 +16,18 @@
     return index;
   }
 
+  // whole words, like grep -w: "matt" finds "Matt" and "Matt's", not "matters"
+  function wordRe(w) {
+    return new RegExp("(?<![\\p{L}\\p{N}_])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}_])", "iu");
+  }
+
   function find(posts, query) {
-    var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var words = query.split(/\s+/).filter(Boolean).map(wordRe);
     if (!words.length) return [];
     return posts.map(function (p) {
-      var title = p.t.toLowerCase();
-      var all = [title, p.g.join(" "), p.s, p.x].join(" ").toLowerCase();
-      if (!words.every(function (w) { return all.indexOf(w) >= 0; })) return null;
-      var score = words.filter(function (w) { return title.indexOf(w) >= 0; }).length;
+      var all = [p.t, p.g.join(" "), p.s, p.x].join(" ");
+      if (!words.every(function (re) { return re.test(all); })) return null;
+      var score = words.filter(function (re) { return re.test(p.t); }).length;
       return { post: p, score: score };
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score; })
       .map(function (r) { return r.post; });
