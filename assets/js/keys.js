@@ -67,7 +67,9 @@
   }
 
   function postLinks() {
-    return Array.prototype.slice.call(document.querySelectorAll(".post-list .post-item__title a"));
+    // visible ones only: the search page hides posts that don't match
+    return Array.prototype.slice.call(document.querySelectorAll(".post-list .post-item__title a"))
+      .filter(function (a) { return a.offsetParent !== null; });
   }
 
   // One press of a key (h/j/k/l mapped to what they stand for). Returns true if it did something.

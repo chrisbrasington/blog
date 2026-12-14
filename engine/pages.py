@@ -23,7 +23,7 @@ from .templates import Templates
 Output = tuple[str, str]
 Builder = Callable[["Site"], Iterator[Output]]
 
-RESERVED = {"posts", "tags", "page", "assets", "images", "cards"}
+RESERVED = {"posts", "tags", "page", "assets", "images", "cards", "search"}
 
 # Tags that stay separate but render as one "#a/#b" item when a post has both.
 TAG_PAIRS = [("docker", "podman")]
@@ -144,6 +144,7 @@ def layout(site: Site, *, title: str, content: str, url: str, section: str = "",
         canonical=esc(site.absolute(url)),
         site_title=esc(c.title),
         base=c.base,
+        search_index=site.href("/search.json"),
         favicon=site.assets[c.favicon],
         styles=t.render_each("partials/stylesheet.html", [{"href": u} for u in pick(site.assets, c.css)]),
         head_scripts=t.render_each("partials/script.html", [{"href": u} for u in pick(site.assets, c.head_js)]),
@@ -417,6 +418,18 @@ def standalone_pages(site: Site) -> Iterator[Output]:
                                          section=page.slug, description=page.summary)
 
 
+def search(site: Site) -> Iterator[Output]:
+    """search.json (what js/search.js matches against) and /search/, every post listed;
+    the script hides the ones that don't match ?q=."""
+    index = [{"u": site.href(p.url), "t": p.title, "d": p.date.isoformat(), "g": p.tags, "s": p.summary,
+              "x": " ".join(html.unescape(re.sub(r"<[^>]+>", " ", site.html(p))).split())}
+             for p in site.posts]
+    yield "search.json", json.dumps(index, separators=(",", ":"))
+    items = post_items(site, site.posts).replace(" post-item--same-date", "")
+    body = site.templates.render("search.html", items=items)
+    yield out_file("/search/"), layout(site, title="Search", content=body, url="/search/", section="search")
+
+
 def not_found(site: Site) -> Iterator[Output]:
     body = site.templates.render("404.html", home=site.href("/"))
     yield "404.html", layout(site, title="Not found", content=body, url="/404.html")
@@ -443,7 +456,7 @@ def feed(site: Site) -> Iterator[Output]:
 
 
 def sitemap(site: Site) -> Iterator[Output]:
-    urls = ["/", "/tags/"] + [p.url for p in site.posts] + [p.url for p in site.pages]
+    urls = ["/", "/tags/", "/search/"] + [p.url for p in site.posts] + [p.url for p in site.pages]
     urls += [tag_url(t) for t in _by_tag(site.posts)]
     rows = [{"loc": esc(site.absolute(u))} for u in urls]
     yield "sitemap.xml", site.templates.render(
@@ -451,5 +464,5 @@ def sitemap(site: Site) -> Iterator[Output]:
 
 
 BUILDERS: list[Builder] = [
-    index_pages, post_pages, tag_pages, standalone_pages, not_found, feed, sitemap,
+    index_pages, post_pages, tag_pages, standalone_pages, search, not_found, feed, sitemap,
 ]

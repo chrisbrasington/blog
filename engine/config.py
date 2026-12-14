@@ -40,10 +40,11 @@ class Config:
         "css/lightbox.css",
         "css/share.css",
         "css/tag-graph.css",
+        "css/search.css",
     )
     head_js: tuple[str, ...] = ("js/theme.js",)  # runs before paint
     body_js: tuple[str, ...] = ("js/copy-code.js", "js/toc.js", "js/lightbox.js", "js/share.js",
-                              "js/post-peek.js", "js/embed.js", "js/keys.js", "js/tag-graph.js")
+                              "js/post-peek.js", "js/embed.js", "js/keys.js", "js/tag-graph.js", "js/search.js")
     favicon: str = "img/favicon.svg"
 
     root: Path = ROOT

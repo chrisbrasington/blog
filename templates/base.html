@@ -31,6 +31,10 @@ $styles
         <a class="nav__link" href="$base/tags/"$cur_tags>tags</a>
         <a class="nav__link" href="$base/about/"$cur_about>about</a>
         <a class="nav__link" href="$base/feed.xml">rss</a>
+        <form class="search" action="$base/search/" role="search" data-index="$search_index">
+          <input class="search__input" type="search" name="q" placeholder="search posts /" aria-label="Search posts" autocomplete="off">
+          <ul class="search__results" hidden></ul>
+        </form>
         <button class="theme-toggle" type="button" hidden>light</button>
       </nav>
     </div>
