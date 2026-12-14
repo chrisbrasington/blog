@@ -1,6 +1,13 @@
 <header class="page-head">
   <h1 class="page-title">Tags</h1>
 </header>
+<figure class="tag-graph" hidden>
+  <svg class="tag-graph__svg" role="group" aria-label="Graph of tags. Lines join tags that appear on the same post; bigger dots have more posts."></svg>
+  <figcaption class="tag-graph__caption">
+    <span class="tag-graph__readout" aria-live="polite">lines join tags that share a post · drag to rearrange · click to open</span>
+  </figcaption>
+</figure>
+<script type="application/json" id="tag-graph-data">$graph</script>
 <ul class="tag-cloud">
 $tags
 </ul>

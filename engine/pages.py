@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import re
+from itertools import combinations
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Callable, Iterator
@@ -376,11 +378,26 @@ def _by_tag(posts: list[Post]) -> dict[str, list[Post]]:
     return dict(sorted(tags.items()))
 
 
+def tag_graph_json(site: Site, tags: dict[str, list[Post]]) -> str:
+    """Nodes (tags) and links (posts two tags share) for the graph on /tags/, see js/tag-graph.js."""
+    weights: dict[tuple[str, str], int] = defaultdict(int)
+    for post in site.posts:
+        for a, b in combinations(sorted(set(post.tags)), 2):
+            weights[a, b] += 1
+    data = {
+        "nodes": [{"id": t, "count": len(ps), "href": site.href(tag_url(t)),
+                   "last": max(p.date for p in ps).isoformat()} for t, ps in tags.items()],
+        "links": [{"source": a, "target": b, "weight": w} for (a, b), w in sorted(weights.items())],
+    }
+    # "<" escaped so a tag can never close the <script> it sits in
+    return json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def tag_pages(site: Site) -> Iterator[Output]:
     tags = _by_tag(site.posts)
     cloud = site.templates.render_each("partials/tag-count.html", [
         {"href": site.href(tag_url(t)), "name": esc(t), "count": len(ps)} for t, ps in tags.items()])
-    body = site.templates.render("tags.html", tags=cloud)
+    body = site.templates.render("tags.html", tags=cloud, graph=tag_graph_json(site, tags))
     yield out_file("/tags/"), layout(site, title="Tags", content=body, url="/tags/", section="tags")
 
     for tag, posts in tags.items():
