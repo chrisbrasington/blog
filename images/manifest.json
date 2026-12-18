@@ -1,4 +1,58 @@
 {
+  "beszel-multi-system-monitoring/paste-20261217-210315": {
+    "width": 408,
+    "height": 166,
+    "widths": [
+      408
+    ],
+    "encoding": "lossless",
+    "source": "originals/beszel-multi-system-monitoring/paste-20261217-210315.png",
+    "sha": "6dc2d294a12f4300"
+  },
+  "beszel-multi-system-monitoring/paste-20261217-210415": {
+    "width": 512,
+    "height": 512,
+    "widths": [
+      512
+    ],
+    "encoding": "lossy",
+    "source": "originals/beszel-multi-system-monitoring/paste-20261217-210415.png",
+    "sha": "d3c2dbe02d2a0c8d"
+  },
+  "beszel-multi-system-monitoring/paste-20261217-210752": {
+    "width": 571,
+    "height": 193,
+    "widths": [
+      480,
+      571
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/beszel-multi-system-monitoring/paste-20261217-210752.png",
+    "sha": "cd00082d09593ef2"
+  },
+  "beszel-multi-system-monitoring/paste-20261217-210841": {
+    "width": 596,
+    "height": 178,
+    "widths": [
+      480,
+      596
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/beszel-multi-system-monitoring/paste-20261217-210841.png",
+    "sha": "4b0210effa4e6ce7"
+  },
+  "beszel-multi-system-monitoring/paste-20261217-211240": {
+    "width": 1087,
+    "height": 726,
+    "widths": [
+      480,
+      800,
+      1087
+    ],
+    "encoding": "lossy",
+    "source": "originals/beszel-multi-system-monitoring/paste-20261217-211240.png",
+    "sha": "33e0381c59e8688f"
+  },
   "fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4": {
     "width": 1280,
     "height": 1024,

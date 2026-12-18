@@ -22,9 +22,7 @@ groups:
     domains: [tailscale.com]
 
   - name: Containers
-    domains: [bookorbit.app, plex.tv, home-assistant.io, immich.app, romm.app, adguard.com, pi-hole.net,
-              jellyfin.org, nextcloud.com, gethomepage.dev, caddyserver.com, audiobookshelf.org,
-              portainer.io, mealie.io, beszel.dev]
+    domains: [bookorbit.app, plex.tv, home-assistant.io, immich.app, romm.app, adguard.com, pi-hole.net, jellyfin.org, nextcloud.com, gethomepage.dev, caddyserver.com, audiobookshelf.org, portainer.io, mealie.io, beszel.dev]
     contains: [janeczku/calibre-web, dullage/flatnotes, crazy-max/diun]
 
   - name: Android
