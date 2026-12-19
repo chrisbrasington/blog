@@ -3,7 +3,6 @@ title: "Rootless Podman containers that start at boot"
 date: 2026-12-18
 tags: [selfhosting, podman, linux]
 summary: "restart: unless-stopped isn't enough for rootless Podman. Three settings make containers come back after a reboot."
-draft: true
 preview: 1
 preview_image: /images/rootless-podman-start-at-boot/podman-logo-card-2.webp
 thumbnail: /images/rootless-podman-start-at-boot/podman-logo.webp
@@ -80,5 +79,5 @@ enabled
 Last step: reboot, don't log in, and check the app from another machine. For AdGuard:
 
 ```bash
-dig +short dash.home @192.168.0.36
+dig +short dash.home @192.168.0.xx
 ```
