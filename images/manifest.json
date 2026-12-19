@@ -710,6 +710,41 @@
     "source": "originals/my-selfhosting-journey/youtube-zero-video-menu.png",
     "sha": "2def466c29d52e09"
   },
+  "rootless-podman-start-at-boot/podman-logo": {
+    "width": 823,
+    "height": 181,
+    "widths": [
+      480,
+      823
+    ],
+    "encoding": "lossless",
+    "source": "originals/rootless-podman-start-at-boot/podman-logo.png",
+    "sha": "d1cb2551bfbeaa5c"
+  },
+  "rootless-podman-start-at-boot/podman-logo-card": {
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "encoding": "lossless",
+    "source": "originals/rootless-podman-start-at-boot/podman-logo-card.png",
+    "sha": "ce362ab45fd5fecf"
+  },
+  "rootless-podman-start-at-boot/podman-logo-card-2": {
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "encoding": "lossy",
+    "source": "originals/rootless-podman-start-at-boot/podman-logo-card-2.png",
+    "sha": "660796dbc84616f5"
+  },
   "salem-cat-camera/paste-20261210-001210": {
     "width": 1072,
     "height": 650,
