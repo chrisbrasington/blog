@@ -1,7 +1,7 @@
 ---
 title: "Burning CDs and missing cues, like it's 1999"
 date: 2026-12-19
-tags: [psx, softmod]
+tags: [psx, softmod, retro]
 summary: "So bin/cue does mean something.."
 preview_image: /images/burning-cds-and-missing-cues-like-it-s-1999/paste-20261219-132612.webp
 thumbnail: /images/burning-cds-and-missing-cues-like-it-s-1999/paste-20261219-132612.webp
