@@ -6,7 +6,8 @@ summary: "restart: unless-stopped isn't enough for rootless Podman. Three settin
 draft: true
 preview: 1
 preview_image: /images/rootless-podman-start-at-boot/podman-logo-card-2.webp
-thumbnail_fit: contain
+thumbnail: /images/rootless-podman-start-at-boot/podman-logo.webp
+thumbnail_keep_aspect: true
 thumbnail_zoom: false
 ---
 The power went out. My second [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) server, bifrost, runs in rootless [Podman](https://podman.io/) with `restart: unless-stopped`. It didn't come back on its own.

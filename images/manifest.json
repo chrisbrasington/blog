@@ -710,6 +710,17 @@
     "source": "originals/my-selfhosting-journey/youtube-zero-video-menu.png",
     "sha": "2def466c29d52e09"
   },
+  "rootless-podman-start-at-boot/podman-logo": {
+    "width": 823,
+    "height": 181,
+    "widths": [
+      480,
+      823
+    ],
+    "encoding": "lossless",
+    "source": "originals/rootless-podman-start-at-boot/podman-logo.png",
+    "sha": "d1cb2551bfbeaa5c"
+  },
   "rootless-podman-start-at-boot/podman-logo-card-2": {
     "width": 1200,
     "height": 630,
