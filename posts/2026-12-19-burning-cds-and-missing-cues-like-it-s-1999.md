@@ -79,3 +79,27 @@ Finalizing upload...
 SUCCESS: Uploaded DEWPRISM.cue
 ```
 
+### Burning CDs
+
+I did 16x speed, I dunno if 52x or whatever the CD-R says works..
+
+#### Linux
+
+Burn (optional eject):
+```
+cdrdao write --device /dev/sr0 --speed 16 --eject image.cue
+```
+
+Verify:
+```
+cdrdao read-toc --device /dev/sr0 /tmp/verify.toc
+```
+
+#### Windows
+
+Use the ever trusted `ImgBurn`
+
+Install:
+```
+winget install -e --id LIGHTNINGUK.ImgBurn
+```
