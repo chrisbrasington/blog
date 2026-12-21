@@ -288,3 +288,6 @@ Download complete: /srv/ps2smb/DVD/SLUS_203.12.Final Fantasy X.iso
 > [!NOTE]
 > My files are prepared for OPL and match the ART such as `SLUS_203.12.Final Fantasy X.iso` and `SLUS_203.12_COV.png`.
 
+### PS1 on PS2 via samba
+
+See [POPStarter (PS1) on PS2 Network Share](/posts/popstarter-ps1-on-ps2).
