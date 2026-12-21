@@ -2,7 +2,7 @@
 title: "My self-hosting journey"
 date: 2026-12-08
 tags: [linux, selfhosting, docker, podman]
-summary: "Twenty-seven years of linux computers in closets, one year at a time."
+summary: "Twenty-seven years of linux computers in closets, one year at a time"
 links: false   # no "Links in this post" list; the timeline links each entry already
 thumbnail: /images/my-selfhosting-journey/diun-logo.webp
 thumbnail_fit: contain

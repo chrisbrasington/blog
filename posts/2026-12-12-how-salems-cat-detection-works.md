@@ -2,7 +2,7 @@
 title: "How Salem's cat detection works"
 date: 2026-12-12
 tags: [selfhosting, python, cameras, cats, yolo, onnx, iot]
-summary: "Keyframes, a cheap motion test, a tiny YOLO model and a few extra checks: how the Salem cat camera works."
+summary: "Keyframes, a cheap motion test, a tiny YOLO model and a few extra checks: how the Salem cat camera works"
 preview: 1
 preview_image: /images/how-salems-cat-detection-works/salem-nms.webp
 ---

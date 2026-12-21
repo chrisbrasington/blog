@@ -2,7 +2,7 @@
 title: "Salem's cat camera"
 date: 2026-12-09
 tags: [selfhosting, docker, podman, python, cameras, homeassistant, cats, iot]
-summary: "Local-only Tapo and Kasa cameras, a tiny cat tracker API, and a web app that says if Salem is home."
+summary: "Local-only Tapo and Kasa cameras, a tiny cat tracker API, and a web app that says if Salem is home"
 preview: 1
 preview_image: /images/salem-cat-camera/salem-cat-camera-web-app.webp
 thumbnail: /images/salem-cat-camera/salem-detector-debug-page-2.webp

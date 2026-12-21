@@ -734,6 +734,32 @@
     "source": "originals/my-selfhosting-journey/youtube-zero-video-menu.png",
     "sha": "2def466c29d52e09"
   },
+  "popstarter-ps1-on-ps2/paste-20261220-211906": {
+    "width": 1519,
+    "height": 1144,
+    "widths": [
+      480,
+      800,
+      1200,
+      1519
+    ],
+    "encoding": "lossy",
+    "source": "originals/popstarter-ps1-on-ps2/paste-20261220-211906.png",
+    "sha": "fe6fa5a04165ad8a"
+  },
+  "popstarter-ps1-on-ps2/paste-20261220-211918": {
+    "width": 1519,
+    "height": 1139,
+    "widths": [
+      480,
+      800,
+      1200,
+      1519
+    ],
+    "encoding": "lossy",
+    "source": "originals/popstarter-ps1-on-ps2/paste-20261220-211918.png",
+    "sha": "89ac52d2f196a463"
+  },
   "rootless-podman-start-at-boot/podman-logo": {
     "width": 823,
     "height": 181,

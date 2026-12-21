@@ -2,7 +2,7 @@
 title: "An indirect way to softmod a PS1"
 date: 2026-12-19
 tags: [psx, softmod, retro]
-summary: "Involves softmodding a PS2 first, but you'll get there."
+summary: "Involves softmodding a PS2 first, but you'll get there"
 thumbnail: /images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-123617.webp
 preview_image: /images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-123617.webp
 ---

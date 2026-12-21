@@ -2,7 +2,7 @@
 title: "Rootless Podman containers that start at boot"
 date: 2026-12-18
 tags: [selfhosting, podman, linux]
-summary: "restart: unless-stopped isn't enough for rootless Podman. Three settings make containers come back after a reboot."
+summary: "restart: unless-stopped isn't enough for rootless Podman. Three settings make containers come back after a reboot"
 preview: 1
 preview_image: /images/rootless-podman-start-at-boot/podman-logo-card-2.webp
 thumbnail: /images/rootless-podman-start-at-boot/podman-logo.webp

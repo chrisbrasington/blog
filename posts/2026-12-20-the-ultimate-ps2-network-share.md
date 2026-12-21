@@ -2,7 +2,7 @@
 title: "The Ultimate PS2 Network Share"
 date: 2026-12-20
 tags: [ps2, softmod, retro, networking, samba, opl]
-summary: "Using ethernet, a local server, and even a wifi hop to play games natively on a PS2."
+summary: "Using ethernet, a local server, and even a wifi hop to play games natively on a PS2"
 preview_image: /images/the-ultimate-ps2-network-share/paste-20261220-172737.webp
 thumbnail_keep_aspect: true
 ---
