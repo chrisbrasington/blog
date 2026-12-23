@@ -3,6 +3,9 @@ title: "The painful, heroic journey of adding an old 1060 GPU to a linux server"
 date: 2026-12-02
 tags: [selfhosting, docker, podman, nvidia, amd, gpu]
 summary: "Outdated hardware can be powerful and a pain"
+thumbnail: images/the-painful-heroic-journey-of-adding-an-old-gpu-to-a-server/paste-20261223-161116.webp
+thumbnail_fit: contain
+thumbnail_zoom: false
 ---
 
 In 2026, I've been [#amd](/tags/amd/) team RED for years since `amdgpu` support in the linux kernel is easy-peasy. But I had old  [#nvidia](/tags/nvidia/) tech lying around, so you know how that goes..

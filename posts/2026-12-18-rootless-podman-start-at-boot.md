@@ -5,8 +5,9 @@ tags: [selfhosting, podman, linux]
 summary: "restart: unless-stopped isn't enough for rootless Podman. Three settings make containers come back after a reboot"
 preview: 1
 preview_image: /images/rootless-podman-start-at-boot/podman-logo-card-2.webp
-thumbnail: /images/rootless-podman-start-at-boot/podman-logo.webp
-thumbnail_keep_aspect: true
+#thumbnail: /images/rootless-podman-start-at-boot/podman-logo.webp
+thumbnail: /images/taming-the-docker-boot-rush/paste-20261223-155126.webp
+thumbnail_fit: contain
 thumbnail_zoom: false
 ---
 The power went out. My second [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) server, bifrost, runs in rootless [Podman](https://podman.io/) with `restart: unless-stopped`. It didn't come back on its own.

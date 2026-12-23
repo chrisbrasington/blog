@@ -3,6 +3,9 @@ title: "updating my Podman/Docker Compose stacks in bulk - via stackup"
 date: 2026-12-06
 tags: [selfhosting, docker, podman, python]
 summary: "A small menu-driven helper that does docker compose pull and up -d across all my self-hosted apps"
+thumbnail: /images/taming-the-docker-boot-rush/paste-20261223-155126.webp
+thumbnail_fit: contain
+thumbnail_zoom: false
 ---
 
 I self-host a bunch of apps with Docker Compose, one folder per app. To update one, I'd go into its folder and run:

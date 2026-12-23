@@ -4,6 +4,9 @@ date: 2026-12-06
 tags: [selfhosting, docker]
 summary: "Only critical container start after a reboot. Non-critical exited containers are started manually later"
 scratch_note: "wait, let's try something else.."
+thumbnail: /images/taming-the-docker-boot-rush/paste-20261223-155126.webp
+thumbnail_fit: contain
+thumbnail_zoom: false
 ---
 
 ## not every docker-compose need restart - restart:no can make sense
