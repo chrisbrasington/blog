@@ -2,7 +2,7 @@
 title: "Fixing my internal DNS from being weird"
 date: 2026-12-22
 tags: [networking, tailscale, dns, adguard]
-summary: "Stop competing with Tailscale"
+summary: "Adguard DNS stop competing with Tailscale DNS"
 preview: 1
 preview_image: /images/fixing-my-internal-dns/paste-20261222-192936.webp
 ---
