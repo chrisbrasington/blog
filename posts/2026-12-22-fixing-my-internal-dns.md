@@ -17,6 +17,12 @@ I have two AdGuard DNS servers on my network: `valhalla` (`192.168.0.X`) and `bi
 
 The problem was that my devices weren’t always using the DNS servers I expected. Tailscale and the router could both affect DNS and network routes.
 
+## Who cares?
+
+Well it all sorta worked. The shorthand of `plex.home/` is nice.
+
+The inability to site blocking was driving me batty though. What good is blocking something for my sanity but it just works on my phone! I had to get this working.
+
 ## 1. Stop competing with Tailscale
 
 [Tailscale DNS](https://tailscale.com/docs/reference/dns-in-tailscale) is useful, but I want my devices to use my AdGuard servers. I also don’t want Tailscale routes to get in the way when a device is already on my home network.
