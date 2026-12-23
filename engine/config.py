@@ -15,7 +15,7 @@ class Config:
     author: str = "Christopher Brasington"
     url: str = "https://blog.chrisincode.com"  # no trailing slash
     base: str = ""  # path prefix if the site is not at the domain root, e.g. "/blog"
-    per_page: int = 10
+    per_page: int = 18
     feed_size: int = 20
     # The home page draws a line above the first post older than this date: the day this
     # blog started. Posts before it came back from the old Blogger site.
