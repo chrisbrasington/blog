@@ -17,7 +17,7 @@ I have two AdGuard DNS servers on my network: `valhalla` (`192.168.0.X`) and `bi
 
 The problem was that my devices weren’t always using the DNS servers I expected. Tailscale and the router could both affect DNS and network routes.
 
-## Who cares?
+## Why the fuss?
 
 Well it all sorta worked. The shorthand of `plex.home/` is nice.
 
