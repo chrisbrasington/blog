@@ -945,6 +945,32 @@
     "source": "originals/ssd-in-a-ps2/paste-20261224-003950.png",
     "sha": "ec6eddef66d6eed6"
   },
+  "ssd-in-a-ps2/paste-20261224-151417": {
+    "width": 1737,
+    "height": 1308,
+    "widths": [
+      480,
+      800,
+      1200,
+      1737
+    ],
+    "encoding": "lossy",
+    "source": "originals/ssd-in-a-ps2/paste-20261224-151417.png",
+    "sha": "774191a1684c1734"
+  },
+  "ssd-in-a-ps2/paste-20261224-151436": {
+    "width": 1737,
+    "height": 1308,
+    "widths": [
+      480,
+      800,
+      1200,
+      1737
+    ],
+    "encoding": "lossy",
+    "source": "originals/ssd-in-a-ps2/paste-20261224-151436.png",
+    "sha": "a66404e48032ae86"
+  },
   "subdomains-are-awesome/blog-preview": {
     "width": 1200,
     "height": 630,
