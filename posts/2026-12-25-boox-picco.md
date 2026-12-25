@@ -16,7 +16,7 @@ thumbnail_keep_aspect: true
 ![](/images/boox-picco/paste-20261225-115051.webp)
 {: .pair }
 
-Both are not-android (**focused devices**) with wifi and bluetooth. <u>Both support [CrossPoint Reader](https://crosspointreader.com/) firmware.</u> It has some advantages over the XTEINK device:
+Both Boox Picco and XTEINK are non-android (**focused devices**) with wifi and bluetooth. <u>Both support [CrossPoint Reader](https://crosspointreader.com/) firmware.</u> It has some advantages over the XTEINK device:
 
 Pros:
 
