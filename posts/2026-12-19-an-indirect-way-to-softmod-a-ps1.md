@@ -1,5 +1,5 @@
 ---
-title: "Ways to softmod a PS1"
+title: "Softmodding a PS1"
 date: 2026-12-19
 tags: [psx, softmod, retro]
 summary: "Intructions for a PS1 only route or softmodding a PS2 first to get there"
