@@ -16,7 +16,7 @@ thumbnail_keep_aspect: true
 ![](/images/boox-picco/paste-20261225-115051.webp)
 {: .pair }
 
-Both Boox Picco and XTEINK are non-android (**focused devices**) with wifi and bluetooth. <u>Both support [CrossPoint Reader](https://crosspointreader.com/) firmware.</u> Boox Picco has some advantages over the XTEINK device:
+Both Boox Picco and XTEINK are non-android (**focused devices**) with wifi and bluetooth. <u>Both support [CrossPoint Reader](https://crosspointreader.com/) firmware.</u> Both have a microSD card slot. Boox Picco has some advantages over the XTEINK device:
 
 Pros:
 
@@ -54,9 +54,18 @@ Connect to Wifi. Using either [Calibre-Web](https://github.com/janeczku/calibre-
 ![](/images/boox-picco/paste-20261225-115159.webp)
 {: .pair }
 
-## Alternative File Transfer
+## USB File Transfer
 
-I'm going to use OPDS to pull to the device, but if you want to push to the device, you can use [CrossPoint - Calibre Wirelss Transfer](https://crosspointreader.com/docs#351-calibre-wireless-transfers) or other [CrossPoint - File Transfer Screen](https://crosspointreader.com/docs#35-file-transfer-screen?doc=user_guide)
+From the CrossPoint menu, select `File Transfer` and `USB Drive`. 
+
+### Alternative File Transfer
+
+Fro the CrossPoint menu and `File Transfer` you also have
+
+1. Calibre Wireless
+1. Create Hotspot
+
+I'm going to use `USB Drive` to push to the device or `OPDS` to pull to the device. You can reade more here: [CrossPoint - Calibre Wirelss Transfer](https://crosspointreader.com/docs#351-calibre-wireless-transfers) or other [CrossPoint - File Transfer Screen](https://crosspointreader.com/docs#35-file-transfer-screen?doc=user_guide)
 
 ## Progress Sync
 
