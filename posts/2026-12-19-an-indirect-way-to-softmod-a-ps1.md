@@ -1,21 +1,31 @@
 ---
-title: "An indirect way to softmod a PS1"
+title: "Ways to softmod a PS1"
 date: 2026-12-19
 tags: [psx, softmod, retro]
-summary: "Involves softmodding a PS2 first, but you'll get there"
+summary: "Intructions for a PS1 only route or softmodding a PS2 first to get there"
 thumbnail: /images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-123617.webp
 preview_image: /images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-123617.webp
 ---
 
-This is not the optimal way; this is just the journey I took.
+## The PS1 only route
+
+First the direct route - I didn't do this because I had a softmodded PS2 which I detail below. 
+
+Burn the [UniROM boot disc](https://unirom.github.io/) to a CD-R. Folow their guide but basically you can swap to the burned disc with specific timing after  a retail game boots. Install it to a memory card in slot-2 so you only have to do the `swap trick` once.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/yDopEevII3o?si=_7qE_MzbvpVIrd7-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 
 > [!NOTE]
-> If you're looking for a less convoluted guide, this ain't it. You can buy a memory card with [FreePSXBoot](https://github.com/brad-lin/FreePSXBoot) already on it for slot 2. Or something like `MemCard Pro` for SD card usage in a memory card.
+> Alternatively, you can buy a memory card with [FreePSXBoot](https://github.com/brad-lin/FreePSXBoot) already on it for slot 2. Or something like `MemCard Pro` for SD card usage in a memory card.
 
 ![](/images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-123617.webp)
 
-## on PS2..
+
+## Or from a PS2..
 ### First, I softmodded a PS2 (slim)
+
+The following guide is just the journey I took to softmodding a PS2 first then to a PS1.
 
 > [!NOTE]
 > I did this circa-2009, so it's quite likely there's newer ways to do this in 2026.
