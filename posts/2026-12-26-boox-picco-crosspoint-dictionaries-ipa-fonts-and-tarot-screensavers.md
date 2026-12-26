@@ -6,6 +6,7 @@ summary: "Setting up offline StarDict dictionaries, fixing IPA phonetic symbols,
 preview: 1
 thumbnail: /images/boox-picco-crosspoint-dictionaries-ipa-fonts-and-tarot-screensavers/paste-20261226-142454.webp
 thumbnail_keep_aspect: true
+preview_image: /images/boox-picco-crosspoint-dictionaries-ipa-fonts-and-tarot-screensavers/paste-20261226-142454.webp
 ---
 ## Offline StarDict Dictionaries
 
