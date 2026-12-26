@@ -1,7 +1,7 @@
 ---
 title: "Boox Picco - CrossPoint and Calibre OPDS"
 date: 2026-12-25
-tags: [eink, boox, calibre, selfhosting]
+tags: [eink, boox, calibre, crosspoint, selfhosting]
 summary: "Flashing CrossPoint and remotely downloading epub"
 preview: 1
 thumbnail: /images/boox-picco/paste-20261225-114814.webp
