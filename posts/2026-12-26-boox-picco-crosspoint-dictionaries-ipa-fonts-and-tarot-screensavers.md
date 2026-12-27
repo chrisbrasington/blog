@@ -1,7 +1,7 @@
 ---
 title: "Boox Picco - CrossPoint Dictionaries, IPA Fonts, and Tarot Screensavers"
 date: 2026-12-26
-tags: [eink, picco, crosspoint, fonts, dictionaries]
+tags: [ereader, picco, crosspoint, fonts, dictionaries]
 summary: "Setting up offline StarDict dictionaries, fixing IPA phonetic symbols, and adding 480x800 tarot sleep screensavers on CrossPoint"
 preview: 1
 thumbnail: /images/boox-picco-crosspoint-dictionaries-ipa-fonts-and-tarot-screensavers/paste-20261226-142454.webp
