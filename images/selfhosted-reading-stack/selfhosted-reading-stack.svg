@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="100%" height="auto" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .paper-bg { fill: #f7f4ee; }
+      .zone-box { fill: #efeae1; stroke: #d6cfc2; stroke-width: 1.5; rx: 12; }
+      .zone-label { fill: #6b645c; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+      .card { fill: #fdfbf7; stroke: #2c2a27; stroke-width: 1.75; rx: 8; }
+      .card-muted { fill: #f5f1e8; stroke: #787168; stroke-width: 1.5; rx: 8; }
+      .title-main { fill: #1c1a17; font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+      .node-title { fill: #1c1a17; font-size: 14px; font-weight: 700; }
+      .node-sub { fill: #4a453e; font-size: 11.5px; font-weight: 500; }
+      .node-note { fill: #787168; font-size: 10.5px; }
+      .conn-opds { stroke: #2d5a4c; stroke-width: 2; fill: none; }
+      .conn-sync { stroke: #b4532a; stroke-width: 2; fill: none; }
+      .conn-audio { stroke: #3f4e63; stroke-width: 2; fill: none; }
+      .conn-future { stroke: #8c847a; stroke-width: 1.75; stroke-dasharray: 5,4; fill: none; }
+      .pill { fill: #fdfbf7; stroke: #c4bcb0; stroke-width: 1.25; rx: 4; }
+      .pill-text { fill: #2c2a27; font-size: 10px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .device-bezel { fill: #2c2a27; }
+      .device-screen { fill: #f4f1ea; stroke: #57524b; stroke-width: 0.8; }
+      .eink-line { stroke: #8c847a; stroke-width: 1.2; stroke-linecap: round; }
+    </style>
+
+    <marker id="arrow-opds" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2d5a4c"/>
+    </marker>
+    <marker id="arrow-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b4532a"/>
+    </marker>
+    <marker id="arrow-audio" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3f4e63"/>
+    </marker>
+    <marker id="arrow-future" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8c847a"/>
+    </marker>
+  </defs>
+
+  <!-- Warm E-Ink Paper Canvas -->
+  <rect width="920" height="560" class="paper-bg" rx="12"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title-main">Self-Hosted Reading &amp; Listening Stack</text>
+  <line x1="36" y1="52" x2="884" y2="52" stroke="#d6cfc2" stroke-width="1"/>
+
+  <!-- ZONE 1: Devices -->
+  <rect x="36" y="72" width="268" height="456" class="zone-box"/>
+  <text x="54" y="96" class="zone-label">Devices</text>
+
+  <!-- Device 1: Kobo Libra 2 (Large Asymmetric E-Reader with Buttons) -->
+  <rect x="52" y="112" width="236" height="106" class="card"/>
+  <!-- Large E-Reader Graphic -->
+  <g transform="translate(66, 128)">
+    <rect x="0" y="0" width="60" height="72" rx="5" class="device-bezel"/>
+    <rect x="5" y="6" width="40" height="60" rx="2" class="device-screen"/>
+    <line x1="10" y1="14" x2="38" y2="14" class="eink-line"/>
+    <line x1="10" y1="21" x2="40" y2="21" class="eink-line"/>
+    <line x1="10" y1="28" x2="35" y2="28" class="eink-line"/>
+    <line x1="10" y1="35" x2="39" y2="35" class="eink-line"/>
+    <line x1="10" y1="42" x2="32" y2="42" class="eink-line"/>
+    <line x1="10" y1="54" x2="24" y2="54" stroke="#b4532a" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="49" y="21" width="6" height="11" rx="2" fill="#787168"/>
+    <rect x="49" y="40" width="6" height="11" rx="2" fill="#787168"/>
+  </g>
+  <text x="140" y="143" class="node-title">Kobo Libra 2</text>
+  <text x="140" y="162" class="node-sub">KOReader</text>
+  <text x="140" y="181" class="node-note">7" E-Ink reader</text>
+  <text x="140" y="196" class="node-note">Progress &amp; highlights</text>
+
+  <!-- Device 2: BOOX Picco (Small Pocket E-Reader) -->
+  <rect x="52" y="236" width="236" height="104" class="card"/>
+  <!-- Small Pocket E-Reader Graphic -->
+  <g transform="translate(76, 255)">
+    <rect x="0" y="0" width="40" height="66" rx="4" class="device-bezel"/>
+    <rect x="4" y="5" width="32" height="51" rx="1.5" class="device-screen"/>
+    <line x1="8" y1="13" x2="31" y2="13" class="eink-line"/>
+    <line x1="8" y1="19" x2="29" y2="19" class="eink-line"/>
+    <line x1="8" y1="25" x2="32" y2="25" class="eink-line"/>
+    <line x1="8" y1="31" x2="26" y2="31" class="eink-line"/>
+    <line x1="8" y1="37" x2="30" y2="37" class="eink-line"/>
+    <line x1="8" y1="45" x2="21" y2="45" stroke="#b4532a" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="20" cy="61" r="1.8" fill="#787168"/>
+  </g>
+  <text x="140" y="267" class="node-title">BOOX Picco</text>
+  <text x="140" y="286" class="node-sub">CrossPoint</text>
+  <text x="140" y="305" class="node-note">Pocket E-Ink reader</text>
+  <text x="140" y="320" class="node-note">Progress &amp; highlights</text>
+
+  <!-- Device 3: Android Phone -->
+  <rect x="52" y="396" width="236" height="114" class="card"/>
+  <!-- Smartphone Graphic -->
+  <g transform="translate(78, 415)">
+    <rect x="0" y="0" width="36" height="74" rx="6" class="device-bezel"/>
+    <rect x="2.5" y="3" width="31" height="68" rx="4" fill="#232b36"/>
+    <circle cx="18" cy="6.5" r="1.3" fill="#0f1318"/>
+    <rect x="7" y="13" width="22" height="22" rx="2.5" fill="#3f4e63" stroke="#647894" stroke-width="0.8"/>
+    <path d="M 14 26 A 4 4 0 0 1 22 26" stroke="#f7f4ee" stroke-width="1.3" fill="none"/>
+    <rect x="13" y="25" width="2" height="4" rx="0.8" fill="#f7f4ee"/>
+    <rect x="21" y="25" width="2" height="4" rx="0.8" fill="#f7f4ee"/>
+    <line x1="7" y1="43" x2="29" y2="43" stroke="#53657d" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="7" y1="43" x2="19" y2="43" stroke="#d97742" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="19" cy="43" r="2" fill="#f7f4ee"/>
+    <circle cx="18" cy="56" r="5.5" fill="#f7f4ee"/>
+    <polygon points="16.8,53.8 16.8,58.2 20.5,56" fill="#232b36"/>
+  </g>
+  <text x="140" y="428" class="node-title">Android</text>
+  <text x="140" y="447" class="node-sub">Audiobookshelf App</text>
+  <text x="140" y="466" class="node-note">Audiobook streaming</text>
+  <text x="140" y="481" class="node-note">&amp; offline playback</text>
+
+  <!-- ZONE 2: Self-Hosted Server -->
+  <rect x="384" y="72" width="268" height="456" class="zone-box"/>
+  <text x="402" y="96" class="zone-label">Self-Hosted Server</text>
+
+  <!-- Server 1: Calibre-Web -->
+  <rect x="402" y="112" width="232" height="92" class="card"/>
+  <text x="420" y="140" class="node-title">Calibre-Web</text>
+  <text x="420" y="159" class="node-sub">OPDS Ebook Catalog</text>
+  <text x="420" y="180" class="node-note">Serves EPUBs over Wi-Fi</text>
+
+  <!-- Server 2: crosspoint-sync -->
+  <rect x="402" y="232" width="232" height="100" class="card"/>
+  <text x="420" y="260" class="node-title">crosspoint-sync</text>
+  <text x="420" y="279" class="node-sub">KOSync &amp; Clippings Server</text>
+  <text x="420" y="300" class="node-note">Stores reading progress &amp; highlights</text>
+
+  <!-- Server 3: Audiobookshelf -->
+  <rect x="402" y="402" width="232" height="100" class="card-muted"/>
+  <text x="420" y="430" class="node-title">Audiobookshelf</text>
+  <text x="420" y="449" class="node-sub">Audiobook Server</text>
+  <text x="420" y="470" class="node-note">Isolated until Whisper matching</text>
+
+  <!-- ZONE 3: External Tracking -->
+  <rect x="716" y="202" width="168" height="160" class="zone-box"/>
+  <text x="732" y="226" class="zone-label">Tracking</text>
+
+  <!-- The StoryGraph -->
+  <rect x="730" y="242" width="140" height="102" class="card"/>
+  <text x="744" y="269" class="node-title">StoryGraph</text>
+  <text x="744" y="288" class="node-sub">Reading Log</text>
+  <text x="744" y="308" class="node-note">Cookie-based sync</text>
+  <text x="744" y="323" class="node-note">(no public API)</text>
+
+  <!-- CONNECTIONS -->
+
+  <!-- 1. OPDS: Calibre-Web -> Devices -->
+  <path d="M 402 146 L 295 146" class="conn-opds" marker-end="url(#arrow-opds)"/>
+  <path d="M 332 146 L 332 262 L 295 262" class="conn-opds" marker-end="url(#arrow-opds)"/>
+  <rect x="338" y="122" width="44" height="18" class="pill"/>
+  <text x="360" y="134" text-anchor="middle" class="pill-text">OPDS</text>
+
+  <!-- 2. Sync: Devices <-> crosspoint-sync -->
+  <path d="M 294 184 L 316 184 L 316 274 L 395 274" class="conn-sync" marker-start="url(#arrow-sync)" marker-end="url(#arrow-sync)"/>
+  <path d="M 294 300 L 395 300" class="conn-sync" marker-start="url(#arrow-sync)" marker-end="url(#arrow-sync)"/>
+  <rect x="312" y="308" width="76" height="18" class="pill"/>
+  <text x="350" y="320" text-anchor="middle" class="pill-text">Progress</text>
+
+  <!-- 3. storygraph-sync: crosspoint-sync -> StoryGraph -->
+  <path d="M 634 282 L 723 282" class="conn-sync" marker-end="url(#arrow-sync)"/>
+  <rect x="638" y="256" width="84" height="18" class="pill"/>
+  <text x="680" y="268" text-anchor="middle" class="pill-text">storygraph-sync</text>
+
+  <!-- 4. Audio: Audiobookshelf <-> Android (Stream/Download) -->
+  <path d="M 295 452 L 395 452" class="conn-audio" marker-start="url(#arrow-audio)" marker-end="url(#arrow-audio)"/>
+  <rect x="294" y="427" width="102" height="18" class="pill"/>
+  <text x="345" y="439" text-anchor="middle" class="pill-text">Stream/Download</text>
+
+  <!-- 5. Future Whisper Sync: Audiobookshelf <-> crosspoint-sync (Bidirectional) -->
+  <path d="M 518 395 L 518 339" class="conn-future" marker-start="url(#arrow-future)" marker-end="url(#arrow-future)"/>
+  <rect x="434" y="357" width="168" height="20" class="pill"/>
+  <text x="518" y="370" text-anchor="middle" class="pill-text" fill="#6b645c">Pending Whisper matching</text>
+
+</svg>

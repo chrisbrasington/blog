@@ -1,7 +1,7 @@
 ---
 title: "Crosspoint to Storygraph Sync"
 date: 2026-12-27
-tags: [ereader, koreader, crosspoint, storygraph, docker, podman, selfhosted, picco, kobo]
+tags: [ereader, crosspoint, koreader, storygraph, docker, podman, selfhosted, picco, kobo]
 summary: "Bridging my self-hosted CrossPoint Sync server to The StoryGraph with a lightweight Python sidecar container so both my BOOX Picco and Kobo Libra 2 sync reading progress automatically."
 thumbnail: /images/crosspoint-to-storygraph-sync/paste-20261227-161005.webp
 preview_image: /images/crosspoint-to-storygraph-sync/paste-20261227-161005.webp
