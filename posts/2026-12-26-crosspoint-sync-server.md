@@ -28,7 +28,9 @@ Most importantly set `Sync on Sleep`.
 
 ## Kobo / KOReader Settings
 
-You can just set KOReader's `Progress Sync` to your URL all the same to sync progress.
+Install the latest [KOReader](https://github.com/koreader/koreader/releases) version and [Crosspoint Reader Plugin](https://github.com/crosspoint-reader/calibre-plugins/releases).
+
+Authenticate KOReader from Settings (first tab), `NEW: Crosspoint Sync` and when in a document `Progress Sync` with `custom sync server`. You need both, but the behaviors use the existing Progress Sync hooks.
 
 ## Using the public site
 
