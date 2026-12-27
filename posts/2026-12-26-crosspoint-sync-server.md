@@ -31,7 +31,13 @@ Most importantly set `Sync on Sleep`.
 
 You can just set KOReader's `Progress Sync` to your URL all the same to sync progress.
 
+## Using the public site
+
+Just directly use [https://sync.crosspointreader.com/app/](https://sync.crosspointreader.com/app/)
+
 ## Container Compose
+
+If you want to self-host:
 
 ```
 services:
