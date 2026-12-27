@@ -1,7 +1,7 @@
 ---
 title: "Crosspoint Sync Server"
 date: 2026-12-26
-tags: [eink, picco, crosspoint, selfhosted, caddy]
+tags: [eink, picco, kobo, crosspoint, selfhosted, docker, podman]
 summary: "Save reading progress to remote server"
 preview: 1
 thumbnail: /images/crosspoint-sync-server/paste-20261226-233721.webp
