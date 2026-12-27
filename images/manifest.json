@@ -139,6 +139,39 @@
     "source": "originals/burning-cds-and-missing-cues-like-it-s-1999/paste-20261219-133209.png",
     "sha": "fae9f366d4846e88"
   },
+  "crosspoint-sync-server/paste-20261226-233721": {
+    "width": 745,
+    "height": 574,
+    "widths": [
+      480,
+      745
+    ],
+    "encoding": "lossy",
+    "source": "originals/crosspoint-sync-server/paste-20261226-233721.png",
+    "sha": "db710e182a784658"
+  },
+  "crosspoint-sync-server/paste-20261226-233749": {
+    "width": 883,
+    "height": 432,
+    "widths": [
+      480,
+      883
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/crosspoint-sync-server/paste-20261226-233749.png",
+    "sha": "4f2347d25c56dcdd"
+  },
+  "crosspoint-sync-server/paste-20261226-233813": {
+    "width": 610,
+    "height": 851,
+    "widths": [
+      480,
+      610
+    ],
+    "encoding": "lossless/lossy",
+    "source": "originals/crosspoint-sync-server/paste-20261226-233813.png",
+    "sha": "0cd16b53be3161ea"
+  },
   "fitting-sunshine-streams-to-the-steam-deck-and-retro-screens/silksong-5x4": {
     "width": 1280,
     "height": 1024,
