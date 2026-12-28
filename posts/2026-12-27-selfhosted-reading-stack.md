@@ -3,8 +3,8 @@ title: "#selfhosted reading stack"
 date: 2026-12-27
 tags: [ereader, crosspoint, koreader, docker, podman, storygraph, selfhosting, picco, kobo]
 summary: "Overview of everything book related to #selfhosting"
-thumbnail: /images/crosspoint-to-storygraph-sync/paste-20261227-161005.webp
-preview_image: /images/crosspoint-to-storygraph-sync/paste-20261227-161005.webp
+thumbnail: /images/selfhosted-reading-stack/paste-20261227-224115.webp
+preview_image: /images/selfhosted-reading-stack/paste-20261227-224115.webp
 thumbnail_keep_aspect: true
 ---
 
