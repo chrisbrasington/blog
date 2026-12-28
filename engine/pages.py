@@ -23,7 +23,7 @@ from .templates import Templates
 Output = tuple[str, str]
 Builder = Callable[["Site"], Iterator[Output]]
 
-RESERVED = {"posts", "tags", "page", "assets", "images", "cards", "search"}
+RESERVED = {"posts", "tags", "page", "assets", "images", "cards", "search", "books"}
 
 # Tags that stay separate but render as one "#a/#b" item when a post has both.
 TAG_PAIRS = [("docker", "podman")]
@@ -409,6 +409,24 @@ def tag_pages(site: Site) -> Iterator[Output]:
         yield out_file(url), layout(site, title=f"#{tag}", content=body, url=url, section="tags")
 
 
+def books_page(site: Site) -> Iterator[Output]:
+    posts = _by_tag(site.posts).get("ereader", [])
+    body = site.templates.render(
+        "books.html",
+        ereader_tag=site.href(tag_url("ereader")),
+        count=len(posts),
+        items=post_items(site, posts),
+    )
+    yield out_file("/books/"), layout(
+        site,
+        title="Books",
+        content=body,
+        url="/books/",
+        section="books",
+        description="What I'm reading and #ereader notes.",
+    )
+
+
 def standalone_pages(site: Site) -> Iterator[Output]:
     for page in site.pages:
         if page.slug in RESERVED:
@@ -464,5 +482,5 @@ def sitemap(site: Site) -> Iterator[Output]:
 
 
 BUILDERS: list[Builder] = [
-    index_pages, post_pages, tag_pages, standalone_pages, search, not_found, feed, sitemap,
+    index_pages, post_pages, tag_pages, books_page, standalone_pages, search, not_found, feed, sitemap,
 ]
