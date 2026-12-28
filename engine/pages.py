@@ -292,7 +292,7 @@ def index_pages(site: Site) -> Iterator[Output]:
             pager = site.templates.render("partials/pager.html", newer=newer, older=older, n=n, total=total)
         body = site.templates.render(
             "index.html",
-            intro=site.templates.render("partials/intro.html", description=esc(site.config.description))
+            intro=site.templates.render("partials/intro.html", description=esc(site.config.description), base=site.config.base)
             if n == 1 else "",
             items=post_items(site, chunk, divider=True),
             pager=pager,

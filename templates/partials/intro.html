@@ -1,9 +1,56 @@
 <section class="intro">
-  <p class="intro__text">$description</p>
-  <p class="side-nav__keys intro__controls" aria-hidden="true">
-    <span><kbd data-key="h">h</kbd> newer</span>
-    <span><kbd data-key="j">j</kbd> <span class="side-nav__arrow">&darr;</span></span>
-    <span><kbd data-key="k">k</kbd> <span class="side-nav__arrow">&uarr;</span></span>
-    <span><kbd data-key="l">l</kbd> older</span>
-  </p>
+  <div class="intro__top">
+    <p class="intro__text">$description</p>
+    <p class="side-nav__keys intro__controls" aria-hidden="true">
+      <span><kbd data-key="h">h</kbd> newer</span>
+      <span><kbd data-key="j">j</kbd> <span class="side-nav__arrow">&darr;</span></span>
+      <span><kbd data-key="k">k</kbd> <span class="side-nav__arrow">&uarr;</span></span>
+      <span><kbd data-key="l">l</kbd> older</span>
+    </p>
+  </div>
+  <nav class="category-pickers" aria-label="Categories">
+    <a class="category-picker" href="$base/tags/selfhosting/">
+      <span class="category-picker__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="8" rx="2"/>
+          <rect x="2" y="13" width="20" height="8" rx="2"/>
+          <circle cx="6" cy="7" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="6" cy="17" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="category-picker__body">
+        <span class="category-picker__title">selfhosting</span>
+        <span class="category-picker__tag">#selfhosting</span>
+      </span>
+      <span class="category-picker__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="category-picker" href="$base/tags/ereader/">
+      <span class="category-picker__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </span>
+      <span class="category-picker__body">
+        <span class="category-picker__title">books</span>
+        <span class="category-picker__tag">#ereader</span>
+      </span>
+      <span class="category-picker__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="category-picker" href="$base/tags/retro/">
+      <span class="category-picker__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="3"/>
+          <path d="M6 12h4M8 10v4"/>
+          <circle cx="15" cy="11" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="18" cy="13" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="category-picker__body">
+        <span class="category-picker__title">retro</span>
+        <span class="category-picker__tag">#retro</span>
+      </span>
+      <span class="category-picker__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </nav>
 </section>
