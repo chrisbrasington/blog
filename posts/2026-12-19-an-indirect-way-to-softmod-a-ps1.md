@@ -74,5 +74,4 @@ This portion I did in 2026, so it's probably a modern enough take on PS1.
 Unirom is setup with our formatting of this card. It also has the ability to force PAL 50hz into NTSC 60hz. 
 
 ![](/images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-124740.webp)
-
 ![](/images/the-indirect-way-i-softmodded-a-ps1/paste-20261219-125511.webp)
