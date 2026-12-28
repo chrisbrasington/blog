@@ -1,6 +1,8 @@
 /* Tag graph on /tags/, drawn by js/tag-graph.js. */
 .tag-graph {
   margin: 0 0 var(--space-5);
+  margin-left: 50%;
+  transform: translateX(-50%);
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -8,8 +10,9 @@
     radial-gradient(circle, var(--line) 1px, transparent 1.2px) 0 0 / 22px 22px,
     var(--surface);
   overflow: hidden;
+  width: min(100vw - 2 * var(--space-4), 88rem);
 }
-.tag-graph__svg { display: block; width: 100%; touch-action: none; user-select: none; }
+tag-graph__svg { display: block; width: 100%; touch-action: none; user-select: none; }
 .tag-graph__caption {
   padding: var(--space-2) var(--space-3);
   border-top: 1px solid var(--line);
