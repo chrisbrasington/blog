@@ -40,6 +40,8 @@ LOSSLESS_MAX_RATIO = 1.6         # screenshots stay lossless (crisp text) unless
 SHARPEN = (0.6, 70, 2)           # UnsharpMask after shrinking; None to disable
 SIZES = "(min-width: 48rem) 44rem, 100vw"  # how wide .prose draws an image
 
+FRONT_MATTER_BLOCK = re.compile(r"\A---[ \t]*\n(.*?)\n---", re.S)
+FRONT_MATTER_IMAGE = re.compile(r"/images/[^\s\"'\],]+")
 IMAGE_REF = re.compile(r"!\[(?P<alt>[^\]]*)\]\((?P<src><[^>]+>|[^)\s]+)(?P<title>\s+\"[^\"]*\")?\)")
 PASSTHROUGH = (".svg",)          # copied as-is, no srcset
 
@@ -310,7 +312,14 @@ class Library:
 
     # ------------------------------------------------------------ housekeeping
     def references(self, texts: list[str]) -> set[str]:
-        return {m.group("src").strip("<>") for t in texts for m in IMAGE_REF.finditer(t)}
+        """Image links in the body, plus /images/ paths named in front matter
+        (preview_image, preview_side, thumbnail), so prune keeps those too."""
+        refs = {m.group("src").strip("<>") for t in texts for m in IMAGE_REF.finditer(t)}
+        for t in texts:
+            head = FRONT_MATTER_BLOCK.match(t)
+            if head:
+                refs.update(FRONT_MATTER_IMAGE.findall(head.group(1)))
+        return refs
 
     def unused(self, texts: list[str]) -> list[str]:
         refs = self.references(texts)

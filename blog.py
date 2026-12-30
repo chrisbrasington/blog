@@ -85,7 +85,8 @@ def pick_post(cfg: Config, query: str):
 
 
 def all_texts(cfg: Config) -> list[str]:
-    return [p.body for p in all_posts(cfg.posts_dir)] + [p.body for p in load_pages(cfg.pages_dir)]
+    # whole files, so images named in front matter (preview_image, preview_side) count as used
+    return [p.path.read_text(encoding="utf-8") for p in [*all_posts(cfg.posts_dir), *load_pages(cfg.pages_dir)]]
 
 
 def cmd_image(cfg: Config, args) -> int:

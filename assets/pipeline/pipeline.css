@@ -1,0 +1,93 @@
+/* Release pipeline runs (pipeline.js), from the status TV's pipeline.css and devops.css.
+   The panel keeps the TV's dark colors in both themes. Everything is scoped to .pipeline. */
+.pipeline {
+  --bg:    #1b1d1f;
+  --line:  #34383b;
+  --text:  #f4f4f2;
+  --muted: #a3a8aa;
+  --up:    #3fa35b;
+  --warn:  #f2b91d;
+  --down:  #cf3526;
+  --ink:   #17191a;
+  margin: var(--space-5, 2.5rem) 0;
+  padding: 1rem 1.4rem 0.6rem;
+  background: var(--bg);
+  border-radius: var(--radius, 3px);
+  color: var(--text);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.pipeline .heading {
+  margin: 0 0 0.5em;
+  padding: 0 0 0.25em;
+  border-bottom: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pipeline .quiet  { color: var(--muted); font-size: 0.68em; line-height: 1.35; }
+.pipeline .starts { color: var(--text); font-weight: 600; }
+
+/* The run: status and build, then steps, then jobs */
+.pipeline .run { margin-bottom: 0.9em; }
+.pipeline .what { display: flex; justify-content: space-between; align-items: baseline; }
+.pipeline .status { font-size: 0.95em; font-weight: 600; line-height: 1.2; }
+.pipeline .build  { flex: none; margin-left: 0.6em; font-size: 0.68em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pipeline .run.waiting .status { color: var(--warn); }
+.pipeline .run.canceled .status, .pipeline .run.rejected .status { color: var(--muted); }   /* someone said no: gray */
+.pipeline .run.failed .status { color: #f0705f; }
+.pipeline .pr { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Steps: circles joined by a line */
+.pipeline .steps { display: flex; margin: 0.45em 0 0.3em; }
+.pipeline .step  { flex: 1; position: relative; min-width: 0; text-align: center; font-size: 0.56em; color: var(--muted); white-space: nowrap; }
+.pipeline .step::before {
+  content: '';
+  position: absolute;
+  top: 0.95em; left: -50%;
+  width: 100%; height: 0.2em;
+  background: var(--line);
+}
+.pipeline .step:first-child::before { display: none; }
+.pipeline .step svg { position: relative; z-index: 1; display: block; width: 2.1em; height: 2.1em; margin: 0 auto 0.25em; }
+.pipeline .step circle { fill: var(--bg); stroke: #59605f; stroke-width: 2; }
+.pipeline .step path   { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pipeline .step.done::before, .pipeline .step.issues::before, .pipeline .step.running::before,
+.pipeline .step.waiting::before, .pipeline .step.scheduled::before, .pipeline .step.failed::before { background: var(--up); }
+.pipeline .step.done circle { fill: var(--up); stroke: var(--up); }
+.pipeline .step.canceled circle, .pipeline .step.rejected circle { fill: #6b7271; stroke: #6b7271; }
+.pipeline .step.waiting circle, .pipeline .step.issues circle { fill: var(--warn); stroke: var(--warn); }
+.pipeline .step.waiting path, .pipeline .step.issues path { stroke: var(--ink); }
+.pipeline .step.waiting, .pipeline .step.running, .pipeline .step.scheduled, .pipeline .step.failed,
+.pipeline .step.rejected, .pipeline .step.canceled { color: var(--text); font-weight: 600; }
+.pipeline .step.skipped path { stroke: #7b8382; }
+.pipeline .step.skipped.passed::before { background: var(--up); }
+.pipeline .step.failed circle { fill: var(--down); stroke: var(--down); }
+.pipeline .step.running circle { fill: #0078d4; stroke: #0078d4; }   /* running is blue, like Azure DevOps */
+.pipeline .step.scheduled circle { stroke: var(--up); }
+.pipeline .spin { transform-origin: 12px 12px; animation: pipeline-spin 1.6s linear infinite; }
+
+/* Jobs: checkboxes under the steps */
+.pipeline .jobs { display: flex; flex-wrap: wrap; margin: 0.2em 0 0.3em; }
+.pipeline .job  { display: flex; align-items: center; margin: 0.1em 1.1em 0.1em 0; font-size: 0.68em; color: var(--text); white-space: nowrap; }
+.pipeline .job svg  { flex: none; width: 1.15em; height: 1.15em; margin-right: 0.4em; }
+.pipeline .job rect { fill: none; stroke: #7b8382; stroke-width: 2.4; }
+.pipeline .job path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pipeline .job.done rect    { fill: var(--up); stroke: var(--up); }
+.pipeline .job.running rect { fill: #0078d4; stroke: #0078d4; }
+.pipeline .job.issues { color: var(--warn); }
+.pipeline .job.issues rect { fill: var(--warn); stroke: var(--warn); }
+.pipeline .job.issues path { stroke: var(--ink); }
+.pipeline .job.failed { color: #f0705f; }
+.pipeline .job.failed rect { fill: var(--down); stroke: var(--down); }
+
+/* Phones: step labels get small, so shrink the circles less than the text */
+@media (max-width: 30rem) {
+  .pipeline { padding: 0.8rem 0.9rem 0.4rem; font-size: 1.1rem; }
+  .pipeline .step { font-size: 0.5em; }
+}
+
+@keyframes pipeline-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pipeline .spin { animation: none; } }

@@ -1,0 +1,46 @@
+/* The castle gate and guard (castle.js). The scene keeps the status TV's dark panel in both
+   themes, since the pixel art is drawn for a dark wall. */
+
+/* A row of scenes, each in a <figure> with a caption. Two across on phones. */
+.castle-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: var(--space-5) 0;
+}
+.castle-row figure { margin: 0; }
+.castle-row figcaption {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--step--1);
+  text-align: center;
+}
+.castle-row figcaption strong { color: var(--text); font-family: var(--font-mono); font-weight: normal; }
+
+/* The panel (.castle, from the post) around the picture (.castle-scene, from castle.js).
+   The panel's padding is room for the flags and grass that reach past the walls; it clips the rest. */
+.castle {
+  --c: #3fa35b;
+  overflow: hidden;
+  padding: 0.5rem 8% 0;
+  background: #1b1d1f;
+  border-radius: var(--radius);
+}
+.castle.castle-night { background: #10131d; }
+.castle-scene { position: relative; container-type: inline-size; }
+
+.castle-stone, .castle-live { position: absolute; top: 0; height: 100%; }
+.castle-stone { left: 0; width: 100%; overflow: visible; }
+.castle-stone .s { fill: var(--c); }
+.castle-night .castle-stone { filter: brightness(0.5) saturate(0.8) hue-rotate(22deg); }
+.castle-night.castle-down .castle-stone { filter: brightness(0.6); }   /* stays plainly red */
+.castle-live { image-rendering: pixelated; }
+
+/* Cracks and the guard's spear; clicks pass through */
+.castle-glass { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 30; }
+.castle-glass canvas { position: absolute; image-rendering: pixelated; }
+.castle-glass i { position: absolute; top: 0; left: 0; background: #eaf3f8; }
+
+/* As a post list thumbnail (thumbnail_castle in front matter): the top of the castle, where the guard is */
+.post-item__image--castle { overflow: hidden; background: #1b1d1f; }
+.post-item__image--castle .castle { margin: 0; border-radius: 0; padding: 0.3rem 4% 0; }

@@ -8,6 +8,8 @@ site's colours. A post's front matter picks how many images the card shows:
     preview: 2      two images side by side (more counts as 2)
     preview_image:  which image(s) to use, a path or a list; the rest come from
                     the post's own images in order
+    preview_side:   one image beside the title instead of behind it, full height on the
+                    right, no dark layer over it (the castle still, for example). Wins over preview.
 
 Without `preview`, the card uses up to the post's first two images, or the
 title card if it has none. Only local raster images count (no SVG, no URLs).
@@ -25,6 +27,7 @@ from .post import Post
 W, H = 1200, 630
 PAD = 72
 GAP = 6  # between two images
+SIDE_MARGIN = 40  # around a preview_side image
 MAX_IMAGES = 2
 RASTER = (".webp", ".png", ".jpg", ".jpeg", ".gif")
 
@@ -70,11 +73,21 @@ class Cards:
         lines[-1] = lines[-1].rstrip(".,;: ") + "..."
         return font, lines
 
-    def draw(self, title: str, footer: str, background: Path | None = None) -> bytes:
+    def draw(self, title: str, footer: str, background: Path | None = None, side: Path | None = None) -> bytes:
         from PIL import Image, ImageDraw, ImageOps
 
         img = Image.new("RGB", (W, H), BG)
-        if background:
+        text_w = W - 2 * PAD
+        if side:
+            with Image.open(side) as src:
+                src = src.convert("RGB")
+                sh = H - 2 * SIDE_MARGIN
+                sw = round(src.width * sh / src.height)
+                # whole-number upscales stay crisp for pixel art
+                resample = Image.NEAREST if sh >= src.height * 2 else Image.LANCZOS
+                img.paste(src.resize((sw, sh), resample), (W - SIDE_MARGIN - sw, SIDE_MARGIN))
+            text_w = W - PAD - sw - SIDE_MARGIN - 40
+        elif background:
             with Image.open(background) as src:
                 img = ImageOps.fit(src.convert("RGB"), (W, H), Image.LANCZOS)
             img = Image.blend(img, Image.new("RGB", (W, H), BG), SCRIM / 255)
@@ -93,19 +106,19 @@ class Cards:
         d.rectangle([x + 8, y + 8, x + 30, y + 48], fill=ACCENT)
 
         # title
-        font, lines = self._wrap(title, TEXT_FONT, 76, W - 2 * PAD, 3)
+        font, lines = self._wrap(title, TEXT_FONT, 76 if text_w > 900 else 60, text_w, 4 if side else 3)
         step = int(font.size * 1.2)
         top = (H - step * len(lines)) // 2 + 10
         for i, line in enumerate(lines):
             d.text((PAD, top + i * step), line, font=font, fill=TEXT)
 
         # footer: date and tags, or the site's description
-        d.line([PAD, H - PAD - 44, W - PAD, H - PAD - 44], fill=LINE, width=2)
-        small, foot = self._wrap(footer, TEXT_FONT, 32, W - 2 * PAD, 1)
+        d.line([PAD, H - PAD - 44, PAD + text_w, H - PAD - 44], fill=LINE, width=2)
+        small, foot = self._wrap(footer, TEXT_FONT, 32, text_w, 1)
         d.text((PAD, H - PAD - 24), foot[0], font=small, fill=MUTED)
 
         buf = io.BytesIO()
-        if background:
+        if background or side:
             img.save(buf, "JPEG", quality=85, optimize=True, progressive=True)
         else:
             img.save(buf, "PNG", optimize=True)
@@ -164,7 +177,13 @@ class Cards:
         for post in posts:
             footer = "   ".join([post.date.isoformat(), *(f"#{t}" for t in post.tags)])
             images = self.post_images(post)
-            if len(images) == 2:
+            side = self._local(post.preview_side) if post.preview_side else None
+            if post.preview_side and not side:
+                raise ValueError(f"{post.path.name}: preview_side {post.preview_side} is not a local "
+                                 "raster image under /images/")
+            if side:
+                urls[post.url] = self.write(post.slug, self.draw(post.title, footer, side=side), "jpg")
+            elif len(images) == 2:
                 urls[post.url] = self.write(post.slug, self.draw_images(images), "jpg")
             elif images:
                 urls[post.url] = self.write(post.slug, self.draw(post.title, footer, images[0]), "jpg")

@@ -217,7 +217,13 @@ def blog_start_divider(site: Site, posts: list[Post], items: str) -> str:
 def post_item_image(site: Site, post: Post) -> str:
     """The post's list thumbnail, linked to the post; empty if it has none.
 
-    `thumbnail` in front matter wins (false hides it), else the first preview_image."""
+    `thumbnail_castle` wins (the live castle from assets/castle/), then `thumbnail`
+    (false hides it), else the first preview_image."""
+    if post.thumbnail_castle:
+        words = post.thumbnail_castle.split()
+        return site.templates.render("partials/post-item-castle.html", href=site.href(post.url),
+                                     mood=esc(words[0]), night="true" if "night" in words[1:] else "false",
+                                     script=esc(site.assets["castle/castle.js"]))
     src = post.thumbnail if post.thumbnail is not None else next(iter(post.preview_image), "")
     if not src:
         return ""

@@ -29,10 +29,12 @@ class Post:
     draft: bool = False
     preview: int | None = None  # images on the link card: 0, 1 or 2; None picks from the post
     preview_image: list[str] = field(default_factory=list)  # which images, before the post's own
+    preview_side: str = ""  # one image beside the title on the link card, not behind it
     thumbnail: str | None = None  # post list image; None = first preview_image, "" = none
     thumbnail_fit: str = "top"  # how the thumbnail is cropped: top, center or contain
     thumbnail_keep_aspect: bool = False  # show the thumbnail at its own aspect ratio, uncropped
     thumbnail_zoom: bool = True  # larger copy on mouse hover; thumbnail_zoom: false turns it off
+    thumbnail_castle: str = ""  # post list shows the live castle instead of an image: a mood, e.g. "panic" or "panic night"
     scratch_note: str = ""  # margin note on ~~struck~~ text; empty uses the default
     links: bool = True  # "Links in this post" list at the end; links: false hides it
 
@@ -132,10 +134,12 @@ def load_post(path: Path) -> Post:
             draft=bool(meta.get("draft", False)),
             preview=_as_preview(meta.get("preview")),
             preview_image=_as_list(meta.get("preview_image")),
+            preview_side=str(meta.get("preview_side") or ""),
             thumbnail=_as_thumbnail(meta.get("thumbnail")),
             thumbnail_fit=_as_fit(meta.get("thumbnail_fit")),
             thumbnail_keep_aspect=bool(meta.get("thumbnail_keep_aspect", False)),
             thumbnail_zoom=bool(meta.get("thumbnail_zoom", True)),
+            thumbnail_castle=str(meta.get("thumbnail_castle") or ""),
             scratch_note=str(meta.get("scratch_note") or ""),
             links=bool(meta.get("links", True)),
         )
