@@ -131,7 +131,7 @@
       links.forEach(function (l) {
         dx = l.b.x - l.a.x; dy = l.b.y - l.a.y;
         d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-        var rest = 30 + l.a.hw + l.b.hw;
+        var rest = 34 + l.a.hw + l.b.hw + Math.min(28, (l.a.links.length + l.b.links.length) * 1.4);
         // weaker for tags with many links, so one many-tag post doesn't crush its cluster
         f = (d - rest) / d * 0.5 * alpha * Math.min(l.w, 3) / Math.min(l.a.links.length, l.b.links.length);
         dx *= f; dy *= f;
@@ -139,7 +139,7 @@
       });
 
       nodes.forEach(function (n) {
-        if (n === dragged) { n.vx = n.vy = 0; return; }
+        if (n === dragged || n.pinned) { n.vx = n.vy = 0; return; }
         n.vx = Math.max(-12, Math.min(12, n.vx * 0.45));
         n.vy = Math.max(-12, Math.min(12, n.vy * 0.45));
         n.x += n.vx; n.y += n.vy;
@@ -155,12 +155,15 @@
           var py = p.y + (p.bottom - p.top) / 2, qy = q.y + (q.bottom - q.top) / 2;
           var oy = (p.top + p.bottom) / 2 + (q.top + q.bottom) / 2 - Math.abs(qy - py);
           if (oy <= 0) continue;
-          var mp = p === dragged ? 0 : q === dragged ? 1 : 0.5, mq = 1 - mp;
+          var fixP = (p === dragged || p.pinned), fixQ = (q === dragged || q.pinned);
+          if (fixP && fixQ) continue;
+          var mp = fixP ? 0 : fixQ ? 1 : 0.5, mq = 1 - mp;
+          var ease = 0.35 * Math.max(0.15, alpha);
           if (ox < oy) {
-            var sx = (q.x >= p.x ? 1 : -1) * ox * 0.35;
+            var sx = (q.x >= p.x ? 1 : -1) * ox * ease;
             p.x -= sx * mp; q.x += sx * mq;
           } else {
-            var sy = (qy >= py ? 1 : -1) * oy * 0.35;
+            var sy = (qy >= py ? 1 : -1) * oy * ease;
             p.y -= sy * mp; q.y += sy * mq;
           }
         }
@@ -226,6 +229,7 @@
       n.a.addEventListener("mouseleave", function () { if (!dragged) light(null); });
       n.a.addEventListener("focus", function () { light(n); });
       n.a.addEventListener("blur", function () { light(null); });
+      n.a.addEventListener("keydown", function (e) { if (e.key === "Escape") { n.a.blur(); light(null); } });
     });
 
     // The plain list below lights up the graph too.
@@ -258,6 +262,8 @@
         var p = point(e);
         if (!moved && Math.abs(p.x - start.x) + Math.abs(p.y - start.y) < 4) return;
         moved = true;
+        n.pinned = true;
+        n.a.classList.add("is-pinned");
         n.x = p.x; n.y = p.y;
         heat(0.3);
         if (still) { tick(); render(); }
@@ -271,6 +277,13 @@
       n.a.addEventListener("pointerup", end);
       n.a.addEventListener("pointercancel", end);
       n.a.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } });
+      n.a.addEventListener("dblclick", function (e) {
+        if (!n.pinned) return;
+        e.preventDefault();
+        n.pinned = false;
+        n.a.classList.remove("is-pinned");
+        heat(0.35);
+      });
       n.a.addEventListener("dragstart", function (e) { e.preventDefault(); });
     });
 
