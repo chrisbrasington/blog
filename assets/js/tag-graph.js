@@ -1,8 +1,8 @@
 /* Tag graph on /tags/: every tag is a dot, sized by its post count and brighter the more
    recently it was used. A line joins two tags that appear on the same post (thicker =
    more shared posts). Drag anywhere to rotate the 3D cloud; scroll to zoom; hover or
-   click a dot to highlight its neighbours; click a selected dot again (or [open]) to
-   open the tag page.
+   click a dot to rotate it to the front and zoom into its neighbourhood; click a
+   selected dot again (or [open]) to open the tag page.
    Data comes from engine/pages.py:tag_graph_json. No library: a small 3D force layout.
    Without JS the figure stays hidden and the plain list is the page. */
 (function () {
@@ -26,6 +26,12 @@
     for (var k in attrs) node.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(node);
     return node;
+  }
+
+  function wrapAngle(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
   }
 
   function draw(figure, data) {
@@ -114,7 +120,14 @@
 
     // ---- 3D physics & camera state -----------------------------------------
     var alpha = 1, hovered = null, selected = null;
-    var rotY = 0.35, rotX = -0.22, zoom = 0.88;
+    var rotY = 0.35, rotX = -0.22;
+    var targetRotY = null, targetRotX = null;
+    var baseZoom = 0.88;
+    var zoom = baseZoom, targetZoom = baseZoom;
+    var focusX = 0, focusY = 0, focusZ = 0;
+    var targetFocusX = 0, targetFocusY = 0, targetFocusZ = 0;
+    var manualZoom = false, manualOrbit = false;
+
     var velRotY = still ? 0 : 0.0022, velRotX = 0;
     var orbiting = false, orbitStart = null, orbitLast = null, orbitRotStart = null, orbitMoved = false;
 
@@ -179,14 +192,74 @@
       alpha *= 0.99;
     }
 
+    // Compute 3D centroid, bounding span, and front-facing camera angles for selected node
+    function updateCameraTarget() {
+      if (!selected) {
+        targetFocusX = 0;
+        targetFocusY = 0;
+        targetFocusZ = 0;
+        targetRotY = null;
+        targetRotX = null;
+        if (!manualZoom) targetZoom = baseZoom;
+        return;
+      }
+
+      var group = [selected];
+      nodes.forEach(function (m) {
+        if (selected.near[m.id]) group.push(m);
+      });
+
+      // Weight centroid toward the selected node so it stays comfortably centered
+      var sx = selected.x * 1.5, sy = selected.y * 1.5, sz = selected.z * 1.5, wt = 1.5;
+      group.forEach(function (m) {
+        if (m === selected) return;
+        sx += m.x; sy += m.y; sz += m.z; wt += 1;
+      });
+      targetFocusX = sx / wt;
+      targetFocusY = sy / wt;
+      targetFocusZ = sz / wt;
+
+      // Rotate camera so selected node faces the viewer (negative zCam = closer to camera)
+      if (!manualOrbit) {
+        var rHoriz = Math.sqrt(selected.x * selected.x + selected.z * selected.z);
+        if (rHoriz > 1) {
+          // After rotY: x1 = x*cosY - z*sinY = 0, z1 = z*cosY + x*sinY < 0
+          targetRotY = Math.atan2(-selected.x, -selected.z);
+        }
+        var rTotal = Math.sqrt(rHoriz * rHoriz + selected.y * selected.y);
+        if (rTotal > 1) {
+          // After rotX: y2 = y*cosX - z1*sinX = 0 (with z1 = -rHoriz), z2 < 0
+          var frontPitch = Math.atan2(-selected.y, rHoriz);
+          targetRotX = Math.max(-1.05, Math.min(1.05, frontPitch * 0.75));
+        }
+      }
+
+      if (!manualZoom) {
+        var maxSpan = 55;
+        group.forEach(function (m) {
+          var dx = m.x - targetFocusX;
+          var dy = m.y - targetFocusY;
+          var dz = m.z - targetFocusZ;
+          var dist = Math.sqrt(dx * dx + dy * dy + dz * dz) + m.r + 24;
+          if (dist > maxSpan) maxSpan = dist;
+        });
+        var fitScale = Math.min(Rx, Ry) / maxSpan;
+        targetZoom = Math.max(1.22, Math.min(2.15, fitScale * 0.95));
+      }
+    }
+
     function projectPoint(x, y, z, rise) {
+      var rx = x - focusX;
+      var ry = y - focusY;
+      var rz = z - focusZ;
+
       var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      var x1 = x * cosY - z * sinY;
-      var z1 = z * cosY + x * sinY;
+      var x1 = rx * cosY - rz * sinY;
+      var z1 = rz * cosY + rx * sinY;
 
       var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-      var y2 = y * cosX - z1 * sinX;
-      var z2 = z1 * cosX + y * sinX;
+      var y2 = ry * cosX - z1 * sinX;
+      var z2 = z1 * cosX + ry * sinX;
 
       var depthOffset = (1 - rise) * (R * 1.3);
       var zCam = z2 + depthOffset;
@@ -214,7 +287,6 @@
       sortedByDepth.forEach(function (n) {
         gNodes.appendChild(n.a);
         var p = proj[n.id];
-        // Keep back nodes readable (minimum ~0.58 opacity instead of fading out)
         var depthNorm = Math.max(0.58, Math.min(1, 0.84 - (p.z / (R * 2.4)) * 0.28));
         var vis = rising ? Math.min(1, n.rise * 1.15) * depthNorm : depthNorm;
         n.a.setAttribute("transform", "translate(" + p.sx.toFixed(1) + " " + p.sy.toFixed(1) + ") scale(" + p.scale.toFixed(3) + ")");
@@ -232,7 +304,7 @@
       });
     }
 
-    // ---- continuous animation loop (physics + 3D orbit + rise) -------------
+    // ---- continuous animation loop (physics + 3D orbit + rise + camera) ----
     var t0 = performance.now();
     if (still) {
       while (alpha > 0.02) tick();
@@ -264,14 +336,31 @@
 
       if (alpha > 0.02) tick();
 
+      updateCameraTarget();
+      var camEase = 0.09;
+
       if (!orbiting) {
-        rotY += velRotY;
-        rotX += velRotX;
-        var baseDrift = (hovered || selected) ? 0 : 0.0022;
-        velRotY = velRotY * 0.94 + baseDrift * 0.06;
-        velRotX *= 0.92;
-        rotX = Math.max(-1.25, Math.min(1.25, rotX));
+        if (selected && !manualOrbit && targetRotY !== null) {
+          velRotY = 0;
+          velRotX = 0;
+          rotY += wrapAngle(targetRotY - rotY) * camEase;
+          if (targetRotX !== null) {
+            rotX += (targetRotX - rotX) * camEase;
+          }
+        } else {
+          rotY += velRotY;
+          rotX += velRotX;
+          var baseDrift = (hovered || selected) ? 0 : 0.0022;
+          velRotY = velRotY * 0.94 + baseDrift * 0.06;
+          velRotX *= 0.92;
+          rotX = Math.max(-1.25, Math.min(1.25, rotX));
+        }
       }
+
+      focusX += (targetFocusX - focusX) * camEase;
+      focusY += (targetFocusY - focusY) * camEase;
+      focusZ += (targetFocusZ - focusZ) * camEase;
+      zoom += (targetZoom - zoom) * camEase;
 
       render();
       if (!still) requestAnimationFrame(frameLoop);
@@ -298,17 +387,29 @@
       ctrls.addEventListener("click", function (e) {
         var act = e.target && e.target.getAttribute("data-act");
         if (act === "fit") {
-          zoom = 0.88;
+          selected = null;
+          manualZoom = false;
+          manualOrbit = false;
+          targetZoom = baseZoom;
+          targetFocusX = targetFocusY = targetFocusZ = 0;
           rotY = 0.35;
           rotX = -0.22;
           velRotY = still ? 0 : 0.0022;
           velRotX = 0;
-          if (still) render();
+          light(null);
+          if (still) {
+            focusX = focusY = focusZ = 0;
+            zoom = baseZoom;
+            render();
+          }
         } else if (act === "replay") {
           selected = null;
+          manualZoom = false;
+          manualOrbit = false;
+          targetZoom = baseZoom;
+          targetFocusX = targetFocusY = targetFocusZ = 0;
           light(null);
           seed3D();
-          zoom = 0.88;
           nodes.forEach(function (n) { n.rise = 0; });
           alpha = 1;
           while (alpha > 0.52) tick();
@@ -335,7 +436,7 @@
       }
     }
 
-    // ---- highlight (hover previews, click locks, second click opens) -------
+    // ---- highlight (hover previews, click selects & zooms, second click opens)
     function light(n) {
       hovered = n;
       var active = n || selected;
@@ -371,8 +472,19 @@
 
     function selectNode(n) {
       selected = n;
+      manualZoom = false;
+      manualOrbit = false;
+      updateCameraTarget();
       light(null);
-      if (still) render();
+      if (still) {
+        focusX = targetFocusX;
+        focusY = targetFocusY;
+        focusZ = targetFocusZ;
+        zoom = targetZoom;
+        if (targetRotY !== null) rotY = targetRotY;
+        if (targetRotX !== null) rotX = targetRotX;
+        render();
+      }
     }
 
     nodes.forEach(function (n) {
@@ -382,9 +494,8 @@
       n.a.addEventListener("blur", function () { light(null); });
       n.a.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
-          selected = null;
+          selectNode(null);
           n.a.blur();
-          light(null);
         }
       });
       n.a.addEventListener("click", function (e) {
@@ -392,7 +503,7 @@
           e.preventDefault();
           return;
         }
-        // First click locks highlight; second click on the already-selected tag follows href
+        // First click locks, rotates to front, & zooms to neighborhood; second click opens tag page
         if (selected !== n) {
           e.preventDefault();
           selectNode(n);
@@ -411,7 +522,7 @@
       a.addEventListener("focus", on); a.addEventListener("blur", off);
     });
 
-    // ---- drag anywhere (even starting on a node) to orbit 3D smoothly -----
+    // ---- drag anywhere to orbit 3D smoothly; click empty space to unselect -
     function point(e) {
       var box = svg.getBoundingClientRect();
       return { x: (e.clientX - box.left) * W / box.width, y: (e.clientY - box.top) * H / box.height };
@@ -430,6 +541,7 @@
       var p = point(e);
       if (!orbitMoved && Math.abs(p.x - orbitStart.x) + Math.abs(p.y - orbitStart.y) >= 4) {
         orbitMoved = true;
+        manualOrbit = true;
         figure.classList.add("is-dragging");
       }
       if (!orbitMoved) return;
@@ -447,22 +559,25 @@
       var wasDrag = orbitMoved;
       orbiting = false;
       figure.classList.remove("is-dragging");
-      // Tap/click on empty SVG background clears locked selection
+      // Tap/click on empty SVG background unselects and zooms back out
       if (!wasDrag && selected && e.target === svg) {
         selectNode(null);
       }
-      // Reset orbitMoved after click event fires so node click knows whether it was a drag
       setTimeout(function () { orbitMoved = false; }, 0);
     };
     window.addEventListener("pointerup", endOrbit);
     window.addEventListener("pointercancel", endOrbit);
 
-    // Scroll wheel -> zoom in/out smoothly
+    // Scroll wheel -> manual zoom override
     svg.addEventListener("wheel", function (e) {
       e.preventDefault();
+      manualZoom = true;
       var factor = e.deltaY < 0 ? 1.08 : 0.92;
-      zoom = Math.max(0.5, Math.min(1.8, zoom * factor));
-      if (still) render();
+      targetZoom = Math.max(0.5, Math.min(2.4, targetZoom * factor));
+      if (still) {
+        zoom = targetZoom;
+        render();
+      }
     }, { passive: false });
 
     // ---- resize ------------------------------------------------------------

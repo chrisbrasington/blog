@@ -92,14 +92,16 @@
 }
 .tg-count { fill: var(--accent); font-size: 10px; }
 
-/* something is hovered or focused: highlight active edges & nodes without dimming others */
+/* something is hovered or selected: dim the rest */
+.is-lit .tg-link { stroke-opacity: 0.08; }
 .is-lit .tg-link.is-on {
   stroke: var(--accent);
   stroke-opacity: 0.9;
   stroke-dasharray: 5 5;
   animation: tg-link-flow 1.1s linear infinite;
 }
-.tg-node.is-on .tg-dot { fill-opacity: 1; }
+.is-lit .tg-node { opacity: 0.25; }
+.is-lit .tg-node.is-on { opacity: 1; }
 .tg-node.is-focus .tg-halo { opacity: 1; }
 .tg-node.is-focus .tg-dot { fill-opacity: 1; filter: drop-shadow(0 0 6px var(--accent)); }
 .tg-node.is-focus .tg-label { fill: var(--accent); }
