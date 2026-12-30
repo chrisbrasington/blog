@@ -152,7 +152,7 @@ Both of those expire, so the board also warns when a token or secret is getting 
 
 Every release goes through the same steps:
 
-- **Build** and **Test**. Originally test was the only automatic one. It deploys every hour on its own, so it always has the latest code.
+- **Build** and **Test**. Originally test was the only automatic one. It deploys every main branch commit on its own, so it always has the latest code.
 - **Staging** is where people do their testing and where preview content is made before go-live. The automation and integration tests run here too.
 - **Pre-prod** is the newer piece. It deploys into a slot next to production and then swaps it in, so a release goes out with zero downtime.
 - **Production** is that swap.
