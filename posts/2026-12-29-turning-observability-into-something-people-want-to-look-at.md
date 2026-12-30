@@ -1,9 +1,8 @@
 ---
 title: "Turning observability into something people actually want to look at"
-date: 2026-12-30
-tags: [professional, devops, observability, uptime-kuma, javascript, pixel-art]
-summary: "Monitoring is usually a wall of green circles. Mine is a castle with a guard who reacts when something breaks, built from Uptime Kuma, Azure DevOps and Azure."
-draft: true
+date: 2026-12-29
+tags: [professional, devops, observability, uptime-kuma, javascript, pixel-art, podman]
+summary: "Monitoring is usually a wall of green circles. That's a bit boring so I made mine a castle with a guard who reacts when something breaks, built from Uptime Kuma, Azure DevOps and Azure."
 thumbnail_castle: panic
 preview_side: /images/turning-observability-into-something-people-want-to-look-at/castle-guard-in-panic.webp
 ---
@@ -12,7 +11,10 @@ preview_side: /images/turning-observability-into-something-people-want-to-look-a
 <script src="/assets/board/board.js" defer></script>
 <script src="/assets/pipeline/pipeline.js" defer></script>
 
-Monitoring critical systems usually looks pretty boring. It's a list of services with a row of green circles for every check. That's useful, but it's not much to look at, and once it was up on a TV running 24/7, I wanted it to at least be interesting.
+> [!NOTE]
+> This post is a glimpse into my professional work - it has been abstracted to generic services, but you can know I work for a museum involved in selling admission tickets and memberships across web apps and physicalhardware like self-serve kiosks.
+
+Monitoring critical systems usually looks pretty boring (*if you're even lucky it exists at all*). It's a list of services with a row of green circles for every check. That's useful, but it's not much to look at, and once it was up on a TV running 24/7, I wanted it to at least be interesting.
 
 <div class="checks" data-names="Production API, Redis, Kiosks, Internal API!"></div>
 
@@ -40,7 +42,7 @@ Everything else is presentation: a map of which service calls which, and colors 
 
 ## A lot of services, a lot of apps
 
-This is really about keeping track of a bunch of microservices and a lot of apps. The production API in the middle serves multiple web apps (the sites), the kiosks, and a mobile app, and it leans on other APIs and services behind it. So when something's wrong, the hard part, and the important part, is pinning down where it's actually happening. Is it communication between things? The backend? The app itself? Something else entirely?
+This is really about keeping track of a bunch of microservices and a lot of apps. The production API in the middle serves multiple web apps (the sites), physical hardware like ticketing kiosks, and a mobile app, and it leans on other APIs and services behind it. So when something's wrong, the hard part, and the important part, is pinning down where it's actually happening. Is it communication between things? The backend? The app itself? Something else entirely?
 
 It isn't always the obvious piece. A kiosk can have a hardware failure that has nothing to do with the backend. Or one dependency can have a problem on its own, like reserved seating for the theater, while everything else is fine. That's a big part of why the board is a diagram and not a list: it should point at the piece that's actually broken.
 
@@ -48,7 +50,53 @@ It isn't always the obvious piece. A kiosk can have a hardware failure that has 
 
 [Uptime Kuma](https://github.com/louislam/uptime-kuma) does the actual checking. Every service gets a monitor, Kuma calls it on a timer, and it keeps the history. That's where the rows of green circles come from. The yellow and red in the Internal API row up top is an upgrade with some downtime: one retry, a few failed checks, then back up.
 
-The board reads Kuma's public status page, which already has every monitor with its recent checks and uptime, so the board doesn't need a login of its own. A small mapping file says which monitor belongs to which box on the diagram. If a service doesn't have a monitor, it says "Not monitored" instead of quietly looking healthy.
+### What a check looks like
+
+Kuma has a lot of monitor types, but I mostly use two of them:
+
+- **HTTP(s):** call a URL and expect a good status code, like a 200. Simple, and plenty for a website.
+- **HTTP(s) - Json Query:** call a URL, read the JSON that comes back, and check a value in it. This is the one I use for the APIs.
+
+That second one usually points at a health endpoint on one of my APIs, something like `/api/health`. It answers with a bit of JSON about itself and the things it depends on:
+
+```json
+{
+  "status": "Healthy",
+  "checks": {
+    "database": "Healthy",
+    "redis": "Healthy",
+    "payments": "Healthy"
+  }
+}
+```
+
+A monitor can check the overall `status`, or a single piece like `checks.redis`, and expect `Healthy`. So one endpoint can back several monitors, one per dependency. A 200 alone only tells you the API answered; the JSON tells you whether it's actually okay. The [Uptime Kuma wiki](https://github.com/louislam/uptime-kuma/wiki) has the details on monitor types and settings.
+
+### Using Kuma's data for my own dashboard
+
+Kuma comes with its own status pages, and those pages are backed by a small JSON API that anything can read. That's what the board uses. It doesn't need a login, it doesn't touch the monitors, it just reads two URLs for a status page:
+
+- `/api/status-page/<slug>` lists the groups and monitors on the page.
+- `/api/status-page/heartbeat/<slug>` has the recent checks for each monitor, plus its uptime.
+
+The heartbeat one looks roughly like this (trimmed way down):
+
+```json
+{
+  "heartbeatList": {
+    "12": [
+      { "status": 1, "time": "2026-12-29 17:01:12", "ping": 48 },
+      { "status": 2, "time": "2026-12-29 17:02:12", "ping": null },
+      { "status": 0, "time": "2026-12-29 17:03:12", "ping": null }
+    ]
+  },
+  "uptimeList": { "12_24": 0.9987 }
+}
+```
+
+`12` is the monitor's id. A `status` of 1 is up, 0 is down, 2 is pending (Kuma is retrying), and 3 is maintenance. `12_24` is that monitor's uptime over the last 24 hours. That's really all the board needs: the newest check for the color, how long it's been down for the "Down since" text, and the uptime for the percentage.
+
+From there, a small mapping file says which monitor belongs to which box on the diagram. If a service doesn't have a monitor, it says "Not monitored" instead of quietly looking healthy.
 
 When a check fails, Kuma tries again before it calls the service down. I show that in-between state as **Retrying** in yellow, so one slow response doesn't turn the whole room red.
 
@@ -62,7 +110,7 @@ When a check fails, Kuma tries again before it calls the service down. I show th
 
 ## Health checks in the APIs
 
-Each API has a health endpoint: a URL that answers quickly with whether the service, and the things it depends on, are working. Kuma calls those. Having a check per dependency (cache, database, payments, sign-in) means the board can say *which* part failed, not just that the API is unhappy.
+Every API gets a health endpoint like the one above, with a check for each thing it depends on (cache, database, payments, sign-in). That way the board can say *which* part failed, not just that the API is unhappy.
 
 This is the part that made the diagram worth it. When a dependency goes down, its line to the API turns red and dashed, and the blame lands on the dependency instead of the API in the middle.
 
@@ -75,7 +123,7 @@ This is the part that made the diagram worth it. When a dependency goes down, it
 
 ## Hardware (ticketing kiosks)
 
-Kiosks sell tickets and memberships to guests at the museum. There's a whole fleet of them, so instead of one status, each kiosk gets its own dot: round for one kind, square for the digital ones. A dot goes yellow when that kiosk's build agent is offline. Where that comes from is the next section.
+Kiosks sell tickets and memberships to guests at the museum. There's a whole fleet of them, so instead of one status, each kiosk gets its own dot: round for one kind (those with physical printers in this case) and square for the digital ones. A dot goes yellow when that kiosk's build agent is offline. Where that comes from is the next section. This has room to grow into unique failure states of each machine.
 
 <div class="board">
 <div class="board-node" data-side="left" data-icon="kiosk" data-name="Kiosks" data-fleet="Lobby: o o o s s; Inside: o o! s"></div>
@@ -84,10 +132,17 @@ Kiosks sell tickets and memberships to guests at the museum. There's a whole fle
 
 ## Azure DevOps and Azure
 
-Everything else comes from Azure. A small service reads it on a timer and hands the board one summary. It never changes anything, so it only gets read-only access:
+Everything else comes from Azure. A small service reads it on a timer and hands the board one summary. It only needs read-only access:
 
-- **An Azure DevOps token** that can read builds, releases and agent pools. That covers the pipeline runs, which build is live in each environment, and which kiosk agents are online.
-- **An Azure service principal** with the Reader role. That covers the hosting side: each App Service plan's performance tier and how many instances it's running. That's the "P1v3, 2 instances" under the web apps above.
+- **An Azure DevOps token** that can read builds, releases and agent pools ([personal access tokens and scopes](https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate)). That covers the pipeline runs, which build is live in each environment, and which kiosk agents are online. The REST API calls are plain GETs: [builds](https://learn.microsoft.com/en-us/rest/api/azure/devops/build/builds/list), [releases](https://learn.microsoft.com/en-us/rest/api/azure/devops/release/releases/list), [pipeline runs](https://learn.microsoft.com/en-us/rest/api/azure/devops/pipelines/runs/list) and [agents](https://learn.microsoft.com/en-us/rest/api/azure/devops/distributedtask/agents/list).
+- **An Azure service principal** with the [Reader role](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/general). That covers the hosting side: each App Service plan's performance tier and how many instances it's running. That's the "P1v3, 2 instances" under the web apps above.
+
+If you want to poke at the Azure side yourself, the [az CLI](https://learn.microsoft.com/en-us/cli/azure/appservice/plan) gets you the same thing in one line:
+
+```bash
+az appservice plan show --name <plan> --resource-group <group> \
+  --query "{tier: sku.name, instances: sku.capacity}"
+```
 
 Both of those expire, so the board also warns when a token or secret is getting close, before the data just quietly stops updating.
 
@@ -98,7 +153,7 @@ Both of those expire, so the board also warns when a token or secret is getting 
 Every release goes through the same steps:
 
 - **Build** and **Test**. Originally test was the only automatic one. It deploys every hour on its own, so it always has the latest code.
-- **Staging** is where people do their testing. The automation and integration tests run here too.
+- **Staging** is where people do their testing and where preview content is made before go-live. The automation and integration tests run here too.
 - **Pre-prod** is the newer piece. It deploys into a slot next to production and then swaps it in, so a release goes out with zero downtime.
 - **Production** is that swap.
 - **Clean up** is the way back. Until it runs, the previous version is still sitting in the other slot, and swapping again is a rollback. Skipping it keeps that option open.
@@ -115,7 +170,7 @@ The web apps aren't the only thing shipped this way. The other APIs have their o
 
 ## The guard
 
-These are the animations I hope I don't see very often. The guard kicks back in a lounge chair when only staging or test is down, runs to whichever side has the problem, and gets woken up (and isn't happy about it) if production goes down at night.
+These are the animations I hope I don't see very often. The guard kicks back in a lounge chair when only staging or test is down, runs to whichever side has the problem, and gets woken up (and isn't happy about it) if production goes down at night (fingers crossed - it never should, but this may represent scheduled maintenance).
 
 <div class="castle-row">
 <figure><div class="castle" data-mood="lounge"></div><figcaption><strong>lounge</strong><br>only staging or test down</figcaption></figure>
@@ -136,7 +191,7 @@ To build any of this, I needed a way to break things without actually breaking t
 
 They combine, so `?down=redis&hour=22` is a production outage in the middle of the night. Whenever any of them are on, the board stamps SIMULATION across the whole screen, so nobody walks by and thinks production is actually down.
 
-## Imperfection, but we do our best
+## Imperfection, but we stay vigilant
 
 Things can go wrong without anything showing up in health monitoring. Sometimes it's a bug that only shows up in the logs or as 500 errors, and the board has no idea. But if you get enough of those and pay attention, you can usually track down a bug from them.
 
@@ -144,4 +199,5 @@ This system isn't perfect, and it was never designed all at once. It grew over t
 
 That's how it's meant to keep going. Between Uptime Kuma and new health endpoints in the APIs, the dashboard can grow to cover new service checks and dependencies, and it can drop apps that go away, too.
 
+Patrol on our little guard night! Thank you for the watchful eye.
 <div class="castle" data-mood="patrol" data-wide="96" data-gate="3" aria-label="The guard patrolling a wide castle wall"></div>
