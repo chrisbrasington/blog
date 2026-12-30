@@ -1,8 +1,8 @@
 /* Tag graph on /tags/: every tag is a dot, sized by its post count and brighter the more
    recently it was used. A line joins two tags that appear on the same post (thicker =
    more shared posts). Hover or focus a dot, or a tag in the list below, to light up its
-   neighbours. Drag dots around to pin; drag background to rotate in 3D; click (or Enter)
-   opens the tag page.
+   neighbours. Drag dots around to pin; drag background to rotate in 3D; scroll to zoom;
+   click (or Enter) opens the tag page.
    Data comes from engine/pages.py:tag_graph_json. No library: a small 3D force layout.
    Without JS the figure stays hidden and the plain list is the page. */
 (function () {
@@ -41,7 +41,7 @@
         i: i, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0,
         rise: 0, links: [], near: {}, pinned: false
       };
-      node.r = 3 + 3.0 * Math.sqrt(n.count);
+      node.r = 2.8 + 2.8 * Math.sqrt(n.count);
       byId[n.id] = node;
       return node;
     });
@@ -82,28 +82,31 @@
     });
 
     // ---- viewport ----------------------------------------------------------
-    var W = 0, H = 0, R = 0;
+    var W = 0, H = 0, Rx = 0, Ry = 0, R = 0;
     function size() {
       W = Math.max(280, figure.clientWidth);
-      H = W < 520 ? Math.round(W * 1.45) : Math.round(Math.min(560, Math.max(380, W * 0.62)));
-      R = Math.min(W, H) * 0.44;
+      H = W < 520 ? Math.round(W * 1.45) : Math.round(Math.min(580, Math.max(400, W * 0.64)));
+      // Leave margin for labels (~55px horizontal, ~36px vertical) so outer nodes never clip
+      Rx = Math.max(90, (W - 110) * 0.44);
+      Ry = Math.max(90, (H - 72) * 0.44);
+      R = Math.min(Rx, Ry);
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       svg.setAttribute("height", H);
     }
     size();
 
-    // Seed on a Fibonacci sphere in 3D space (centered at 0,0,0) with slight organic jitter
+    // Seed on an ellipsoid matched to the viewport aspect ratio
     var maxC = Math.max.apply(null, nodes.map(function (m) { return m.count; })) || 1;
     function seed3D() {
       var sorted = nodes.slice().sort(function (p, q) { return q.count - p.count || (p.id < q.id ? -1 : 1); });
       var N = sorted.length;
       sorted.forEach(function (n, k) {
-        var shell = (0.25 + 0.75 * Math.sqrt((k + 0.5) / N)) * R * (0.85 + Math.random() * 0.3);
+        var shell = (0.22 + 0.72 * Math.sqrt((k + 0.5) / N)) * (0.85 + Math.random() * 0.25);
         var phi = Math.acos(1 - 2 * ((k + 0.5) / N));
         var theta = Math.PI * (1 + Math.sqrt(5)) * k + (Math.random() - 0.5) * 0.4;
-        n.x = shell * Math.sin(phi) * Math.cos(theta);
-        n.y = shell * Math.sin(phi) * Math.sin(theta);
-        n.z = shell * Math.cos(phi);
+        n.x = Rx * shell * Math.sin(phi) * Math.cos(theta);
+        n.y = Ry * shell * Math.sin(phi) * Math.sin(theta);
+        n.z = R * shell * Math.cos(phi);
         n.vx = n.vy = n.vz = 0;
         n.riseDelay = (1 - Math.sqrt(n.count / maxC)) * 0.35 + Math.random() * 0.25;
       });
@@ -112,64 +115,68 @@
 
     // ---- 3D physics & camera state -----------------------------------------
     var alpha = 1, dragged = null, hovered = null;
-    var rotY = 0.35, rotX = -0.22;
+    var rotY = 0.35, rotX = -0.22, zoom = 0.86;
     var velRotY = still ? 0 : 0.0022, velRotX = 0;
     var orbiting = false, orbitStart = null, orbitRotStart = null;
 
     function tick() {
       var i, j, p, q, dx, dy, dz, d2, d, f;
-      var spread = (R * R * R) / nodes.length * 0.55;
+      var spread = (Rx * Ry * R) / nodes.length * 0.34;
 
       for (i = 0; i < nodes.length; i++) {
         p = nodes[i];
         for (j = i + 1; j < nodes.length; j++) {
           q = nodes[j];
           dx = q.x - p.x; dy = q.y - p.y; dz = q.z - p.z;
-          d2 = Math.max(500, dx * dx + dy * dy + dz * dz);
+          d2 = Math.max(420, dx * dx + dy * dy + dz * dz);
           d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.01;
-          f = Math.min(18, spread * alpha / d2);
+          f = Math.min(14, spread * alpha / d2);
           var fx = dx / d * f, fy = dy / d * f, fz = dz / d * f;
           p.vx -= fx; p.vy -= fy; p.vz -= fz;
           q.vx += fx; q.vy += fy; q.vz += fz;
 
           // 3D elastic bubble-on-bubble bounce during active motion
-          var minDist = (p.r + q.r) * 2.1 + 18;
+          var minDist = (p.r + q.r) * 1.9 + 14;
           if (d < minDist && alpha > 0.03) {
             var overlap = (minDist - d) / minDist;
-            var bounce = overlap * 2.1 * Math.min(1, alpha * 2.2);
+            var bounce = overlap * 1.9 * Math.min(1, alpha * 2.2);
             var nx = dx / d, ny = dy / d, nz = dz / d;
             p.vx -= nx * bounce; p.vy -= ny * bounce; p.vz -= nz * bounce;
             q.vx += nx * bounce; q.vy += ny * bounce; q.vz += nz * bounce;
           }
         }
-        // Spherical centering gravity
-        p.vx += -p.x * 0.007 * alpha;
-        p.vy += -p.y * 0.009 * alpha;
-        p.vz += -p.z * 0.007 * alpha;
+        // Ellipsoidal centering gravity matched to viewport width/height
+        p.vx += -p.x * (0.009 * (R / Rx)) * alpha;
+        p.vy += -p.y * (0.012 * (R / Ry)) * alpha;
+        p.vz += -p.z * 0.009 * alpha;
       }
 
       links.forEach(function (l) {
         dx = l.b.x - l.a.x; dy = l.b.y - l.a.y; dz = l.b.z - l.a.z;
         d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.01;
-        var rest = 44 + (l.a.r + l.b.r) * 1.6 + Math.min(34, (l.a.links.length + l.b.links.length) * 1.5);
+        var rest = 36 + (l.a.r + l.b.r) * 1.4 + Math.min(26, (l.a.links.length + l.b.links.length) * 1.2);
         f = (d - rest) / d * 0.45 * alpha * Math.min(l.w, 3) / Math.min(l.a.links.length, l.b.links.length);
         dx *= f; dy *= f; dz *= f;
         l.a.vx += dx; l.a.vy += dy; l.a.vz += dz;
         l.b.vx -= dx; l.b.vy -= dy; l.b.vz -= dz;
       });
 
-      var damp = alpha > 0.12 ? 0.6 : 0.44;
-      var maxR = R * 1.35;
+      var damp = alpha > 0.12 ? 0.58 : 0.44;
       nodes.forEach(function (n) {
         if (n === dragged || n.pinned) { n.vx = n.vy = n.vz = 0; return; }
-        n.vx = Math.max(-9, Math.min(9, n.vx * damp));
-        n.vy = Math.max(-9, Math.min(9, n.vy * damp));
-        n.vz = Math.max(-9, Math.min(9, n.vz * damp));
+        n.vx = Math.max(-8, Math.min(8, n.vx * damp));
+        n.vy = Math.max(-8, Math.min(8, n.vy * damp));
+        n.vz = Math.max(-8, Math.min(8, n.vz * damp));
         n.x += n.vx; n.y += n.vy; n.z += n.vz;
 
-        var dist = Math.sqrt(n.x * n.x + n.y * n.y + n.z * n.z);
-        if (dist > maxR) {
-          var pull = maxR / dist;
+        // Soft ellipsoidal boundary containment so nodes stay inside the visible frame
+        var norm = Math.sqrt(
+          (n.x * n.x) / (Rx * Rx) +
+          (n.y * n.y) / (Ry * Ry) +
+          (n.z * n.z) / (R * R)
+        );
+        if (norm > 1.02) {
+          var pull = 1.02 / norm;
           n.x *= pull; n.y *= pull; n.z *= pull;
         }
       });
@@ -187,10 +194,10 @@
       var y2 = y * cosX - z1 * sinX;
       var z2 = z1 * cosX + y * sinX;
 
-      var depthOffset = (1 - rise) * (R * 1.4);
+      var depthOffset = (1 - rise) * (R * 1.3);
       var zCam = z2 + depthOffset;
-      var focal = Math.max(420, R * 2.4);
-      var scale = focal / Math.max(140, focal + zCam);
+      var focal = Math.max(460, R * 2.8);
+      var scale = (focal / Math.max(180, focal + zCam)) * zoom;
       return {
         sx: W / 2 + x1 * scale,
         sy: H / 2 + y2 * scale,
@@ -225,7 +232,7 @@
       sortedByDepth.forEach(function (n) {
         gNodes.appendChild(n.a);
         var p = proj[n.id];
-        var depthNorm = Math.max(0, Math.min(1, 0.72 - (p.z / (R * 2.2)) * 0.45));
+        var depthNorm = Math.max(0.28, Math.min(1, 0.74 - (p.z / (R * 2.2)) * 0.44));
         var vis = rising ? Math.min(1, n.rise * 1.15) * depthNorm : depthNorm;
         n.a.setAttribute("transform", "translate(" + p.sx.toFixed(1) + " " + p.sy.toFixed(1) + ") scale(" + p.scale.toFixed(3) + ")");
         n.a.style.opacity = hovered ? "" : vis.toFixed(2);
@@ -236,7 +243,7 @@
         l.line.setAttribute("x1", pa.sx.toFixed(1)); l.line.setAttribute("y1", pa.sy.toFixed(1));
         l.line.setAttribute("x2", pb.sx.toFixed(1)); l.line.setAttribute("y2", pb.sy.toFixed(1));
         var avgZ = (pa.z + pb.z) * 0.5;
-        var depthFade = Math.max(0.12, Math.min(1, 0.75 - (avgZ / (R * 2.0)) * 0.5));
+        var depthFade = Math.max(0.14, Math.min(1, 0.75 - (avgZ / (R * 2.0)) * 0.48));
         var riseFade = rising ? Math.pow(Math.min(l.a.rise, l.b.rise), 1.5) : 1;
         l.line.style.opacity = hovered ? "" : (depthFade * riseFade).toFixed(2);
       });
@@ -251,9 +258,9 @@
     } else {
       while (alpha > 0.52) tick();
       nodes.forEach(function (n) {
-        n.vx += (Math.random() - 0.5) * 6;
-        n.vy += (Math.random() - 0.5) * 6;
-        n.vz += (Math.random() - 0.5) * 6;
+        n.vx += (Math.random() - 0.5) * 5;
+        n.vy += (Math.random() - 0.5) * 5;
+        n.vz += (Math.random() - 0.5) * 5;
       });
     }
 
@@ -314,9 +321,9 @@
           if (!other.pinned) {
             var dx = other.x - n.x, dy = other.y - n.y, dz = other.z - n.z;
             var dist = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-            other.vx += (dx / dist) * 1.4;
-            other.vy += (dy / dist) * 1.4;
-            other.vz += (dz / dist) * 1.4;
+            other.vx += (dx / dist) * 1.2;
+            other.vy += (dy / dist) * 1.2;
+            other.vz += (dz / dist) * 1.2;
           }
         }
       });
@@ -425,20 +432,34 @@
     svg.addEventListener("pointerup", endOrbit);
     svg.addEventListener("pointercancel", endOrbit);
 
-    // ---- caption controls ([replay] / [unpin]) -----------------------------
+    // Scroll wheel -> zoom in/out smoothly
+    svg.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var factor = e.deltaY < 0 ? 1.08 : 0.92;
+      zoom = Math.max(0.5, Math.min(1.8, zoom * factor));
+      if (still) render();
+    }, { passive: false });
+
+    // ---- caption controls ([replay] / [unpin] / [fit]) ---------------------
     var caption = figure.querySelector(".tag-graph__caption");
     if (caption && !caption.querySelector(".tag-graph__controls")) {
       var ctrls = document.createElement("span");
       ctrls.className = "tag-graph__controls";
-      ctrls.innerHTML = '<button type="button" data-act="replay">[replay]</button> <button type="button" data-act="unpin">[unpin]</button>';
+      ctrls.innerHTML = '<button type="button" data-act="fit">[fit]</button> <button type="button" data-act="replay">[replay]</button> <button type="button" data-act="unpin">[unpin]</button>';
       caption.appendChild(ctrls);
       ctrls.addEventListener("click", function (e) {
         var act = e.target && e.target.getAttribute("data-act");
-        if (act === "unpin") {
+        if (act === "fit") {
+          zoom = 0.86;
+          rotY = 0.35;
+          rotX = -0.22;
+          if (still) render();
+        } else if (act === "unpin") {
           nodes.forEach(function (n) { n.pinned = false; n.a.classList.remove("is-pinned"); });
           heat(0.45);
         } else if (act === "replay") {
           seed3D();
+          zoom = 0.86;
           nodes.forEach(function (n) {
             n.pinned = false; n.rise = 0;
             n.a.classList.remove("is-pinned");
@@ -446,9 +467,9 @@
           alpha = 1;
           while (alpha > 0.52) tick();
           nodes.forEach(function (n) {
-            n.vx += (Math.random() - 0.5) * 6;
-            n.vy += (Math.random() - 0.5) * 6;
-            n.vz += (Math.random() - 0.5) * 6;
+            n.vx += (Math.random() - 0.5) * 5;
+            n.vy += (Math.random() - 0.5) * 5;
+            n.vz += (Math.random() - 0.5) * 5;
           });
           t0 = performance.now();
           rising = true;
@@ -468,3 +489,4 @@
     });
   }
 })();
+
