@@ -38,6 +38,7 @@
       var node = { id: n.id, count: n.count, href: n.href, last: Date.parse(n.last),
                    i: i, x: 0, y: 0, vx: 0, vy: 0, links: [], near: {} };
       node.r = 3 + 3.2 * Math.sqrt(n.count);
+      node.z = 0;
       byId[n.id] = node;
       return node;
     });
@@ -101,8 +102,10 @@
     nodes.slice().sort(function (p, q) { return q.count - p.count || (p.id < q.id ? -1 : 1); })
       .forEach(function (n, k) {
         var ang = k * 2.39996, rad = 14 * Math.sqrt(k + 0.5);
-        n.x = W / 2 + rad * Math.cos(ang) * 1.6;
-        n.y = H / 2 + rad * Math.sin(ang);
+        var jitterA = (Math.random() - 0.5) * 0.45;
+        var jitterR = 0.85 + Math.random() * 0.3;
+        n.x = W / 2 + rad * jitterR * Math.cos(ang + jitterA) * 1.6;
+        n.y = H / 2 + rad * jitterR * Math.sin(ang + jitterA);
       });
 
     var alpha = 1, dragged = null;
@@ -122,6 +125,16 @@
           d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           dx = dx / d * f; dy = dy / d * f;
           p.vx -= dx; p.vy -= dy; q.vx += dx; q.vy += dy;
+
+          // Soft bubble-to-bubble elastic bounce when circles brush past each other
+          var minBubbleDist = (p.r + q.r) * 1.45 + 10;
+          if (d < minBubbleDist && alpha > 0.04) {
+            var overlap = (minBubbleDist - d) / minBubbleDist;
+            var bounce = overlap * 1.85 * Math.min(1, alpha * 2.2);
+            var nx = (q.x - p.x) / d, ny = (q.y - p.y) / d;
+            p.vx -= nx * bounce; p.vy -= ny * bounce;
+            q.vx += nx * bounce; q.vy += ny * bounce;
+          }
         }
         // gravity: wider than tall, so pull harder vertically
         p.vx += (cx - p.x) * 0.004 * alpha * (W > H ? 1 : 1.5);
@@ -140,8 +153,9 @@
 
       nodes.forEach(function (n) {
         if (n === dragged || n.pinned) { n.vx = n.vy = 0; return; }
-        n.vx = Math.max(-12, Math.min(12, n.vx * 0.45));
-        n.vy = Math.max(-12, Math.min(12, n.vy * 0.45));
+        var damp = alpha > 0.12 ? 0.58 : 0.42;
+        n.vx = Math.max(-9, Math.min(9, n.vx * damp));
+        n.vy = Math.max(-9, Math.min(9, n.vy * damp));
         n.x += n.vx; n.y += n.vy;
       });
 
@@ -181,9 +195,13 @@
       links.forEach(function (l) {
         l.line.setAttribute("x1", l.a.x.toFixed(1)); l.line.setAttribute("y1", l.a.y.toFixed(1));
         l.line.setAttribute("x2", l.b.x.toFixed(1)); l.line.setAttribute("y2", l.b.y.toFixed(1));
+        var lz = Math.min(l.a.z, l.b.z);
+        l.line.style.opacity = (lz * lz).toFixed(2);
       });
       nodes.forEach(function (n) {
-        n.a.setAttribute("transform", "translate(" + n.x.toFixed(1) + " " + n.y.toFixed(1) + ")");
+        var s = (0.35 + 0.65 * n.z).toFixed(3);
+        n.a.setAttribute("transform", "translate(" + n.x.toFixed(1) + " " + n.y.toFixed(1) + ") scale(" + s + ")");
+        n.a.style.opacity = n.z.toFixed(2);
       });
     }
 
@@ -203,8 +221,41 @@
       render();
     }
 
-    if (still) settle();
-    else heat(1);
+    if (still) {
+      settle();
+      nodes.forEach(function (n) { n.z = 1; });
+      render();
+    } else {
+      // Silently absorb the harsh initial burst, leaving gentle live interplay as nodes surface
+      while (alpha > 0.48) tick();
+      nodes.forEach(function (n) {
+        n.vx += (Math.random() - 0.5) * 5.5;
+        n.vy += (Math.random() - 0.5) * 5.5;
+        n.zDelay = (1 - Math.sqrt(n.count / (Math.max.apply(null, nodes.map(function (m) { return m.count; })) || 1))) * 0.4 + Math.random() * 0.22;
+      });
+      var t0 = performance.now();
+      function rise(now) {
+        var elapsed = (now - t0) / 1000;
+        var done = true;
+        if (alpha > 0.02 || dragged) tick();
+        nodes.forEach(function (n) {
+          var p = Math.max(0, Math.min(1, (elapsed - n.zDelay) / 0.95));
+          // Smooth ease-out with subtle surface-tension swell before settling at 1.0
+          var ease = 1 - Math.pow(1 - p, 3);
+          var swell = Math.sin(p * Math.PI) * 0.05;
+          n.z = ease + swell;
+          if (p < 1) done = false;
+        });
+        render();
+        if (!done || alpha > 0.02) requestAnimationFrame(rise);
+        else {
+          nodes.forEach(function (n) { n.z = 1; n.a.style.opacity = ""; });
+          links.forEach(function (l) { l.line.style.opacity = ""; });
+          render();
+        }
+      }
+      requestAnimationFrame(rise);
+    }
 
     // ---- highlight ---------------------------------------------------------
     function light(n) {
