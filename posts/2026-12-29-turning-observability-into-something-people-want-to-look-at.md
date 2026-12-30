@@ -200,7 +200,7 @@ This system isn't perfect, and it was never designed all at once. It grew over t
 That's how it's meant to keep going. Between Uptime Kuma and new health endpoints in the APIs, the dashboard can grow to cover new service checks and dependencies, and it can drop apps that go away, too.
 
 ### Room to grow
-I have ideas of growth here. They invovle things I know how to dig deeper and read myself, but the could change the visual presentation in a helpful way. They range from:
+I have ideas of growth here. They involve things I know how to dig deeper and read myself, but the could change the visual presentation in a helpful way. They range from:
 
 - generally monitoring and showing activity
     - monitoring CPU/memory for auto-scaling that changes the castle size or knight's behavior
