@@ -9,6 +9,9 @@ thumbnail_fit: contain
 thumbnail_zoom: false
 ---
 
+> [!NOTE]
+> I have since learned about podlet/quadlet and am exploring that option.
+
 ## not every docker-compose need restart - restart:no can make sense
 
 ~~
