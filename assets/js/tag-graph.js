@@ -1,8 +1,9 @@
 /* Tag graph on /tags/: every tag is a dot, sized by its post count and brighter the more
    recently it was used. A line joins two tags that appear on the same post (thicker =
-   more shared posts). Drag anywhere to rotate the 3D cloud; scroll to zoom; hover or
-   click a dot to rotate it to the front and zoom into its neighbourhood; click a
-   selected dot again (or [open]) to open the tag page.
+   more shared posts). Drag anywhere to rotate the 3D cloud; scroll or pinch to zoom;
+   hover or click a dot to rotate it to the front and zoom into its neighbourhood; click
+   a selected dot again (or [open]) to open the tag page. Press 'f' or click [full] to
+   toggle fullscreen.
    Data comes from engine/pages.py:tag_graph_json. No library: a small 3D force layout.
    Without JS the figure stays hidden and the plain list is the page. */
 (function () {
@@ -87,11 +88,64 @@
       n.a = a;
     });
 
-    // ---- viewport ----------------------------------------------------------
+    // ---- fullscreen & viewport ---------------------------------------------
+    var caption = figure.querySelector(".tag-graph__caption");
+    var fullBtn = null;
+
+    function isFullscreen() {
+      return document.fullscreenElement === figure ||
+             document.webkitFullscreenElement === figure ||
+             figure.classList.contains("is-fullscreen");
+    }
+
+    function syncFullscreenUI() {
+      var fs = isFullscreen();
+      figure.classList.toggle("is-fullscreen", fs);
+      if (fullBtn) {
+        fullBtn.textContent = fs ? "[exit]" : "[full]";
+        fullBtn.setAttribute("aria-pressed", fs ? "true" : "false");
+      }
+      size();
+      render();
+    }
+
+    function toggleFullscreen() {
+      if (isFullscreen()) {
+        if (document.fullscreenElement === figure && document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        } else if (document.webkitFullscreenElement === figure && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        figure.classList.remove("is-fullscreen");
+        syncFullscreenUI();
+      } else {
+        if (figure.requestFullscreen) {
+          figure.requestFullscreen().catch(function () {
+            figure.classList.add("is-fullscreen");
+            syncFullscreenUI();
+          });
+        } else if (figure.webkitRequestFullscreen) {
+          figure.webkitRequestFullscreen();
+        } else {
+          figure.classList.add("is-fullscreen");
+          syncFullscreenUI();
+        }
+      }
+    }
+
+    document.addEventListener("fullscreenchange", syncFullscreenUI);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+
     var W = 0, H = 0, Rx = 0, Ry = 0, R = 0;
     function size() {
-      W = Math.max(280, figure.clientWidth);
-      H = W < 520 ? Math.round(W * 1.45) : Math.round(Math.min(580, Math.max(400, W * 0.64)));
+      var fs = isFullscreen();
+      W = Math.max(280, fs ? window.innerWidth : figure.clientWidth);
+      if (fs) {
+        var capH = caption ? caption.offsetHeight : 38;
+        H = Math.max(280, window.innerHeight - capH);
+      } else {
+        H = W < 520 ? Math.round(W * 1.45) : Math.round(Math.min(580, Math.max(400, W * 0.64)));
+      }
       Rx = Math.max(90, (W - 110) * 0.44);
       Ry = Math.max(90, (H - 72) * 0.44);
       R = Math.min(Rx, Ry);
@@ -130,6 +184,7 @@
 
     var velRotY = still ? 0 : 0.0022, velRotX = 0;
     var orbiting = false, orbitStart = null, orbitLast = null, orbitRotStart = null, orbitMoved = false;
+    var activePointers = {}, pinchStartDist = 0, pinchStartZoom = baseZoom, pinching = false;
 
     function tick() {
       var i, j, p, q, dx, dy, dz, d2, d, f;
@@ -192,7 +247,6 @@
       alpha *= 0.99;
     }
 
-    // Compute 3D centroid, bounding span, and front-facing camera angles for selected node
     function updateCameraTarget() {
       if (!selected) {
         targetFocusX = 0;
@@ -209,7 +263,6 @@
         if (selected.near[m.id]) group.push(m);
       });
 
-      // Weight centroid toward the selected node so it stays comfortably centered
       var sx = selected.x * 1.5, sy = selected.y * 1.5, sz = selected.z * 1.5, wt = 1.5;
       group.forEach(function (m) {
         if (m === selected) return;
@@ -219,16 +272,13 @@
       targetFocusY = sy / wt;
       targetFocusZ = sz / wt;
 
-      // Rotate camera so selected node faces the viewer (negative zCam = closer to camera)
       if (!manualOrbit) {
         var rHoriz = Math.sqrt(selected.x * selected.x + selected.z * selected.z);
         if (rHoriz > 1) {
-          // After rotY: x1 = x*cosY - z*sinY = 0, z1 = z*cosY + x*sinY < 0
           targetRotY = Math.atan2(-selected.x, -selected.z);
         }
         var rTotal = Math.sqrt(rHoriz * rHoriz + selected.y * selected.y);
         if (rTotal > 1) {
-          // After rotX: y2 = y*cosX - z1*sinX = 0 (with z1 = -rHoriz), z2 < 0
           var frontPitch = Math.atan2(-selected.y, rHoriz);
           targetRotX = Math.max(-1.05, Math.min(1.05, frontPitch * 0.75));
         }
@@ -339,7 +389,7 @@
       updateCameraTarget();
       var camEase = 0.09;
 
-      if (!orbiting) {
+      if (!orbiting && !pinching) {
         if (selected && !manualOrbit && targetRotY !== null) {
           velRotY = 0;
           velRotX = 0;
@@ -360,7 +410,7 @@
       focusX += (targetFocusX - focusX) * camEase;
       focusY += (targetFocusY - focusY) * camEase;
       focusZ += (targetFocusZ - focusZ) * camEase;
-      zoom += (targetZoom - zoom) * camEase;
+      zoom += (targetZoom - zoom) * (pinching ? 0.35 : camEase);
 
       render();
       if (!still) requestAnimationFrame(frameLoop);
@@ -375,15 +425,15 @@
       }
     }
 
-    // ---- caption controls ([open] / [fit] / [replay]) ----------------------
+    // ---- caption controls ([open] / [fit] / [replay] / [full]) ------------
     var openBtn = null;
-    var caption = figure.querySelector(".tag-graph__caption");
     if (caption && !caption.querySelector(".tag-graph__controls")) {
       var ctrls = document.createElement("span");
       ctrls.className = "tag-graph__controls";
-      ctrls.innerHTML = '<a class="tag-graph__open" hidden>[open]</a> <button type="button" data-act="fit">[fit]</button> <button type="button" data-act="replay">[replay]</button>';
+      ctrls.innerHTML = '<a class="tag-graph__open" hidden>[open]</a> <button type="button" data-act="fit">[fit]</button> <button type="button" data-act="replay">[replay]</button> <button type="button" data-act="full" aria-pressed="false">[full]</button>';
       caption.appendChild(ctrls);
       openBtn = ctrls.querySelector(".tag-graph__open");
+      fullBtn = ctrls.querySelector('[data-act="full"]');
       ctrls.addEventListener("click", function (e) {
         var act = e.target && e.target.getAttribute("data-act");
         if (act === "fit") {
@@ -420,9 +470,26 @@
           });
           t0 = performance.now();
           rising = true;
+        } else if (act === "full") {
+          toggleFullscreen();
         }
       });
     }
+
+    // Keyboard shortcut: 'f' toggles fullscreen, 'Escape' exits CSS fullscreen fallback or clears selection
+    document.addEventListener("keydown", function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
+      if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === "Escape" && figure.classList.contains("is-fullscreen") && !document.fullscreenElement) {
+        e.preventDefault();
+        figure.classList.remove("is-fullscreen");
+        syncFullscreenUI();
+      }
+    });
 
     function updateOpenButton(n) {
       if (!openBtn) return;
@@ -450,7 +517,7 @@
         var on = !!active && (l.a === active || l.b === active);
         l.line.classList.toggle("is-on", on);
         if (active) l.line.style.opacity = "";
-        if (on && n && !orbiting) {
+        if (on && n && !orbiting && !pinching) {
           var other = l.a === n ? l.b : l.a;
           var dx = other.x - n.x, dy = other.y - n.y, dz = other.z - n.z;
           var dist = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
@@ -459,7 +526,7 @@
           other.vz += (dz / dist) * 1.1;
         }
       });
-      if (n && !orbiting) heat(0.08);
+      if (n && !orbiting && !pinching) heat(0.08);
       updateOpenButton(selected || n);
       if (!active) { readout.textContent = idle; return; }
       var friends = active.links.slice().sort(function (p, q) { return q.w - p.w; })
@@ -488,8 +555,8 @@
     }
 
     nodes.forEach(function (n) {
-      n.a.addEventListener("mouseenter", function () { if (!orbiting) light(n); });
-      n.a.addEventListener("mouseleave", function () { if (!orbiting) light(null); });
+      n.a.addEventListener("mouseenter", function () { if (!orbiting && !pinching) light(n); });
+      n.a.addEventListener("mouseleave", function () { if (!orbiting && !pinching) light(null); });
       n.a.addEventListener("focus", function () { light(n); });
       n.a.addEventListener("blur", function () { light(null); });
       n.a.addEventListener("keydown", function (e) {
@@ -499,11 +566,10 @@
         }
       });
       n.a.addEventListener("click", function (e) {
-        if (orbitMoved) {
+        if (orbitMoved || pinching) {
           e.preventDefault();
           return;
         }
-        // First click locks, rotates to front, & zooms to neighborhood; second click opens tag page
         if (selected !== n) {
           e.preventDefault();
           selectNode(n);
@@ -522,23 +588,62 @@
       a.addEventListener("focus", on); a.addEventListener("blur", off);
     });
 
-    // ---- drag anywhere to orbit 3D smoothly; click empty space to unselect -
+    // ---- 1-finger drag to orbit 3D + 2-finger pinch to zoom -----------------
     function point(e) {
       var box = svg.getBoundingClientRect();
       return { x: (e.clientX - box.left) * W / box.width, y: (e.clientY - box.top) * H / box.height };
     }
 
+    function pinchDistance() {
+      var ids = Object.keys(activePointers);
+      if (ids.length < 2) return 0;
+      var p1 = activePointers[ids[0]], p2 = activePointers[ids[1]];
+      var dx = p2.x - p1.x, dy = p2.y - p1.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
     svg.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0) return;
-      orbiting = true;
-      orbitMoved = false;
-      orbitStart = orbitLast = point(e);
-      orbitRotStart = { y: rotY, x: rotX };
-      velRotY = velRotX = 0;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      activePointers[e.pointerId] = point(e);
+      var ids = Object.keys(activePointers);
+
+      if (ids.length === 2) {
+        pinching = true;
+        orbiting = false;
+        orbitMoved = true;
+        manualZoom = true;
+        pinchStartDist = Math.max(10, pinchDistance());
+        pinchStartZoom = targetZoom;
+        velRotY = velRotX = 0;
+        figure.classList.add("is-dragging");
+      } else if (ids.length === 1) {
+        orbiting = true;
+        orbitMoved = false;
+        orbitStart = orbitLast = activePointers[e.pointerId];
+        orbitRotStart = { y: rotY, x: rotX };
+        velRotY = velRotX = 0;
+      }
     });
+
     window.addEventListener("pointermove", function (e) {
+      if (!(e.pointerId in activePointers)) return;
+      activePointers[e.pointerId] = point(e);
+      var ids = Object.keys(activePointers);
+
+      if (pinching && ids.length >= 2) {
+        var dist = pinchDistance();
+        if (dist > 0 && pinchStartDist > 0) {
+          targetZoom = Math.max(0.5, Math.min(2.4, pinchStartZoom * (dist / pinchStartDist)));
+          if (still) {
+            zoom = targetZoom;
+            render();
+          }
+        }
+        return;
+      }
+
       if (!orbiting) return;
-      var p = point(e);
+      var p = activePointers[e.pointerId];
       if (!orbitMoved && Math.abs(p.x - orbitStart.x) + Math.abs(p.y - orbitStart.y) >= 4) {
         orbitMoved = true;
         manualOrbit = true;
@@ -554,19 +659,38 @@
       orbitLast = p;
       if (still) render();
     });
-    var endOrbit = function (e) {
-      if (!orbiting) return;
-      var wasDrag = orbitMoved;
-      orbiting = false;
-      figure.classList.remove("is-dragging");
-      // Tap/click on empty SVG background unselects and zooms back out
-      if (!wasDrag && selected && e.target === svg) {
-        selectNode(null);
+
+    var endPointer = function (e) {
+      if (!(e.pointerId in activePointers)) return;
+      delete activePointers[e.pointerId];
+      var ids = Object.keys(activePointers);
+
+      if (pinching && ids.length < 2) {
+        pinching = false;
+        if (ids.length === 1) {
+          // Seamlessly hand remaining finger back to 1-finger orbit without jumping
+          orbiting = true;
+          orbitStart = orbitLast = activePointers[ids[0]];
+          orbitRotStart = { y: rotY, x: rotX };
+        } else {
+          figure.classList.remove("is-dragging");
+          setTimeout(function () { orbitMoved = false; }, 0);
+        }
+        return;
       }
-      setTimeout(function () { orbitMoved = false; }, 0);
+
+      if (orbiting && ids.length === 0) {
+        var wasDrag = orbitMoved;
+        orbiting = false;
+        figure.classList.remove("is-dragging");
+        if (!wasDrag && selected && e.target === svg) {
+          selectNode(null);
+        }
+        setTimeout(function () { orbitMoved = false; }, 0);
+      }
     };
-    window.addEventListener("pointerup", endOrbit);
-    window.addEventListener("pointercancel", endOrbit);
+    window.addEventListener("pointerup", endPointer);
+    window.addEventListener("pointercancel", endPointer);
 
     // Scroll wheel -> manual zoom override
     svg.addEventListener("wheel", function (e) {
@@ -585,7 +709,7 @@
     window.addEventListener("resize", function () {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        if (Math.abs(figure.clientWidth - lastW) < 8) return;
+        if (!isFullscreen() && Math.abs(figure.clientWidth - lastW) < 8) return;
         size(); lastW = W;
         render();
       }, 120);
