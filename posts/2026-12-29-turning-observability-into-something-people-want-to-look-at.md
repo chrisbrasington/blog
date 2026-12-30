@@ -12,7 +12,7 @@ preview_side: /images/turning-observability-into-something-people-want-to-look-a
 <script src="/assets/pipeline/pipeline.js" defer></script>
 
 > [!NOTE]
-> This post is a glimpse into my professional work - it has been abstracted to generic services, but you can know I work for a museum involved in selling admission tickets and memberships across web apps and physical hardware like self-serve kiosks.
+> This post is a glimpse into my professional work - it has been abstracted to generic services, but you should know I work for a museum involved in selling admission tickets and memberships across web apps and physical hardware like self-serve kiosks.
 
 Monitoring critical systems usually looks pretty boring (*if you're even lucky it exists at all*). It's a list of services with a row of green circles for every check. That's useful, but it's not much to look at, and once it was up on a TV running 24/7, I wanted it to at least be interesting.
 
