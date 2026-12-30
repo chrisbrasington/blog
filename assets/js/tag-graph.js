@@ -117,9 +117,9 @@
         for (j = i + 1; j < nodes.length; j++) {
           q = nodes[j];
           dx = q.x - p.x; dy = q.y - p.y;
-          d2 = dx * dx + dy * dy || 0.01;
-          f = spread * alpha / d2;
-          d = Math.sqrt(d2);
+          d2 = Math.max(400, dx * dx + dy * dy);
+          f = Math.min(25, spread * alpha / d2);
+          d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           dx = dx / d * f; dy = dy / d * f;
           p.vx -= dx; p.vy -= dy; q.vx += dx; q.vy += dy;
         }
@@ -140,7 +140,8 @@
 
       nodes.forEach(function (n) {
         if (n === dragged) { n.vx = n.vy = 0; return; }
-        n.vx *= 0.6; n.vy *= 0.6;
+        n.vx = Math.max(-12, Math.min(12, n.vx * 0.45));
+        n.vy = Math.max(-12, Math.min(12, n.vy * 0.45));
         n.x += n.vx; n.y += n.vy;
       });
 
@@ -156,10 +157,10 @@
           if (oy <= 0) continue;
           var mp = p === dragged ? 0 : q === dragged ? 1 : 0.5, mq = 1 - mp;
           if (ox < oy) {
-            var sx = (q.x >= p.x ? 1 : -1) * ox;
+            var sx = (q.x >= p.x ? 1 : -1) * ox * 0.35;
             p.x -= sx * mp; q.x += sx * mq;
           } else {
-            var sy = (qy >= py ? 1 : -1) * oy;
+            var sy = (qy >= py ? 1 : -1) * oy * 0.35;
             p.y -= sy * mp; q.y += sy * mq;
           }
         }
