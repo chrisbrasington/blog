@@ -199,5 +199,16 @@ This system isn't perfect, and it was never designed all at once. It grew over t
 
 That's how it's meant to keep going. Between Uptime Kuma and new health endpoints in the APIs, the dashboard can grow to cover new service checks and dependencies, and it can drop apps that go away, too.
 
-Patrol on our little guard night! Thank you for the watchful eye.
+### Room to grow
+I have ideas of growth here. They invovle things I know how to dig deeper and read myself, but the could change the visual presentation in a helpful way. They range from:
+
+- generally monitoring and showing activity
+    - monitoring CPU/memory for auto-scaling that changes the castle size or knight's behavior
+    - reading logs for errors 
+    - reading order logs
+    - monitoring account creation or error logs
+    - bug/jira tickets
+    - threat monitoring
+
+In the meanwhile, patrol on our little guard night! Thank you for your watchful eye!
 <div class="castle" data-mood="patrol" data-wide="96" data-gate="3" aria-label="The guard patrolling a wide castle wall"></div>
